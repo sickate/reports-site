@@ -1,0 +1,206 @@
+{
+  "id": "openai",
+  "name": "OpenAI",
+  "summary": "The OpenAI Foundation controls OpenAI Group PBC. The October 2025 table records ownership at recapitalization. Microsoft later reported about 24% on September 30, 2026, and SoftBank reported about 13% on October 1 using a different share base. A complete updated cap table could not be verified.",
+  "sources": [
+    {
+      "id": "openai-structure",
+      "title": "OpenAI corporate structure and October 2025 recapitalization",
+      "url": "https://openai.com/our-structure/",
+      "date": "2025-10-28"
+    },
+    {
+      "id": "microsoft-recap",
+      "title": "Microsoft announcement on the OpenAI recapitalization",
+      "url": "https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/",
+      "date": "2025-10-28"
+    },
+    {
+      "id": "openai-2026-financing",
+      "title": "OpenAI March 2026 financing announcement",
+      "url": "https://openai.com/index/accelerating-the-next-phase-ai/",
+      "date": "2026-03-31"
+    },
+    {
+      "id": "openai-confidential-s1",
+      "title": "OpenAI announcement of confidential draft S-1 submission",
+      "url": "https://openai.com/index/openai-submits-confidential-s-1/",
+      "date": "2026-06-08"
+    },
+    {
+      "id": "microsoft-jun-10k",
+      "title": "Microsoft Form 10-K for the year ended June 30, 2026, Note 1",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "date": "2026-07-29"
+    },
+    {
+      "id": "openai-foundation-board",
+      "title": "OpenAI Foundation board appointment and governance update",
+      "url": "https://openai.com/index/paul-christiano-joins-openai-foundation-board/",
+      "date": "2026-09-09"
+    },
+    {
+      "id": "softbank-oct-investment",
+      "title": "SoftBank Group completion of the third follow-on investment tranche",
+      "url": "https://group.softbank/en/news/press/20261001",
+      "date": "2026-10-01"
+    },
+    {
+      "id": "microsoft-sep-10q",
+      "title": "Microsoft Form 10-Q for the quarter ended September 30, 2026, Note 1",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+      "date": "2026-10-28"
+    },
+    {
+      "id": "amazon-sep-10q",
+      "title": "Amazon Form 10-Q for the quarter ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+      "date": "2026-10-30"
+    },
+    {
+      "id": "softbank-nov-briefing",
+      "title": "SoftBank Group November 2026 investor briefing, slide 9",
+      "url": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/investor-presentation_q2fy2026_01_en.pdf#page=9",
+      "date": "2026-11-10"
+    }
+  ],
+  "groups": [
+    {
+      "title": "October 2025 recapitalization",
+      "asOf": "2025-10-28",
+      "basis": "OpenAI's equity breakdown at the recapitalization closing. Microsoft describes its stake as as-converted and diluted across all owners.",
+      "rows": [
+        {
+          "holder": "OpenAI Foundation",
+          "kind": "equity",
+          "value": 26,
+          "note": "The Foundation also received a warrant for additional shares tied to a future valuation milestone.",
+          "sourceIds": ["openai-structure"]
+        },
+        {
+          "holder": "Microsoft",
+          "kind": "equity",
+          "value": 27,
+          "qualifier": "about",
+          "note": "Microsoft disclosed this stake immediately after the recapitalization.",
+          "sourceIds": ["openai-structure", "microsoft-recap"]
+        },
+        {
+          "holder": "Current and former employees and investors",
+          "kind": "mixed",
+          "value": 47,
+          "note": "OpenAI published one combined figure for these groups at the recapitalization closing.",
+          "sourceIds": ["openai-structure"]
+        }
+      ]
+    },
+    {
+      "title": "SoftBank Group after the October 2026 investment",
+      "asOf": "2026-10-01",
+      "basis": "SoftBank counts issued and outstanding common and preferred shares, assuming issuance of all preferred shares from the $122 billion round, plus outstanding and committed equity awards and convertible securities. It excludes the Foundation's warrants, treasury shares and unissued shares under the equity incentive plan.",
+      "rows": [
+        {
+          "holder": "SoftBank Group via SoftBank Vision Fund 2",
+          "kind": "equity",
+          "value": 13,
+          "qualifier": "about",
+          "note": "SoftBank Group reported $64.6 billion in cumulative investment after completing the third tranche of its 2026 follow-on investment.",
+          "sourceIds": ["softbank-oct-investment", "softbank-nov-briefing"]
+        }
+      ]
+    },
+    {
+      "title": "Microsoft's September 2026 filing",
+      "asOf": "2026-09-30",
+      "basis": "Microsoft's reported as-converted interest in OpenAI Group PBC at quarter-end.",
+      "rows": [
+        {
+          "holder": "Microsoft",
+          "kind": "equity",
+          "value": 24,
+          "qualifier": "about",
+          "note": "Microsoft accounts for the investment under the equity method.",
+          "sourceIds": ["microsoft-sep-10q"]
+        }
+      ]
+    },
+    {
+      "title": "Amazon's Series C preferred stock",
+      "asOf": "2026-09-30",
+      "basis": "Investor filing for the nine months ended September 30, 2026.",
+      "rows": [
+        {
+          "holder": "Amazon",
+          "kind": "equity",
+          "value": null,
+          "note": "Amazon reported $50 billion invested in Series C preferred stock. Its filing leaves the ownership percentage undisclosed.",
+          "sourceIds": ["amazon-sep-10q"]
+        }
+      ]
+    },
+    {
+      "title": "Foundation governance",
+      "asOf": "2026-09-09",
+      "basis": "Special voting and governance rights established at recapitalization and reaffirmed by OpenAI in September 2026.",
+      "rows": [
+        {
+          "holder": "OpenAI Foundation",
+          "kind": "control",
+          "value": null,
+          "note": "The Foundation alone appoints all OpenAI Group PBC directors and can replace them at any time.",
+          "sourceIds": ["openai-structure", "openai-foundation-board"]
+        }
+      ]
+    },
+    {
+      "title": "Microsoft's June 2026 filing",
+      "asOf": "2026-06-30",
+      "basis": "Microsoft's reported as-converted interest in OpenAI Group PBC at fiscal year-end.",
+      "rows": [
+        {
+          "holder": "Microsoft",
+          "kind": "equity",
+          "value": 25,
+          "qualifier": "about",
+          "note": "Microsoft attributed the decrease during its fiscal year to the recapitalization and other funding activity.",
+          "sourceIds": ["microsoft-jun-10k"]
+        }
+      ]
+    },
+    {
+      "title": "Public disclosure status",
+      "asOf": "2026-12-06",
+      "basis": "OpenAI's June 2026 announcement describes a confidential draft registration statement. A public issuer prospectus was unavailable at the research cutoff.",
+      "rows": [
+        {
+          "holder": "Individual founders, employees and other investors",
+          "kind": "undisclosed",
+          "value": null,
+          "note": "The cited issuer disclosures give a historical aggregate for employees and investors. A current holder-by-holder breakdown is unavailable.",
+          "sourceIds": ["openai-structure", "openai-confidential-s1"]
+        }
+      ]
+    },
+    {
+      "title": "Selected March 2026 round participants",
+      "asOf": "2026-03-31",
+      "basis": "OpenAI disclosed $122 billion in round-wide committed capital at closing. The announcement gives participation roles.",
+      "rows": [
+        {
+          "holder": "NVIDIA",
+          "kind": "participation",
+          "value": null,
+          "note": "Strategic anchor investor. The company announcement gives no ownership percentage.",
+          "sourceIds": ["openai-2026-financing"]
+        },
+        {
+          "holder": "a16z, D. E. Shaw Ventures, MGX, TPG and T. Rowe Price-advised accounts",
+          "kind": "participation",
+          "value": null,
+          "note": "Named co-leads alongside SoftBank. The company announcement gives no investor-level ownership percentages.",
+          "sourceIds": ["openai-2026-financing"]
+        }
+      ]
+    }
+  ]
+}

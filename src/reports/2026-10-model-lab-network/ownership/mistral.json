@@ -1,0 +1,157 @@
+{
+  "id": "mistral",
+  "name": "Mistral AI",
+  "summary": "Mistral AI remains privately held. Its CEO reported that founders and employees together held more than half the company's capital in September 2026. ASML disclosed its 2025 stake and participated again in the September 2026 Series D. Its post-Series D percentage remains undisclosed.",
+  "sources": [
+    {
+      "id": "asml-series-c",
+      "title": "ASML Series C investment and strategic partnership announcement",
+      "url": "https://www.asml.com/en/news/press-releases/2025/asml-mistral-ai-enter-strategic-partnership",
+      "date": "2025-09-09"
+    },
+    {
+      "id": "asml-2025-ifrs",
+      "title": "ASML 2025 annual report based on IFRS, equity investments note",
+      "url": "https://ourbrand.asml.com/m/6ea363f69344ebd4/original/asml-2025-annual-report-based-on-ifrs.pdf#page=330",
+      "date": "2026-02-25"
+    },
+    {
+      "id": "mistral-mensch-hearing",
+      "title": "Arthur Mensch testimony to the French National Assembly",
+      "url": "https://www.assemblee-nationale.fr/dyn/opendata/CRCANR5L17S2026PO878304N042.html",
+      "date": "2026-05-12"
+    },
+    {
+      "id": "mistral-series-d",
+      "title": "Mistral AI Series D funding announcement",
+      "url": "https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier/",
+      "date": "2026-09-08"
+    },
+    {
+      "id": "samsung-series-d",
+      "title": "Samsung Electronics Mistral AI investment and partnership announcement",
+      "url": "https://news.samsungsemiconductor.com/global/samsung-and-mistral-ai-announce-strategic-partnership-for-intelligence-driven-semiconductor-infrastructure/",
+      "date": "2026-09-08"
+    },
+    {
+      "id": "mistral-mensch-interview",
+      "title": "Mistral AI CEO Arthur Mensch's September 2026 interview with Le Monde",
+      "url": "https://www.lemonde.fr/en/economy/article/2026/09/24/arthur-mensch-ceo-of-french-start-up-mistral-ai-ai-is-software-it-can-be-controlled_6757890_19.html",
+      "date": "2026-09-24"
+    },
+    {
+      "id": "asml-q3-2026",
+      "title": "ASML Q3 2026 results interview transcript",
+      "url": "https://www.investor.asml.com/static-files/7ec38683-352c-4cc9-923e-c2af8199e876",
+      "date": "2026-10-14"
+    },
+    {
+      "id": "telekom-series-d",
+      "title": "Deutsche Telekom announcement of T.Capital Tech Fund's Mistral investment",
+      "url": "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/11/deutsche-telekom-advances-sovereign-ai-in-germany",
+      "date": "2026-11-19"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Founders and employees after Series D",
+      "asOf": "2026-09-24",
+      "basis": "Share of company capital as described by CEO and co-founder Arthur Mensch in a published interview. The interview gives no dilution basis or voting percentage.",
+      "rows": [
+        {
+          "holder": "Founders and employees",
+          "kind": "mixed",
+          "value": 50,
+          "qualifier": "more than",
+          "note": "Mensch gave one combined threshold. Mistral's co-founders are Arthur Mensch, Guillaume Lample and Timothée Lacroix.",
+          "sourceIds": ["mistral-mensch-interview", "mistral-mensch-hearing"]
+        }
+      ]
+    },
+    {
+      "title": "September 2026 Series D",
+      "asOf": "2026-09-08",
+      "basis": "Mistral announced €3 billion in Series D equity financing at a post-money valuation above €21 billion. The release identifies the lead, co-leads and other participants.",
+      "rows": [
+        {
+          "holder": "Samsung Electronics",
+          "kind": "equity",
+          "value": null,
+          "note": "Samsung confirmed it acquired a strategic equity stake as the lead investor. Its ownership percentage is undisclosed.",
+          "sourceIds": ["mistral-series-d", "samsung-series-d"]
+        },
+        {
+          "holder": "ASML",
+          "kind": "undisclosed",
+          "value": null,
+          "note": "ASML participated again as an existing investor. Its October 2026 results interview discussed revaluation of its initial investment without giving a new ownership percentage.",
+          "sourceIds": ["mistral-series-d", "asml-q3-2026"]
+        },
+        {
+          "holder": "Scaleup Europe Fund and PSG Equity",
+          "kind": "participation",
+          "value": null,
+          "note": "EQT manages Scaleup Europe Fund. PSG Equity was already a shareholder. Their individual stakes are undisclosed in the round announcement.",
+          "sourceIds": ["mistral-series-d"]
+        },
+        {
+          "holder": "Advent, BlackRock-managed funds and accounts, and Luxembourg",
+          "kind": "participation",
+          "value": null,
+          "note": "Mistral named these as new investors in the round.",
+          "sourceIds": ["mistral-series-d"]
+        },
+        {
+          "holder": "NVIDIA and other existing investors",
+          "kind": "participation",
+          "value": null,
+          "note": "Mistral's announcement names NVIDIA, a16z, Bpifrance, General Catalyst, Lightspeed, Salesforce Ventures and other returning participants.",
+          "sourceIds": ["mistral-series-d"]
+        }
+      ]
+    },
+    {
+      "title": "T.Capital's Series D investment disclosure",
+      "asOf": "2026-11-19",
+      "basis": "Deutsche Telekom's November announcement about its investment arm's Series D participation.",
+      "rows": [
+        {
+          "holder": "T.Capital Tech Fund",
+          "kind": "participation",
+          "value": null,
+          "note": "Deutsche Telekom reported a €100 million investment with no ownership percentage.",
+          "sourceIds": ["telekom-series-d"]
+        }
+      ]
+    },
+    {
+      "title": "Venture capital before Series D",
+      "asOf": "2026-05-12",
+      "basis": "Share of company capital as described by the CEO in parliamentary testimony before the Series D financing.",
+      "rows": [
+        {
+          "holder": "Venture capital firms",
+          "kind": "equity",
+          "value": 30,
+          "qualifier": "less than",
+          "note": "Mensch gave a threshold for the venture capital firms as a group.",
+          "sourceIds": ["mistral-mensch-hearing"]
+        }
+      ]
+    },
+    {
+      "title": "ASML's disclosed 2025 stake",
+      "asOf": "2025-12-31",
+      "basis": "Fully diluted equity reported in ASML's year-end IFRS financial statements before Mistral's Series D.",
+      "rows": [
+        {
+          "holder": "ASML",
+          "kind": "equity",
+          "value": 11.1,
+          "note": "ASML led the September 2025 Series C with €1.3 billion and initially announced the resulting stake as about 11%.",
+          "sourceIds": ["asml-series-c", "asml-2025-ifrs"]
+        }
+      ]
+    }
+  ]
+}

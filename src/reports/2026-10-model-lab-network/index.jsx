@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import Ownership from './Ownership.jsx';
 import research from '../../../public/research-topics/model-lab-network/research.md?raw';
 import openaiResearch from '../../../public/research-topics/model-lab-network/openai-research.md?raw';
 
@@ -19,6 +20,7 @@ export default function ModelLabNetwork() {
   }, []);
   return <section className="model-lab-report">
     <div className="model-lab-access">
+      <a href="#model-lab-ownership">Model lab ownership and voting rights</a>
       <a href="#model-lab-openai-research">OpenAI research · Oct 8, 2026</a>
       <a href="/research-topics/model-lab-network/openai-research.md">OpenAI research Markdown</a>
       <a href="#model-lab-research">Anthropic research · Oct 7, 2026</a>
@@ -26,6 +28,7 @@ export default function ModelLabNetwork() {
       <a href="/report-text/2026-10-model-lab-network.md">Full page text</a>
       <a href="/data/model-lab-network.json">Network data</a>
     </div>
+    <Ownership />
     <iframe ref={frame} src="/research-topics/model-lab-network/index.html" title="Model Lab Network: capital, compute and global infrastructure" className="model-lab-frame" style={{height}} />
     <article id="model-lab-openai-research" className="model-lab-research">
       <ReactMarkdown remarkPlugins={[remarkGfm]}>{openaiResearch}</ReactMarkdown>
