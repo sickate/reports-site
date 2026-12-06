@@ -1,8 +1,9 @@
 .ownership-panel {
-  margin: 36px 0;
+  margin: 8px 0 32px;
   scroll-margin-top: 80px;
   overflow-wrap: anywhere;
 }
+.ownership-kicker { color: #93c5fd; font-size: .8rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; margin-bottom: .3rem; }
 .ownership-panel h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
 .ownership-intro, .ownership-basis { margin: .65rem 0; color: var(--color-text-secondary); }
 .ownership-filter { display: grid; grid-template-columns: auto minmax(9rem, max-content) auto minmax(0, 30rem); align-items: center; justify-content: start; gap: .8rem; margin: 1.25rem 0; }
@@ -10,12 +11,34 @@
   max-width: 100%;
   min-width: 0;
   padding: .6rem 1rem;
+  min-height: 44px;
   border: 1px solid var(--color-text-muted);
   border-radius: 6px;
   background: var(--color-bg-secondary);
   font: inherit;
 }
-.ownership-panel h3 { font-size: 1.45rem; }
+.ownership-panel h3 { font-size: 1.2rem; }
+
+.ownership-charts {
+  padding: clamp(.8rem, 2.5vw, 1.4rem);
+  border: 1px solid #486477;
+  border-radius: var(--border-radius);
+  background: #18283a;
+}
+.ownership-chart { margin: .55rem 0 0; }
+.ownership-chart + .ownership-chart { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--color-border); }
+.ownership-chart figcaption,
+.ownership-chart-bar-label { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; }
+.ownership-chart figcaption { flex-wrap: wrap; }
+.ownership-chart figcaption time, .ownership-chart-axis, .ownership-chart-note { color: var(--color-text-secondary); font-size: .85rem; }
+.ownership-chart-note { margin-top: .6rem; }
+.ownership-chart-axis { display: flex; justify-content: space-between; margin: .55rem 0 .35rem; font-variant-numeric: tabular-nums; }
+.ownership-chart-bars { margin: 0; padding: 0; list-style: none; }
+.ownership-chart-bars > li + li { margin-top: .55rem; }
+.ownership-chart-bar-label { font-size: .95rem; }
+.ownership-chart-bar-label > strong { flex: none; text-align: right; font-variant-numeric: tabular-nums; }
+.ownership-chart-bars .ownership-track { height: 13px; margin-top: .15rem; }
+
 .ownership-snapshot {
   margin: 1.15rem 0;
   padding: clamp(.85rem, 2vw, 1.4rem);
@@ -38,6 +61,7 @@
 .ownership-track div { height: 100%; background: #76cfc1; }
 .ownership-votes div { background: #b9a5ee; }
 .ownership-track .ownership-range { background: repeating-linear-gradient(120deg, #76cfc1 0 3px, transparent 3px 5px); }
+.ownership-votes .ownership-range { background: repeating-linear-gradient(120deg, #b9a5ee 0 3px, transparent 3px 5px); }
 .ownership-panel a { color: #93c5fd; text-decoration: underline; text-underline-offset: .15em; }
 .ownership-evidence a { display: inline-block; padding: 0 .15rem; }
 .ownership-sources { margin-top: .6rem; border-top: 1px solid var(--color-border); padding: .65rem 0 0 1.5rem; list-style: decimal; }
