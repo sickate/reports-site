@@ -1,0 +1,52 @@
+.ownership-panel {
+  margin: 36px 0;
+  scroll-margin-top: 80px;
+  overflow-wrap: anywhere;
+}
+.ownership-panel h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
+.ownership-intro, .ownership-basis { margin: .65rem 0; color: var(--color-text-secondary); }
+.ownership-filter { display: grid; grid-template-columns: auto minmax(9rem, max-content) auto minmax(0, 30rem); align-items: center; justify-content: start; gap: .8rem; margin: 1.25rem 0; }
+.ownership-filter select {
+  max-width: 100%;
+  min-width: 0;
+  padding: .6rem 1rem;
+  border: 1px solid var(--color-text-muted);
+  border-radius: 6px;
+  background: var(--color-bg-secondary);
+  font: inherit;
+}
+.ownership-panel h3 { font-size: 1.45rem; }
+.ownership-snapshot {
+  margin: 1.15rem 0;
+  padding: clamp(.85rem, 2vw, 1.4rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  background: var(--color-bg-card);
+}
+.ownership-snapshot header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; }
+.ownership-snapshot h4 { font-size: 1.1rem; }
+.ownership-snapshot header time, .ownership-sources { font-size: .85rem; color: var(--color-text-secondary); }
+.ownership-panel table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; font-size: .94rem; }
+.ownership-panel th, .ownership-panel td { vertical-align: top; padding: .75rem .8rem .75rem 0; }
+.ownership-panel thead th { font-weight: 500; color: var(--color-text-secondary); }
+.ownership-panel thead th:first-child { width: 26%; }
+.ownership-panel thead th:nth-child(2) { width: 20%; }
+.ownership-panel tbody tr { border-top: 1px solid var(--color-border); }
+.ownership-panel small { display: block; font-size: .8rem; color: var(--color-text-secondary); font-weight: normal; }
+.ownership-share { font-variant-numeric: tabular-nums; }
+.ownership-track { height: 5px; margin-top: .4rem; background: #364358; border-radius: 3px; overflow: hidden; }
+.ownership-track div { height: 100%; background: #76cfc1; }
+.ownership-votes div { background: #b9a5ee; }
+.ownership-track .ownership-range { background: repeating-linear-gradient(120deg, #76cfc1 0 3px, transparent 3px 5px); }
+.ownership-panel a { color: #93c5fd; text-decoration: underline; text-underline-offset: .15em; }
+.ownership-evidence a { display: inline-block; padding: 0 .15rem; }
+.ownership-sources { margin-top: .6rem; border-top: 1px solid var(--color-border); padding: .65rem 0 0 1.5rem; list-style: decimal; }
+.ownership-sources li + li { margin-top: .25rem; }
+@media (max-width: 680px) {
+  .ownership-filter { grid-template-columns: auto minmax(0, 1fr); }
+  .ownership-panel table, .ownership-panel tbody { display: block; }
+  .ownership-panel thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .ownership-panel tbody tr { display: grid; grid-template-columns: 1.3fr 1fr; gap: .4rem .7rem; padding: .8rem 0; }
+  .ownership-panel th, .ownership-panel td { padding: 0; }
+  .ownership-evidence { grid-column: 1 / -1; }
+}

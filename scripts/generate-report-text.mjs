@@ -72,6 +72,24 @@ try {
     if (report.slug === '2026-10-model-lab-network') {
       body = await readFile(path.join(publicRoot, 'research-topics/model-lab-network/research.md'), 'utf8');
       body = await readFile(path.join(publicRoot, 'research-topics/model-lab-network/openai-research.md'), 'utf8') + '\n\n' + body;
+      const { labs, formatShare, kindLabels, ownershipTitle, readingNote } = await vite.ssrLoadModule(
+        '/src/reports/2026-10-model-lab-network/ownership-data.js'
+      );
+      const ownership = ['## ' + ownershipTitle, readingNote];
+      for (const lab of labs) {
+        ownership.push('### ' + lab.name, lab.summary);
+        for (const group of lab.groups) {
+          ownership.push('#### ' + group.title + ' · As of ' + group.asOf, group.basis);
+          ownership.push(group.rows.map(row => {
+            const links = row.sourceIds.map(id => {
+              const source = lab.sources.find(item => item.id === id);
+              return `[${source.title} · ${source.date}](${source.url})`;
+            });
+            return `- **${row.holder}** · ${kindLabels[row.kind]} · ${formatShare(row)}. ${row.note} ${links.join(' · ')}`;
+          }).join('\n'));
+        }
+      }
+      body = ownership.join('\n\n') + '\n\n' + body;
       const data = JSON.parse(await readFile(path.join(publicRoot, 'data/model-lab-network.json'), 'utf8'));
       body += '\n\n## Existing network and integration policy\n\n' + Object.entries(data.meta).map(([k,v]) => `${k}: ${typeof v === 'string' ? v : JSON.stringify(v)}`).join('\n');
       body += '\n\nThe supplied draft’s SpaceX assessment is limited to its own search scope. Existing official Anthropic–SpaceX evidence is preserved separately in the network.\n';

@@ -1,0 +1,244 @@
+{
+  "id": "xai",
+  "name": "xAI / Grok",
+  "summary": "SpaceX acquired the xAI holding company on February 2, 2026. Grok now sits within SpaceX’s Super Intelligence segment and the operating companies use the SpaceX Super Intelligence name. Historical xAI financing took place before the acquisition. Public SPCX shares represent ownership in SpaceX.",
+  "sources": [
+    {
+      "id": "spacex-q3-10q",
+      "title": "SpaceX Q3 2026 Form 10-Q, Common Control Mergers",
+      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
+      "date": "2026-10-22"
+    },
+    {
+      "id": "spacex-424b4",
+      "title": "SpaceX final IPO prospectus, Form 424B4",
+      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+      "date": "2026-06-12"
+    },
+    {
+      "id": "xai-service-terms",
+      "title": "SpaceX Super Intelligence consumer terms for Grok",
+      "url": "https://spacexsi.com/legal/terms-of-service",
+      "date": "2026-10-27"
+    },
+    {
+      "id": "xai-florida-registry",
+      "title": "Florida Division of Corporations, SpaceX Super Intelligence Corp. name change",
+      "url": "https://search.sunbiz.org/Inquiry/CorporationSearch/SearchResultDetail?aggregateId=forp-f24000001536-4a7de31f-4cb9-4265-9b9c-f4f46a4b8085&directionType=CurrentList&inquirytype=EntityName&listNameOrder=XAGMAFAMILYSERVICES+L190003022540&searchNameOrder=XAI+F240000015360&searchTerm=XAD+TRANSPORT+LLC",
+      "date": "2026-11-12"
+    },
+    {
+      "id": "xai-series-c",
+      "title": "xAI Series C financing announcement",
+      "url": "https://spacexsi.com/news/series-c",
+      "date": "2024-12-23"
+    },
+    {
+      "id": "xai-series-e",
+      "title": "xAI Series E financing announcement",
+      "url": "https://spacexsi.com/news/series-e",
+      "date": "2026-01-06"
+    }
+  ],
+  "groups": [
+    {
+      "title": "SpaceX acquisition of the xAI holding company",
+      "asOf": "2026-02-02",
+      "basis": "The percentage is the direct stake in the xAI holding company acquired at closing. SpaceX’s IPO prospectus identifies the post-merger holding company as X.AI Holdings LLC.",
+      "rows": [
+        {
+          "holder": "Space Exploration Technologies Corp.",
+          "kind": "equity",
+          "value": 100,
+          "note": "SpaceX acquired X.AI Holdings Corp. as a wholly owned subsidiary. The holding company had acquired full ownership of X.AI Corp. and X Holdings Corp. on March 28, 2025.",
+          "sourceIds": [
+            "spacex-424b4",
+            "spacex-q3-10q"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Grok operator and reporting segment",
+      "asOf": "2026-11-12",
+      "basis": "SpaceX’s September-quarter SEC filing identifies the reporting segment. Grok’s consumer terms and a state filing identify the operating entities’ later names.",
+      "rows": [
+        {
+          "holder": "SpaceX Super Intelligence segment",
+          "kind": "control",
+          "value": null,
+          "note": "SpaceX reports Grok in this segment. Grok’s October 27 consumer terms name SpaceX Super Intelligence LLC as the provider. Florida records show the corporation formerly called SpaceXAI Corp. filed its name change to SpaceX Super Intelligence Corp. on November 12.",
+          "sourceIds": [
+            "spacex-q3-10q",
+            "xai-service-terms",
+            "xai-florida-registry"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Founder voting interest before the SpaceX acquisition",
+      "asOf": "2026-02-02",
+      "basis": "SpaceX’s prospectus describes the arrangements immediately preceding the common-control merger. The percentage refers to historical xAI voting power.",
+      "rows": [
+        {
+          "holder": "Elon Musk",
+          "kind": "votes",
+          "value": 50,
+          "qualifier": "more than",
+          "note": "SpaceX disclosed that Musk had majority voting power in xAI before the merger. The prospectus gives no exact xAI voting or equity percentage for him in that disclosure.",
+          "sourceIds": [
+            "spacex-424b4"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Disclosed pre-acquisition Series E participation",
+      "asOf": "2026-01-06",
+      "basis": "The original company announcement lists participants in the $20 billion round. It gives neither individual amounts nor ownership percentages for those named here.",
+      "rows": [
+        {
+          "holder": "Baron Capital Group",
+          "kind": "participation",
+          "value": null,
+          "note": "Named investor in the Series E announcement.",
+          "sourceIds": [
+            "xai-series-e"
+          ]
+        },
+        {
+          "holder": "Fidelity Management & Research Company",
+          "kind": "participation",
+          "value": null,
+          "note": "Named investor in the Series E announcement.",
+          "sourceIds": [
+            "xai-series-e"
+          ]
+        },
+        {
+          "holder": "MGX",
+          "kind": "participation",
+          "value": null,
+          "note": "Named investor in the Series E announcement.",
+          "sourceIds": [
+            "xai-series-e"
+          ]
+        },
+        {
+          "holder": "Qatar Investment Authority",
+          "kind": "participation",
+          "value": null,
+          "note": "Named investor in the Series E announcement.",
+          "sourceIds": [
+            "xai-series-e"
+          ]
+        },
+        {
+          "holder": "StepStone Group",
+          "kind": "participation",
+          "value": null,
+          "note": "Named investor in the Series E announcement.",
+          "sourceIds": [
+            "xai-series-e"
+          ]
+        },
+        {
+          "holder": "Valor Equity Partners",
+          "kind": "participation",
+          "value": null,
+          "note": "Named investor in the Series E announcement.",
+          "sourceIds": [
+            "xai-series-e"
+          ]
+        },
+        {
+          "holder": "Cisco Investments",
+          "kind": "participation",
+          "value": null,
+          "note": "Named strategic investor in the Series E announcement.",
+          "sourceIds": [
+            "xai-series-e"
+          ]
+        },
+        {
+          "holder": "NVIDIA",
+          "kind": "participation",
+          "value": null,
+          "note": "Named strategic investor in the Series E announcement.",
+          "sourceIds": [
+            "xai-series-e"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Earlier investors named in Series C",
+      "asOf": "2024-12-23",
+      "basis": "Selected investors from xAI’s $6 billion Series C announcement. It provides participation evidence with no investor-level ownership percentages.",
+      "rows": [
+        {
+          "holder": "Andreessen Horowitz",
+          "kind": "participation",
+          "value": null,
+          "note": "Named investor in the Series C announcement.",
+          "sourceIds": [
+            "xai-series-c"
+          ]
+        },
+        {
+          "holder": "Sequoia Capital",
+          "kind": "participation",
+          "value": null,
+          "note": "Named investor in the Series C announcement.",
+          "sourceIds": [
+            "xai-series-c"
+          ]
+        },
+        {
+          "holder": "Kingdom Holding",
+          "kind": "participation",
+          "value": null,
+          "note": "Named investor in the Series C announcement.",
+          "sourceIds": [
+            "xai-series-c"
+          ]
+        },
+        {
+          "holder": "BlackRock",
+          "kind": "participation",
+          "value": null,
+          "note": "Named investor in the Series C announcement.",
+          "sourceIds": [
+            "xai-series-c"
+          ]
+        },
+        {
+          "holder": "Advanced Micro Devices, Inc.",
+          "kind": "participation",
+          "value": null,
+          "note": "Named strategic investor in the Series C announcement.",
+          "sourceIds": [
+            "xai-series-c"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Tesla investment settlement",
+      "asOf": "2026-03-12",
+      "basis": "The Tesla agreement was signed before the merger and settled afterward in shares issued by SpaceX, as disclosed in SpaceX’s prospectus.",
+      "rows": [
+        {
+          "holder": "Tesla, Inc.",
+          "kind": "participation",
+          "value": null,
+          "note": "Tesla agreed to invest $2 billion in xAI Series E preferred stock on January 16. The right converted into a right to SpaceX Class A shares when SpaceX acquired xAI. SpaceX issued approximately 3.8 million pre-split Class A shares to Tesla on March 12.",
+          "sourceIds": [
+            "spacex-424b4"
+          ]
+        }
+      ]
+    }
+  ]
+}

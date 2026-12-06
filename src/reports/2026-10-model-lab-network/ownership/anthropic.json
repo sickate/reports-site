@@ -1,0 +1,595 @@
+{
+  "id": "anthropic",
+  "name": "Anthropic",
+  "summary": "Anthropic, PBC completed its Nasdaq IPO on November 20, 2026. Anthropic Founders, LLC holds 50.1% of general stockholder votes through Class F. The Long-Term Benefit Trust holds separate Class T board election rights. The final prospectus identifies Amazon and Google as large holders of nonvoting Class N shares.",
+  "sources": [
+    {
+      "id": "anthropic-424b4",
+      "title": "Anthropic final IPO prospectus, Form 424B4",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "anthropic-ipo-close",
+      "title": "Anthropic IPO closing and private placement, Form 8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "anthropic-charter",
+      "title": "Anthropic amended and restated certificate of incorporation",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/exhibit31-closing8xk.htm",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "anthropic-stockholders-agreement",
+      "title": "Anthropic Stockholders’ Agreement signed November 20, Form 8-K Exhibit 10.1",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/exhibit101-closing8xk.htm",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "anthropic-s8",
+      "title": "Anthropic equity award resale prospectus, Form S-8",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074934/anthropicpbc-sx8resale.htm",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "anthropic-rao-form4",
+      "title": "Krishna Rao’s Form 4",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000215800226000003/xslF345X06/form4-12012026_091245.xml",
+      "date": "2026-12-01"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Governance at the IPO close",
+      "asOf": "2026-11-20",
+      "basis": "General stockholder votes come from Class A and Class F. Class T has separate board election and removal rights. Class E had zero shares outstanding at the offering and has a limited vote on specified trust matters when issued.",
+      "rows": [
+        {
+          "holder": "Anthropic Founders, LLC",
+          "kind": "votes",
+          "value": 50.1,
+          "note": "The LLC holds the sole Class F share. Each qualifying Continuing Founder has one internal vote under the LLC agreement. Class F has no economic rights and its general voting power is fixed until its sunset.",
+          "sourceIds": [
+            "anthropic-424b4",
+            "anthropic-charter",
+            "anthropic-stockholders-agreement"
+          ]
+        },
+        {
+          "holder": "Class A holders collectively",
+          "kind": "votes",
+          "value": 49.9,
+          "note": "Each Class A share has one vote on general matters. The collective share of those votes applies while Class F remains outstanding.",
+          "sourceIds": [
+            "anthropic-424b4",
+            "anthropic-charter"
+          ]
+        },
+        {
+          "holder": "Long-Term Benefit Trust",
+          "kind": "control",
+          "value": null,
+          "note": "Holds 100% of Class T, a single share with no economic rights. The trust generally elects and removes directors in four of the seven authorized board seats before the Class T sunset. One of its four seats was vacant at the IPO.",
+          "sourceIds": [
+            "anthropic-424b4",
+            "anthropic-charter",
+            "anthropic-stockholders-agreement"
+          ]
+        },
+        {
+          "holder": "Class N holders collectively",
+          "kind": "votes",
+          "value": 0,
+          "note": "Class N carries economic rights equivalent to Class A and no general stockholder vote. Certain transfers convert it one-for-one into voting Class A.",
+          "sourceIds": [
+            "anthropic-424b4",
+            "anthropic-charter"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Strategic holders’ share of all capital stock after the base offering",
+      "asOf": "2026-09-30",
+      "basis": "Final prospectus estimates from September 30 holdings, adjusted for the base IPO and private placement. This case uses 13,219,642,276 capital shares, before exercise of the 147 million-share option. The subsequent Form 8-K confirms full exercise.",
+      "rows": [
+        {
+          "holder": "Amazon.com, Inc. and affiliates",
+          "kind": "equity",
+          "value": 14.6,
+          "note": "The prospectus shows 1,936,452,353 nonvoting Class N shares. Its base case reflects partial AWS note conversion under the ownership cap.",
+          "sourceIds": [
+            "anthropic-424b4",
+            "anthropic-ipo-close"
+          ]
+        },
+        {
+          "holder": "Google LLC",
+          "kind": "equity",
+          "value": 13.4,
+          "note": "The prospectus shows 1,774,959,745 nonvoting Class N shares, including the shares purchased in the concurrent private placement.",
+          "sourceIds": [
+            "anthropic-424b4",
+            "anthropic-ipo-close"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Largest disclosed Class N positions",
+      "asOf": "2026-09-30",
+      "basis": "The prospectus gives share counts before the IPO and private placement, and percentages of the 5,636,538,278 Class N shares after the placement. Class N percentages measure the share class.",
+      "rows": [
+        {
+          "holder": "Amazon.com, Inc. and affiliates",
+          "kind": "equity",
+          "value": 34.4,
+          "note": "The prospectus gives 1,936,452,353 Class N shares both before and after the offering, after applying the preferred stock and AWS note conversions.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Google LLC",
+          "kind": "equity",
+          "value": 31.5,
+          "note": "The prospectus gives 1,654,477,818 Class N shares before the offering and 1,774,959,745 Class N shares after the placement.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Pre-offering Class A beneficial ownership",
+      "asOf": "2026-09-30",
+      "basis": "The prospectus uses a base of 6,626,752,642 Class A shares after specified pro forma conversion and issuance adjustments. Qualifying options and restricted stock units within 60 days of September 30 increase the denominator only for the relevant holder. Before the Class F issuance, the table shows the same percentages for general votes.",
+      "rows": [
+        {
+          "holder": "Dario Amodei",
+          "kind": "equity",
+          "value": 3.6,
+          "note": "240,637,980 Class A shares. Includes eligible awards and shares held through trusts. Donor-advised fund proxies appear in a separate row.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Daniela Amodei",
+          "kind": "equity",
+          "value": 3.6,
+          "note": "241,408,940 Class A shares. Includes eligible options and RSUs held by her spouse.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Tom Brown",
+          "kind": "equity",
+          "value": 3.7,
+          "note": "244,173,040 Class A shares. Includes shares held personally or through trusts and eligible awards.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Jack Clark",
+          "kind": "equity",
+          "value": 3.7,
+          "note": "242,271,840 Class A shares. Includes shares held personally or through a trust and eligible awards.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Jared Kaplan",
+          "kind": "equity",
+          "value": 3.7,
+          "note": "242,351,170 Class A shares. Includes shares held personally or through trusts and eligible awards.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Sam McCandlish",
+          "kind": "equity",
+          "value": 3.7,
+          "note": "243,383,850 Class A shares. Includes shares held through trusts and eligible awards.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Christopher Olah",
+          "kind": "equity",
+          "value": 3.7,
+          "note": "242,882,420 Class A shares. Includes shares held personally and eligible awards.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Dario Amodei with voting proxies",
+          "kind": "mixed",
+          "value": 3.7,
+          "note": "245,259,100 Class A shares in the combined beneficial ownership row. This includes Dario Amodei’s separate position above and irrevocable proxies for 4,621,120 shares held by donor-advised funds.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Executive officers and directors, seven-person group",
+          "kind": "equity",
+          "value": 7.5,
+          "note": "496,360,810 Class A shares. The group includes Dario and Daniela Amodei and overlaps individual listings.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Post-offering Class A beneficial ownership in the base case",
+      "asOf": "2026-09-30",
+      "basis": "The prospectus starts with the September 30 snapshot and adjusts for the IPO and placement without the later overallotment. The Class A base is 7,583,103,996 shares, plus eligible 60-day options and restricted stock units for each relevant holder.",
+      "rows": [
+        {
+          "holder": "Dario Amodei",
+          "kind": "equity",
+          "value": 3.1,
+          "note": "237,259,602 Class A shares after a sale of 3,378,378 shares in the IPO.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Daniela Amodei",
+          "kind": "equity",
+          "value": 3.1,
+          "note": "238,030,562 Class A shares after a sale of 3,378,378 shares in the IPO.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Tom Brown",
+          "kind": "equity",
+          "value": 3.2,
+          "note": "240,794,662 Class A shares after a sale of 3,378,378 shares in the IPO.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Jack Clark",
+          "kind": "equity",
+          "value": 3.1,
+          "note": "238,893,462 Class A shares after a sale of 3,378,378 shares in the IPO.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Jared Kaplan",
+          "kind": "equity",
+          "value": 3.2,
+          "note": "238,972,792 Class A shares after a sale of 3,378,378 shares in the IPO.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Sam McCandlish",
+          "kind": "equity",
+          "value": 3.2,
+          "note": "240,005,472 Class A shares after a sale of 3,378,378 shares in the IPO.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Christopher Olah",
+          "kind": "equity",
+          "value": 3.2,
+          "note": "239,504,042 Class A shares after a sale of 3,378,378 shares in the IPO.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Dario Amodei with voting proxies",
+          "kind": "mixed",
+          "value": 3.2,
+          "note": "241,880,722 shares in the combined beneficial ownership row, including Dario Amodei’s separate position above and 4,621,120 donor-advised fund shares with voting proxies.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Executive officers and directors, seven-person group",
+          "kind": "equity",
+          "value": 6.4,
+          "note": "489,604,054 Class A shares. The group includes Dario and Daniela Amodei and overlaps individual listings.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Krishna Rao",
+          "kind": "equity",
+          "value": 1,
+          "qualifier": "less than",
+          "note": "9,497,900 Class A shares, including eligible options. A December 1 Form 4 reports subsequent transactions using its own reporting basis.",
+          "sourceIds": [
+            "anthropic-424b4",
+            "anthropic-rao-form4"
+          ]
+        },
+        {
+          "holder": "Reed Hastings",
+          "kind": "equity",
+          "value": 1,
+          "qualifier": "less than",
+          "note": "9,410 shares from eligible restricted stock units. Hastings disclaimed beneficial ownership of any IPO shares a donor-advised fund might buy.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Christopher Liddell",
+          "kind": "equity",
+          "value": 1,
+          "qualifier": "less than",
+          "note": "9,410 shares from eligible restricted stock units in this snapshot. The table excludes any purchases after the snapshot.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Vas Narasimhan",
+          "kind": "equity",
+          "value": 1,
+          "qualifier": "less than",
+          "note": "176,050 shares, including 169,770 through Bodhi LLC and 6,280 from eligible restricted stock units.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Spark Capital affiliates",
+          "kind": "undisclosed",
+          "value": null,
+          "note": "The Yasmin Razavi footnote identifies affiliated holders and explains that she disclaims beneficial ownership of their shares. The principal stockholders table gives no aggregate Spark stake.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Post-offering Class A holders’ general voting power in the base case",
+      "asOf": "2026-09-30",
+      "basis": "The prospectus uses September 30 holdings adjusted for the base offering and placement. General votes count Class A and the Founder LLC’s Class F share. The founders’ individual percentages cover their Class A positions.",
+      "rows": [
+        {
+          "holder": "Dario Amodei",
+          "kind": "votes",
+          "value": 1.6,
+          "note": "General voting power attributed to this founder’s individual Class A position.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Daniela Amodei",
+          "kind": "votes",
+          "value": 1.6,
+          "note": "General voting power attributed to this founder’s individual Class A position.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Tom Brown",
+          "kind": "votes",
+          "value": 1.6,
+          "note": "General voting power attributed to this founder’s individual Class A position.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Jack Clark",
+          "kind": "votes",
+          "value": 1.6,
+          "note": "General voting power attributed to this founder’s individual Class A position.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Jared Kaplan",
+          "kind": "votes",
+          "value": 1.6,
+          "note": "General voting power attributed to this founder’s individual Class A position.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Sam McCandlish",
+          "kind": "votes",
+          "value": 1.6,
+          "note": "General voting power attributed to this founder’s individual Class A position.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Christopher Olah",
+          "kind": "votes",
+          "value": 1.6,
+          "note": "General voting power attributed to this founder’s individual Class A position.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Dario Amodei with voting proxies",
+          "kind": "votes",
+          "value": 1.6,
+          "note": "The combined prospectus voting line includes the individual position above and the 4,621,120 donor-advised fund shares subject to voting proxies.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        },
+        {
+          "holder": "Executive officers and directors, seven-person group",
+          "kind": "votes",
+          "value": 3.2,
+          "note": "Includes Dario and Daniela Amodei and overlaps the individual voting percentages.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "IPO close and concurrent Class N private placement",
+      "asOf": "2026-11-20",
+      "basis": "The closing filing confirms 1,127,000,000 Class A shares sold in the IPO and 313,253,007 Class N shares issued in the concurrent placement. The prospectus projects 13,366,642,276 total capital shares after full exercise of the underwriters’ option and gives each placement allocation.",
+      "rows": [
+        {
+          "holder": "Public market investors",
+          "kind": "public-float",
+          "value": null,
+          "note": "Anthropic listed Class A shares on Nasdaq as ANT. The closing filing reports 1,103,351,354 company-issued shares and 23,648,646 shares from selling stockholders in the IPO. These are transaction volumes. A current free-float figure is undisclosed in these records.",
+          "sourceIds": [
+            "anthropic-424b4",
+            "anthropic-ipo-close"
+          ]
+        },
+        {
+          "holder": "Google LLC",
+          "kind": "participation",
+          "value": null,
+          "note": "120,481,927 Class N shares for approximately $10 billion in this placement.",
+          "sourceIds": [
+            "anthropic-424b4",
+            "anthropic-ipo-close"
+          ]
+        },
+        {
+          "holder": "NVIDIA Corporation",
+          "kind": "participation",
+          "value": null,
+          "note": "120,481,927 Class N shares for approximately $10 billion in this placement.",
+          "sourceIds": [
+            "anthropic-424b4",
+            "anthropic-ipo-close"
+          ]
+        },
+        {
+          "holder": "Advanced Micro Devices, Inc.",
+          "kind": "participation",
+          "value": null,
+          "note": "30,120,481 Class N shares for approximately $2.5 billion in this placement.",
+          "sourceIds": [
+            "anthropic-424b4",
+            "anthropic-ipo-close"
+          ]
+        },
+        {
+          "holder": "Broadcom Inc.",
+          "kind": "participation",
+          "value": null,
+          "note": "12,048,192 Class N shares for approximately $1 billion in this placement.",
+          "sourceIds": [
+            "anthropic-424b4",
+            "anthropic-ipo-close"
+          ]
+        },
+        {
+          "holder": "Micron Technology, Inc.",
+          "kind": "participation",
+          "value": null,
+          "note": "12,048,192 Class N shares for approximately $1 billion in this placement.",
+          "sourceIds": [
+            "anthropic-424b4",
+            "anthropic-ipo-close"
+          ]
+        },
+        {
+          "holder": "Microsoft Corporation",
+          "kind": "participation",
+          "value": null,
+          "note": "12,048,192 Class N shares for approximately $1 billion in this placement.",
+          "sourceIds": [
+            "anthropic-424b4",
+            "anthropic-ipo-close"
+          ]
+        },
+        {
+          "holder": "TSMC Partners, Ltd.",
+          "kind": "participation",
+          "value": null,
+          "note": "6,024,096 Class N shares for approximately $500 million in this placement.",
+          "sourceIds": [
+            "anthropic-424b4",
+            "anthropic-ipo-close"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Public benefit fund contribution",
+      "asOf": "2026-06-30",
+      "basis": "The percentage uses the fully diluted June 30 share count and assumes full conversion of Amazon’s notes. The contribution was part of the offering arrangements.",
+      "rows": [
+        {
+          "holder": "Anthropic Public Benefit Fund",
+          "kind": "equity",
+          "value": 5,
+          "note": "Anthropic contributed 846,840,960 Class N shares to its wholly owned subsidiary. The shares are legally outstanding and excluded from consolidated financial statement share counts while the subsidiary holds them.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Employee and service provider resale registration",
+      "asOf": "2026-09-30",
+      "basis": "The Form S-8 resale prospectus covers specified sellers and provides a separate beneficial ownership table.",
+      "rows": [
+        {
+          "holder": "Employees and other equity award recipients",
+          "kind": "employees",
+          "value": null,
+          "note": "The resale filing covers 120,380,432 outstanding Class A shares acquired by specified current and former employees, directors, consultants and advisors and 1,505,949 shares underlying one executive’s exercisable options. Workforce-wide ownership is undisclosed.",
+          "sourceIds": [
+            "anthropic-s8"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Illustrative Amazon note conversion",
+      "asOf": "2026-09-30",
+      "basis": "The final prospectus models full conversion of the remaining Amazon notes with the ownership cap waived and no other changes to the modeled share count.",
+      "rows": [
+        {
+          "holder": "Amazon.com, Inc. and affiliates",
+          "kind": "equity",
+          "value": 23.6,
+          "note": "The illustration shows 3,484,128,662 Class N shares, or 48.5% of Class N. Amazon elected to leave the cap in place for the IPO.",
+          "sourceIds": [
+            "anthropic-424b4"
+          ]
+        }
+      ]
+    }
+  ]
+}
