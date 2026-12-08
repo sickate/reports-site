@@ -2,6 +2,68 @@
   "schemaVersion": 1,
   "reports": [
     {
+      "slug": "2026-11-china-semiconductor",
+      "title": "中国半导体制造产业链全景图：设备、材料、核心零部件与 HBM",
+      "description": "整合 Paul Triolo 研究事实、日期与争议，按制造工艺拆解中国半导体上下游，提供交互关系图、企业检索、先进封装流程、国产化成熟度及 2027–2028 跟踪框架。",
+      "date": "2026-11-24",
+      "tags": [
+        "Research Topic",
+        "Semiconductor",
+        "China",
+        "Supply Chain",
+        "HBM",
+        "半导体"
+      ],
+      "category": "industry",
+      "url": "https://reports.instap.net/reports/2026-11-china-semiconductor",
+      "textPath": "/report-text/2026-11-china-semiconductor.md",
+      "coverage": "rendered-initial-view-and-existing-data",
+      "dataPaths": [],
+      "textLength": 67720
+    },
+    {
+      "slug": "2026-11-data-center-ballots",
+      "title": "当地方选票遇上算力扩张：数据中心限制与中选权力地图",
+      "description": "18 个地方的数据中心限制、20 条项目 / 政策记录、州长换党与州议会控制权；地图按规划 MW 或预算显示规模，区分禁令、临时暂停、咨询票与罢免。",
+      "date": "2026-11-04",
+      "tags": [
+        "Data Centers",
+        "Midterms 2026",
+        "Map",
+        "AWS",
+        "Meta",
+        "State Power"
+      ],
+      "category": "viz",
+      "url": "https://reports.instap.net/reports/2026-11-data-center-ballots",
+      "textPath": "/report-text/2026-11-data-center-ballots.md",
+      "coverage": "existing-authored-data",
+      "dataPaths": [
+        "/data/data-center-ballots.json",
+        "/data/data-center-us-states.geojson"
+      ],
+      "textLength": 463
+    },
+    {
+      "slug": "2026-10-art-of-light",
+      "title": "当光改写世界：梵高、透纳与我的审美地图",
+      "description": "梵高与莫奈、透纳、蒙蒂切利和日本浮世绘的并排赏析；17 幅馆藏画作、个人偏好地图、氛围筛选与可放大的本地画廊。",
+      "date": "2026-10-14",
+      "tags": [
+        "艺术赏析",
+        "梵高",
+        "透纳",
+        "莫奈",
+        "光与氛围"
+      ],
+      "category": "art",
+      "url": "https://reports.instap.net/reports/2026-10-art-of-light",
+      "textPath": "/report-text/2026-10-art-of-light.md",
+      "coverage": "rendered-initial-view-and-existing-data",
+      "dataPaths": [],
+      "textLength": 36946
+    },
+    {
       "slug": "2026-10-kelly-criterion",
       "title": "Kelly Criterion：1000 条财富路径模拟器",
       "description": "调整下注比例、下注次数，观察 1000 条蒙特卡洛财富路径及中位数、P5、P95 和盈利概率，直观比较过度下注与凯利仓位。",
@@ -40,11 +102,12 @@
       "dataPaths": [
         "/data/model-lab-network.json",
         "/data/model-lab-world.geojson",
+        "/research-topics/model-lab-network/diagram-manifest.json",
         "/research-topics/model-lab-network/openai-research-records.json",
         "/research-topics/model-lab-network/openai-research.md",
         "/research-topics/model-lab-network/research.md"
       ],
-      "textLength": 377816
+      "textLength": 430955
     },
     {
       "slug": "2026-07-nvidia-memory-profit-pool",

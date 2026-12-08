@@ -1,0 +1,39 @@
+{
+  "renderer": {
+    "name": "mermaid",
+    "version": "12.4.1",
+    "browserBundleSha256": "9b5293fd4b93ee841010d1089147c585d2a29a7f9605070d2a0d8d3c32f90820"
+  },
+  "diagrams": {
+    "openai-partner-network": {
+      "file": "openai-partner-network-3d55293ed117.svg",
+      "sourceSha256": "a8bb55aa5f4628a4306439a52c98fa2bef07a180f8d87b643ce5f9b1f7b31622",
+      "width": 877,
+      "height": 2123
+    },
+    "openai-network-timeline": {
+      "file": "openai-network-timeline-b0a3b5726efa.svg",
+      "sourceSha256": "c341e0dc084e8783b3a7091ad1cc69ab9223ba3029ab80b72f3c7df657f6bae6",
+      "width": 1390,
+      "height": 1061
+    },
+    "openai-resource-portfolio": {
+      "file": "openai-resource-portfolio-09ab46632a45.svg",
+      "sourceSha256": "8eb8a66db5a564340f6c149b07ef07bfe44b0dcdde839dd561b0a6b5fa175701",
+      "width": 4356,
+      "height": 434
+    },
+    "openai-anthropic-infrastructure": {
+      "file": "openai-anthropic-infrastructure-9a2d352d41cf.svg",
+      "sourceSha256": "fbce6fc84efcc355f849fd1cbd1f032d5170653f940d6bd7cc7baf085b1c2226",
+      "width": 1387,
+      "height": 199
+    },
+    "anthropic-partner-network": {
+      "file": "anthropic-partner-network-efa3ad90bbbe.svg",
+      "sourceSha256": "cfbb632b549c536e32a22c5b64038649fc7b2e3913e1abd8b44c55e3177ada63",
+      "width": 2594,
+      "height": 952
+    }
+  }
+}

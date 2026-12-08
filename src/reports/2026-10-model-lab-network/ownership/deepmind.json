@@ -1,0 +1,167 @@
+{
+  "id": "deepmind",
+  "name": "Google DeepMind / Gemini",
+  "summary": "Google DeepMind develops Gemini within the Alphabet group. Alphabet’s April 2026 disclosures put Google co-founders Larry Page and Sergey Brin at about 52.7% of parent-company voting power combined. A standalone cap table for the model organization and individual lab stakes remain undisclosed.",
+  "sources": [
+    {
+      "id": "deepmind-google-ai-structure",
+      "title": "Google: Building for our AI future",
+      "url": "https://blog.google/company-news/inside-google/company-announcements/building-ai-future-april-2024/",
+      "date": "2024-04-18"
+    },
+    {
+      "id": "deepmind-alphabet-proxy-2026",
+      "title": "Alphabet 2026 proxy statement, common stock ownership and voting rights",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
+      "date": "2026-04-24"
+    },
+    {
+      "id": "deepmind-vanguard-13g",
+      "title": "Vanguard Capital Management Schedule 13G for Alphabet Class A",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000210011926000161/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "date": "2026-04-29"
+    },
+    {
+      "id": "deepmind-alphabet-10q-2026q1",
+      "title": "Alphabet first-quarter 2026 Form 10-Q, outstanding Class A common shares",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000048/goog-20260331.htm",
+      "date": "2026-04-30"
+    },
+    {
+      "id": "deepmind-alphabet-prospectus-2026",
+      "title": "Alphabet Class A and Class C prospectus supplement, ownership concentration",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526256375/d152107d424b5.htm",
+      "date": "2026-06-02"
+    },
+    {
+      "id": "deepmind-alphabet-10q-2026q3",
+      "title": "Alphabet third-quarter 2026 Form 10-Q, listed securities and outstanding shares",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+      "date": "2026-10-29"
+    },
+    {
+      "id": "deepmind-brin-form4-2026-12",
+      "title": "Sergey Brin Form 4, November 30, 2026 Alphabet share transactions",
+      "url": "https://www.sec.gov/Archives/edgar/data/1295032/000119312526485643/xslF345X06/ownership.xml",
+      "date": "2026-12-02"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Google DeepMind and Gemini",
+      "asOf": "2026-12-06",
+      "basis": "Public disclosures reviewed through December 6, 2026. Google’s organizational announcements describe the combination of DeepMind and Google Brain and the consolidation of foundation-model development in Google DeepMind.",
+      "rows": [
+        {
+          "holder": "Alphabet Inc. / Google",
+          "kind": "control",
+          "value": null,
+          "note": "Google DeepMind is the group’s foundation-model organization and develops Gemini. Alphabet reports shared AI research and development within its group results.",
+          "sourceIds": ["deepmind-google-ai-structure", "deepmind-alphabet-10q-2026q3"]
+        },
+        {
+          "holder": "Google DeepMind founders, employees and other holders",
+          "kind": "undisclosed",
+          "value": null,
+          "note": "The public disclosures reviewed give no standalone shareholder register or ownership percentages for the model organization.",
+          "sourceIds": ["deepmind-google-ai-structure", "deepmind-alphabet-10q-2026q3"]
+        }
+      ]
+    },
+    {
+      "title": "Alphabet voting power",
+      "asOf": "2026-04-06",
+      "basis": "Share of total Alphabet votes at the proxy record date, when 5,823,665,113 Class A shares carried one vote each and 835,779,041 Class B shares carried ten each. Class C generally carries no votes. The combined founder row already includes both individuals.",
+      "rows": [
+        {
+          "holder": "Larry Page and Sergey Brin combined",
+          "kind": "votes",
+          "value": 52.7,
+          "qualifier": "about",
+          "note": "Alphabet reported the combined voting power and that the two founders held about 89.4% of outstanding Class B shares at the same date.",
+          "sourceIds": ["deepmind-alphabet-proxy-2026", "deepmind-alphabet-prospectus-2026"]
+        },
+        {
+          "holder": "Larry Page",
+          "kind": "votes",
+          "value": 27.4,
+          "note": "The proxy lists 389,051,160 Alphabet Class B shares.",
+          "sourceIds": ["deepmind-alphabet-proxy-2026"]
+        },
+        {
+          "holder": "Sergey Brin",
+          "kind": "votes",
+          "value": 25.3,
+          "note": "The proxy lists 358,939,978 Alphabet Class B shares and 37,469 Class A shares. Brin later reported a November 30 Class B conversion in a transaction filing that supplies no same-date total voting-power denominator.",
+          "sourceIds": ["deepmind-alphabet-proxy-2026", "deepmind-brin-form4-2026-12"]
+        }
+      ]
+    },
+    {
+      "title": "Alphabet Class A beneficial ownership in Vanguard’s filing",
+      "asOf": "2026-03-31",
+      "basis": "Share of outstanding Alphabet Class A common stock reported on Schedule 13G. Alphabet’s Form 10-Q lists approximately 5,824 million Class A shares at March 31. Beneficial holdings can include client securities and overlap with fund and affiliate disclosures.",
+      "rows": [
+        {
+          "holder": "Vanguard Capital Management and specified affiliates",
+          "kind": "equity",
+          "value": 7.48,
+          "note": "The adviser reported 436,027,408 Class A shares, with sole voting power over 57,765,829. Its filing covers specified affiliates and client or fund positions. The former Vanguard Group aggregate discussed in Alphabet’s proxy covers a different date and reporting perimeter.",
+          "sourceIds": ["deepmind-vanguard-13g", "deepmind-alphabet-10q-2026q1", "deepmind-alphabet-proxy-2026"]
+        }
+      ]
+    },
+    {
+      "title": "Alphabet Class A beneficial ownership in the proxy",
+      "asOf": "2026-04-06",
+      "basis": "Share of 5,823,665,113 outstanding Alphabet Class A common shares, using the company’s proxy denominator and the older share count cited there. Beneficial ownership can overlap across managers, funds and affiliates.",
+      "rows": [
+        {
+          "holder": "BlackRock, Inc. through subsidiaries",
+          "kind": "equity",
+          "value": 6.1,
+          "note": "The proxy’s numerator of 356,934,964 Class A shares comes from a Schedule 13G/A filed February 12, 2024. The proxy percentage mixes that historical share count with the April 2026 class denominator.",
+          "sourceIds": ["deepmind-alphabet-proxy-2026"]
+        }
+      ]
+    },
+    {
+      "title": "Alphabet outstanding common shares by class",
+      "asOf": "2026-10-21",
+      "basis": "Share of about 12,294 million Alphabet Class A, B and C shares outstanding, calculated from the rounded Form 10-Q counts. Class totals include all holders. Preferred shares, dilution and market value are outside this share-count denominator.",
+      "rows": [
+        {
+          "holder": "Class A common stock (GOOGL)",
+          "kind": "equity",
+          "value": 47.9,
+          "qualifier": "about",
+          "note": "5,888 million shares outstanding. The class trades on Nasdaq and carries one vote per share.",
+          "sourceIds": ["deepmind-alphabet-10q-2026q3", "deepmind-alphabet-prospectus-2026"]
+        },
+        {
+          "holder": "Class B common stock",
+          "kind": "equity",
+          "value": 6.7,
+          "qualifier": "about",
+          "note": "827 million shares outstanding. The class carries ten votes per share.",
+          "sourceIds": ["deepmind-alphabet-10q-2026q3", "deepmind-alphabet-prospectus-2026"]
+        },
+        {
+          "holder": "Class C capital stock (GOOG)",
+          "kind": "equity",
+          "value": 45.4,
+          "qualifier": "about",
+          "note": "5,579 million shares outstanding. The class trades on Nasdaq and generally carries no votes.",
+          "sourceIds": ["deepmind-alphabet-10q-2026q3", "deepmind-alphabet-prospectus-2026"]
+        },
+        {
+          "holder": "Public float (non-affiliate common shares)",
+          "kind": "public-float",
+          "value": null,
+          "note": "The quarter’s reported share counts cover whole classes, including affiliate holdings. A non-affiliate float percentage for this date remains unverified.",
+          "sourceIds": ["deepmind-alphabet-10q-2026q3"]
+        }
+      ]
+    }
+  ]
+}

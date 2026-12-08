@@ -666,51 +666,24 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
   "capTableValuationLabel": "€21B post (Series D)",
   "capTable": [
    {
-    "holder": "Arthur Mensch (CEO)",
-    "barGroup": "founders",
-    "pct": 6.9,
-    "pctLow": 6.9,
-    "pctHigh": 13,
-    "grade": "estimate",
-    "date": "2025-09-11",
-    "sourceUrl": "https://www.bloomberg.com/news/articles/2025-09-11/first-ai-billionaires-emerge-from-french-homegrown-startup",
+    "holder": "Founders & employees (> 50%)",
+    "pct": 50,
+    "grade": "reported",
+    "date": "2026-09-24",
+    "sourceUrl": "https://www.lemonde.fr/en/economy/article/2026/09/24/arthur-mensch-ceo-of-french-start-up-mistral-ai-ai-is-software-it-can-be-controlled_6757890_19.html",
     "tone": 1,
-    "basis": "≥8% (Bloomberg, Sep-2025) diluted by the €3B/€21B Series D → ~6.9%. Other sources: ~13% each (RevenueMemo), ~35.5% combined (Clubic)."
-   },
-   {
-    "holder": "Guillaume Lample",
-    "barGroup": "founders",
-    "pct": 6.9,
-    "pctLow": 6.9,
-    "pctHigh": 13,
-    "grade": "estimate",
-    "date": "2025-09-11",
-    "sourceUrl": "https://www.bloomberg.com/news/articles/2025-09-11/first-ai-billionaires-emerge-from-french-homegrown-startup",
-    "tone": 1,
-    "basis": "Same method as above."
-   },
-   {
-    "holder": "Timothée Lacroix",
-    "barGroup": "founders",
-    "pct": 6.9,
-    "pctLow": 6.9,
-    "pctHigh": 13,
-    "grade": "estimate",
-    "date": "2025-09-11",
-    "sourceUrl": "https://www.bloomberg.com/news/articles/2025-09-11/first-ai-billionaires-emerge-from-french-homegrown-startup",
-    "tone": 1,
-    "basis": "Same method as above."
+    "basis": "CEO Arthur Mensch (Le Monde, 2026-09-24): founders and employees together hold “more than half” of the capital after Series D. Drawn at the 50% floor; the three co-founders’ individual stakes are not disclosed (Bloomberg Sep-2025: ≥8% each)."
    },
    {
     "holder": "ASML",
     "pct": 9.4,
     "pctLow": 9.4,
-    "pctHigh": 11,
+    "pctHigh": 11.1,
     "grade": "estimate",
     "date": "2026-09-08",
-    "sourceUrl": "https://www.freemalaysiatoday.com/category/business/2025/09/09/mistral-ai-raises-e1-7bil-as-asml-becomes-its-top-shareholder",
+    "sourceUrl": "https://ourbrand.asml.com/m/6ea363f69344ebd4/original/asml-2025-annual-report-based-on-ifrs.pdf#page=330",
     "tone": 0,
-    "basis": "~11% after leading Series C with €1.3B (Reuters, official-sourced), diluted by Series D assuming no pro-rata → ~9.4%."
+    "basis": "11.1% fully diluted at 2025 year-end (ASML IFRS annual report, official). ASML took part again in Series D for an undisclosed amount, so today’s stake lies between ~9.4% (no pro-rata) and 11.1% (full pro-rata)."
    },
    {
     "holder": "Samsung Electronics",
@@ -726,18 +699,12 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
     "residual": true,
     "grade": "derived",
     "date": "2026-12-08",
-    "basis": "Residual: a16z, Lightspeed, General Catalyst, Index, DST, NVIDIA, Bpifrance, Microsoft (2024 €15M convertible), PSG, Scaleup Europe Fund, Samsung, employees."
+    "basis": "Residual: a16z, Lightspeed, General Catalyst, Index, DST, NVIDIA, Bpifrance, Microsoft (2024 €15M convertible), Samsung, PSG, Scaleup Europe Fund, others. The CEO told the French National Assembly (2026-05-12) that VC firms held < 30% before Series D."
    }
   ],
-  "barGroups": {
-   "founders": {
-    "label": "3 co-founders",
-    "tone": 1
-   }
-  },
-  "capTableNote": "No official cap table. Founder stakes conflict across sources (range shown). Founders + employees reportedly retain a majority.",
+  "capTableNote": "No official cap table. Only two thresholds come from the CEO himself: founders + employees > 50% (Sep-2026) and VC firms < 30% (May-2026, pre-Series D). ASML’s 11.1% is from its own 2025 accounts.",
   "governance": [
-   "Founders and employees reportedly retain majority control.",
+   "Founders and employees hold more than half of the capital (CEO, Sep-2026).",
    "ASML was the largest outside holder after Series C (~11%, official-sourced); Samsung led Series D.",
    "Microsoft did not participate in Series D (Reuters)."
   ],
@@ -1600,7 +1567,7 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
   "amountKind": "invested",
   "pct": 9.4,
   "pctLow": 9.4,
-  "pctHigh": 11,
+  "pctHigh": 11.1,
   "pctGrade": "estimate",
   "grade": "official",
   "sourceUrl": "https://mistral.ai/news/mistral-ai-raises-1-7-b-to-accelerate-technological-progress-with-ai",
@@ -2323,14 +2290,6 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
   "figures": 3
  },
  {
-  "url": "https://www.bloomberg.com/news/articles/2025-09-11/first-ai-billionaires-emerge-from-french-homegrown-startup",
-  "label": null,
-  "dates": [
-   "2025-09-11"
-  ],
-  "figures": 3
- },
- {
   "url": "https://www.bloomberg.com/news/articles/2026-03-16/meta-to-spend-up-to-27-billion-on-ai-infrastructure-from-nebius",
   "label": null,
   "dates": [
@@ -2489,14 +2448,6 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
   "figures": 4
  },
  {
-  "url": "https://www.freemalaysiatoday.com/category/business/2025/09/09/mistral-ai-raises-e1-7bil-as-asml-becomes-its-top-shareholder",
-  "label": null,
-  "dates": [
-   "2026-09-08"
-  ],
-  "figures": 1
- },
- {
   "url": "https://www.ft.com/content/583ead66-467c-4bd5-84d0-ed5df7b5bf9c",
   "label": null,
   "dates": [
@@ -2558,6 +2509,14 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
   "label": null,
   "dates": [
    "2026-10-01"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.lemonde.fr/en/economy/article/2026/09/24/arthur-mensch-ceo-of-french-start-up-mistral-ai-ai-is-software-it-can-be-controlled_6757890_19.html",
+  "label": null,
+  "dates": [
+   "2026-09-24"
   ],
   "figures": 1
  },
@@ -2633,6 +2592,14 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
    "2026-01-09"
   ],
   "figures": 3
+ },
+ {
+  "url": "https://ourbrand.asml.com/m/6ea363f69344ebd4/original/asml-2025-annual-report-based-on-ifrs.pdf#page=330",
+  "label": null,
+  "dates": [
+   "2026-09-08"
+  ],
+  "figures": 1
  },
  {
   "url": "https://www.reuters.com/markets/deals/musks-xai-buys-social-media-platform-x-45-billion-2025-03-28/",
@@ -2887,6 +2854,330 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
 
 
 # Research appendix and legacy network data
+
+## Model lab ownership and voting rights
+
+Each table identifies the entity, date and share base. Bars use a 0–100% scale. Stripes mark the range allowed by a reported bound. Holdings can overlap where founders or institutions share voting authority.
+
+### OpenAI
+
+The OpenAI Foundation controls OpenAI Group PBC. The October 2025 table records ownership at recapitalization. Microsoft later reported about 24% on September 30, 2026, and SoftBank reported about 13% on October 1 using a different share base. A complete updated cap table could not be verified.
+
+#### October 2025 recapitalization · As of 2025-10-28
+
+OpenAI's equity breakdown at the recapitalization closing. Microsoft describes its stake as as-converted and diluted across all owners.
+
+- **OpenAI Foundation** · Equity interest · 26%. The Foundation also received a warrant for additional shares tied to a future valuation milestone. [OpenAI corporate structure and October 2025 recapitalization · 2025-10-28](https://openai.com/our-structure/)
+- **Microsoft** · Equity interest · about 27%. Microsoft disclosed this stake immediately after the recapitalization. [OpenAI corporate structure and October 2025 recapitalization · 2025-10-28](https://openai.com/our-structure/) · [Microsoft announcement on the OpenAI recapitalization · 2025-10-28](https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/)
+- **Current and former employees and investors** · Combined holder group · 47%. OpenAI published one combined figure for these groups at the recapitalization closing. [OpenAI corporate structure and October 2025 recapitalization · 2025-10-28](https://openai.com/our-structure/)
+
+#### SoftBank Group after the October 2026 investment · As of 2026-10-01
+
+SoftBank counts issued and outstanding common and preferred shares, assuming issuance of all preferred shares from the $122 billion round, plus outstanding and committed equity awards and convertible securities. It excludes the Foundation's warrants, treasury shares and unissued shares under the equity incentive plan.
+
+- **SoftBank Group via SoftBank Vision Fund 2** · Equity interest · about 13%. SoftBank Group reported $64.6 billion in cumulative investment after completing the third tranche of its 2026 follow-on investment. [SoftBank Group completion of the third follow-on investment tranche · 2026-10-01](https://group.softbank/en/news/press/20261001) · [SoftBank Group November 2026 investor briefing, slide 9 · 2026-11-10](https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/investor-presentation_q2fy2026_01_en.pdf#page=9)
+
+#### Microsoft's September 2026 filing · As of 2026-09-30
+
+Microsoft's reported as-converted interest in OpenAI Group PBC at quarter-end.
+
+- **Microsoft** · Equity interest · about 24%. Microsoft accounts for the investment under the equity method. [Microsoft Form 10-Q for the quarter ended September 30, 2026, Note 1 · 2026-10-28](https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm)
+
+#### Amazon's Series C preferred stock · As of 2026-09-30
+
+Investor filing for the nine months ended September 30, 2026.
+
+- **Amazon** · Equity interest · Share unverified. Amazon reported $50 billion invested in Series C preferred stock. Its filing leaves the ownership percentage undisclosed. [Amazon Form 10-Q for the quarter ended September 30, 2026 · 2026-10-30](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm)
+
+#### Foundation governance · As of 2026-09-09
+
+Special voting and governance rights established at recapitalization and reaffirmed by OpenAI in September 2026.
+
+- **OpenAI Foundation** · Governance or control · See terms. The Foundation alone appoints all OpenAI Group PBC directors and can replace them at any time. [OpenAI corporate structure and October 2025 recapitalization · 2025-10-28](https://openai.com/our-structure/) · [OpenAI Foundation board appointment and governance update · 2026-09-09](https://openai.com/index/paul-christiano-joins-openai-foundation-board/)
+
+#### Microsoft's June 2026 filing · As of 2026-06-30
+
+Microsoft's reported as-converted interest in OpenAI Group PBC at fiscal year-end.
+
+- **Microsoft** · Equity interest · about 25%. Microsoft attributed the decrease during its fiscal year to the recapitalization and other funding activity. [Microsoft Form 10-K for the year ended June 30, 2026, Note 1 · 2026-07-29](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm)
+
+#### Public disclosure status · As of 2026-12-06
+
+OpenAI's June 2026 announcement describes a confidential draft registration statement. A public issuer prospectus was unavailable at the research cutoff.
+
+- **Individual founders, employees and other investors** · Undisclosed holding · Share unverified. The cited issuer disclosures give a historical aggregate for employees and investors. A current holder-by-holder breakdown is unavailable. [OpenAI corporate structure and October 2025 recapitalization · 2025-10-28](https://openai.com/our-structure/) · [OpenAI announcement of confidential draft S-1 submission · 2026-06-08](https://openai.com/index/openai-submits-confidential-s-1/)
+
+#### Selected March 2026 round participants · As of 2026-03-31
+
+OpenAI disclosed $122 billion in round-wide committed capital at closing. The announcement gives participation roles.
+
+- **NVIDIA** · Financing participation · Participation only. Strategic anchor investor. The company announcement gives no ownership percentage. [OpenAI March 2026 financing announcement · 2026-03-31](https://openai.com/index/accelerating-the-next-phase-ai/)
+- **a16z, D. E. Shaw Ventures, MGX, TPG and T. Rowe Price-advised accounts** · Financing participation · Participation only. Named co-leads alongside SoftBank. The company announcement gives no investor-level ownership percentages. [OpenAI March 2026 financing announcement · 2026-03-31](https://openai.com/index/accelerating-the-next-phase-ai/)
+
+### Anthropic
+
+Anthropic, PBC completed its Nasdaq IPO on November 20, 2026. Anthropic Founders, LLC holds 50.1% of general stockholder votes through Class F. The Long-Term Benefit Trust holds separate Class T board election rights. The final prospectus identifies Amazon and Google as large holders of nonvoting Class N shares.
+
+#### Governance at the IPO close · As of 2026-11-20
+
+General stockholder votes come from Class A and Class F. Class T has separate board election and removal rights. Class E had zero shares outstanding at the offering and has a limited vote on specified trust matters when issued.
+
+- **Anthropic Founders, LLC** · Voting power · 50.1%. The LLC holds the sole Class F share. Each qualifying Continuing Founder has one internal vote under the LLC agreement. Class F has no economic rights and its general voting power is fixed until its sunset. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) · [Anthropic amended and restated certificate of incorporation · 2026-11-25](https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/exhibit31-closing8xk.htm) · [Anthropic Stockholders’ Agreement signed November 20, Form 8-K Exhibit 10.1 · 2026-11-25](https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/exhibit101-closing8xk.htm)
+- **Class A holders collectively** · Voting power · 49.9%. Each Class A share has one vote on general matters. The collective share of those votes applies while Class F remains outstanding. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) · [Anthropic amended and restated certificate of incorporation · 2026-11-25](https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/exhibit31-closing8xk.htm)
+- **Long-Term Benefit Trust** · Governance or control · See terms. Holds 100% of Class T, a single share with no economic rights. The trust generally elects and removes directors in four of the seven authorized board seats before the Class T sunset. One of its four seats was vacant at the IPO. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) · [Anthropic amended and restated certificate of incorporation · 2026-11-25](https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/exhibit31-closing8xk.htm) · [Anthropic Stockholders’ Agreement signed November 20, Form 8-K Exhibit 10.1 · 2026-11-25](https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/exhibit101-closing8xk.htm)
+- **Class N holders collectively** · Voting power · 0%. Class N carries economic rights equivalent to Class A and no general stockholder vote. Certain transfers convert it one-for-one into voting Class A. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) · [Anthropic amended and restated certificate of incorporation · 2026-11-25](https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/exhibit31-closing8xk.htm)
+
+#### Strategic holders’ share of all capital stock after the base offering · As of 2026-09-30
+
+Final prospectus estimates from September 30 holdings, adjusted for the base IPO and private placement. This case uses 13,219,642,276 capital shares, before exercise of the 147 million-share option. The subsequent Form 8-K confirms full exercise.
+
+- **Amazon.com, Inc. and affiliates** · Equity interest · 14.6%. The prospectus shows 1,936,452,353 nonvoting Class N shares. Its base case reflects partial AWS note conversion under the ownership cap. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) · [Anthropic IPO closing and private placement, Form 8-K · 2026-11-25](https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm)
+- **Google LLC** · Equity interest · 13.4%. The prospectus shows 1,774,959,745 nonvoting Class N shares, including the shares purchased in the concurrent private placement. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) · [Anthropic IPO closing and private placement, Form 8-K · 2026-11-25](https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm)
+
+#### Largest disclosed Class N positions · As of 2026-09-30
+
+The prospectus gives share counts before the IPO and private placement, and percentages of the 5,636,538,278 Class N shares after the placement. Class N percentages measure the share class.
+
+- **Amazon.com, Inc. and affiliates** · Equity interest · 34.4%. The prospectus gives 1,936,452,353 Class N shares both before and after the offering, after applying the preferred stock and AWS note conversions. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Google LLC** · Equity interest · 31.5%. The prospectus gives 1,654,477,818 Class N shares before the offering and 1,774,959,745 Class N shares after the placement. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+
+#### Pre-offering Class A beneficial ownership · As of 2026-09-30
+
+The prospectus uses a base of 6,626,752,642 Class A shares after specified pro forma conversion and issuance adjustments. Qualifying options and restricted stock units within 60 days of September 30 increase the denominator only for the relevant holder. Before the Class F issuance, the table shows the same percentages for general votes.
+
+- **Dario Amodei** · Equity interest · 3.6%. 240,637,980 Class A shares. Includes eligible awards and shares held through trusts. Donor-advised fund proxies appear in a separate row. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Daniela Amodei** · Equity interest · 3.6%. 241,408,940 Class A shares. Includes eligible options and RSUs held by her spouse. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Tom Brown** · Equity interest · 3.7%. 244,173,040 Class A shares. Includes shares held personally or through trusts and eligible awards. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Jack Clark** · Equity interest · 3.7%. 242,271,840 Class A shares. Includes shares held personally or through a trust and eligible awards. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Jared Kaplan** · Equity interest · 3.7%. 242,351,170 Class A shares. Includes shares held personally or through trusts and eligible awards. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Sam McCandlish** · Equity interest · 3.7%. 243,383,850 Class A shares. Includes shares held through trusts and eligible awards. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Christopher Olah** · Equity interest · 3.7%. 242,882,420 Class A shares. Includes shares held personally and eligible awards. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Dario Amodei with voting proxies** · Combined holder group · 3.7%. 245,259,100 Class A shares in the combined beneficial ownership row. This includes Dario Amodei’s separate position above and irrevocable proxies for 4,621,120 shares held by donor-advised funds. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Executive officers and directors, seven-person group** · Equity interest · 7.5%. 496,360,810 Class A shares. The group includes Dario and Daniela Amodei and overlaps individual listings. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+
+#### Post-offering Class A beneficial ownership in the base case · As of 2026-09-30
+
+The prospectus starts with the September 30 snapshot and adjusts for the IPO and placement without the later overallotment. The Class A base is 7,583,103,996 shares, plus eligible 60-day options and restricted stock units for each relevant holder.
+
+- **Dario Amodei** · Equity interest · 3.1%. 237,259,602 Class A shares after a sale of 3,378,378 shares in the IPO. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Daniela Amodei** · Equity interest · 3.1%. 238,030,562 Class A shares after a sale of 3,378,378 shares in the IPO. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Tom Brown** · Equity interest · 3.2%. 240,794,662 Class A shares after a sale of 3,378,378 shares in the IPO. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Jack Clark** · Equity interest · 3.1%. 238,893,462 Class A shares after a sale of 3,378,378 shares in the IPO. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Jared Kaplan** · Equity interest · 3.2%. 238,972,792 Class A shares after a sale of 3,378,378 shares in the IPO. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Sam McCandlish** · Equity interest · 3.2%. 240,005,472 Class A shares after a sale of 3,378,378 shares in the IPO. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Christopher Olah** · Equity interest · 3.2%. 239,504,042 Class A shares after a sale of 3,378,378 shares in the IPO. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Dario Amodei with voting proxies** · Combined holder group · 3.2%. 241,880,722 shares in the combined beneficial ownership row, including Dario Amodei’s separate position above and 4,621,120 donor-advised fund shares with voting proxies. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Executive officers and directors, seven-person group** · Equity interest · 6.4%. 489,604,054 Class A shares. The group includes Dario and Daniela Amodei and overlaps individual listings. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Krishna Rao** · Equity interest · less than 1%. 9,497,900 Class A shares, including eligible options. A December 1 Form 4 reports subsequent transactions using its own reporting basis. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) · [Krishna Rao’s Form 4 · 2026-12-01](https://www.sec.gov/Archives/edgar/data/2130357/000215800226000003/xslF345X06/form4-12012026_091245.xml)
+- **Reed Hastings** · Equity interest · less than 1%. 9,410 shares from eligible restricted stock units. Hastings disclaimed beneficial ownership of any IPO shares a donor-advised fund might buy. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Christopher Liddell** · Equity interest · less than 1%. 9,410 shares from eligible restricted stock units in this snapshot. The table excludes any purchases after the snapshot. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Vas Narasimhan** · Equity interest · less than 1%. 176,050 shares, including 169,770 through Bodhi LLC and 6,280 from eligible restricted stock units. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Spark Capital affiliates** · Undisclosed holding · Share unverified. The Yasmin Razavi footnote identifies affiliated holders and explains that she disclaims beneficial ownership of their shares. The principal stockholders table gives no aggregate Spark stake. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+
+#### Post-offering Class A holders’ general voting power in the base case · As of 2026-09-30
+
+The prospectus uses September 30 holdings adjusted for the base offering and placement. General votes count Class A and the Founder LLC’s Class F share. The founders’ individual percentages cover their Class A positions.
+
+- **Dario Amodei** · Voting power · 1.6%. General voting power attributed to this founder’s individual Class A position. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Daniela Amodei** · Voting power · 1.6%. General voting power attributed to this founder’s individual Class A position. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Tom Brown** · Voting power · 1.6%. General voting power attributed to this founder’s individual Class A position. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Jack Clark** · Voting power · 1.6%. General voting power attributed to this founder’s individual Class A position. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Jared Kaplan** · Voting power · 1.6%. General voting power attributed to this founder’s individual Class A position. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Sam McCandlish** · Voting power · 1.6%. General voting power attributed to this founder’s individual Class A position. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Christopher Olah** · Voting power · 1.6%. General voting power attributed to this founder’s individual Class A position. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Dario Amodei with voting proxies** · Voting power · 1.6%. The combined prospectus voting line includes the individual position above and the 4,621,120 donor-advised fund shares subject to voting proxies. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+- **Executive officers and directors, seven-person group** · Voting power · 3.2%. Includes Dario and Daniela Amodei and overlaps the individual voting percentages. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+
+#### IPO close and concurrent Class N private placement · As of 2026-11-20
+
+The closing filing confirms 1,127,000,000 Class A shares sold in the IPO and 313,253,007 Class N shares issued in the concurrent placement. The prospectus projects 13,366,642,276 total capital shares after full exercise of the underwriters’ option and gives each placement allocation.
+
+- **Public market investors** · Public float · Share unverified. Anthropic listed Class A shares on Nasdaq as ANT. The closing filing reports 1,103,351,354 company-issued shares and 23,648,646 shares from selling stockholders in the IPO. These are transaction volumes. A current free-float figure is undisclosed in these records. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) · [Anthropic IPO closing and private placement, Form 8-K · 2026-11-25](https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm)
+- **Google LLC** · Financing participation · Participation only. 120,481,927 Class N shares for approximately $10 billion in this placement. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) · [Anthropic IPO closing and private placement, Form 8-K · 2026-11-25](https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm)
+- **NVIDIA Corporation** · Financing participation · Participation only. 120,481,927 Class N shares for approximately $10 billion in this placement. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) · [Anthropic IPO closing and private placement, Form 8-K · 2026-11-25](https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm)
+- **Advanced Micro Devices, Inc.** · Financing participation · Participation only. 30,120,481 Class N shares for approximately $2.5 billion in this placement. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) · [Anthropic IPO closing and private placement, Form 8-K · 2026-11-25](https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm)
+- **Broadcom Inc.** · Financing participation · Participation only. 12,048,192 Class N shares for approximately $1 billion in this placement. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) · [Anthropic IPO closing and private placement, Form 8-K · 2026-11-25](https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm)
+- **Micron Technology, Inc.** · Financing participation · Participation only. 12,048,192 Class N shares for approximately $1 billion in this placement. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) · [Anthropic IPO closing and private placement, Form 8-K · 2026-11-25](https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm)
+- **Microsoft Corporation** · Financing participation · Participation only. 12,048,192 Class N shares for approximately $1 billion in this placement. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) · [Anthropic IPO closing and private placement, Form 8-K · 2026-11-25](https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm)
+- **TSMC Partners, Ltd.** · Financing participation · Participation only. 6,024,096 Class N shares for approximately $500 million in this placement. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) · [Anthropic IPO closing and private placement, Form 8-K · 2026-11-25](https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm)
+
+#### Public benefit fund contribution · As of 2026-06-30
+
+The percentage uses the fully diluted June 30 share count and assumes full conversion of Amazon’s notes. The contribution was part of the offering arrangements.
+
+- **Anthropic Public Benefit Fund** · Equity interest · 5%. Anthropic contributed 846,840,960 Class N shares to its wholly owned subsidiary. The shares are legally outstanding and excluded from consolidated financial statement share counts while the subsidiary holds them. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+
+#### Employee and service provider resale registration · As of 2026-09-30
+
+The Form S-8 resale prospectus covers specified sellers and provides a separate beneficial ownership table.
+
+- **Employees and other equity award recipients** · Employee interest · Share unverified. The resale filing covers 120,380,432 outstanding Class A shares acquired by specified current and former employees, directors, consultants and advisors and 1,505,949 shares underlying one executive’s exercisable options. Workforce-wide ownership is undisclosed. [Anthropic equity award resale prospectus, Form S-8 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074934/anthropicpbc-sx8resale.htm)
+
+#### Illustrative Amazon note conversion · As of 2026-09-30
+
+The final prospectus models full conversion of the remaining Amazon notes with the ownership cap waived and no other changes to the modeled share count.
+
+- **Amazon.com, Inc. and affiliates** · Equity interest · 23.6%. The illustration shows 3,484,128,662 Class N shares, or 48.5% of Class N. Amazon elected to leave the cap in place for the IPO. [Anthropic final IPO prospectus, Form 424B4 · 2026-11-19](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm)
+
+### Google DeepMind / Gemini
+
+Google DeepMind develops Gemini within the Alphabet group. Alphabet’s April 2026 disclosures put Google co-founders Larry Page and Sergey Brin at about 52.7% of parent-company voting power combined. A standalone cap table for the model organization and individual lab stakes remain undisclosed.
+
+#### Google DeepMind and Gemini · As of 2026-12-06
+
+Public disclosures reviewed through December 6, 2026. Google’s organizational announcements describe the combination of DeepMind and Google Brain and the consolidation of foundation-model development in Google DeepMind.
+
+- **Alphabet Inc. / Google** · Governance or control · See terms. Google DeepMind is the group’s foundation-model organization and develops Gemini. Alphabet reports shared AI research and development within its group results. [Google: Building for our AI future · 2024-04-18](https://blog.google/company-news/inside-google/company-announcements/building-ai-future-april-2024/) · [Alphabet third-quarter 2026 Form 10-Q, listed securities and outstanding shares · 2026-10-29](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm)
+- **Google DeepMind founders, employees and other holders** · Undisclosed holding · Share unverified. The public disclosures reviewed give no standalone shareholder register or ownership percentages for the model organization. [Google: Building for our AI future · 2024-04-18](https://blog.google/company-news/inside-google/company-announcements/building-ai-future-april-2024/) · [Alphabet third-quarter 2026 Form 10-Q, listed securities and outstanding shares · 2026-10-29](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm)
+
+#### Alphabet voting power · As of 2026-04-06
+
+Share of total Alphabet votes at the proxy record date, when 5,823,665,113 Class A shares carried one vote each and 835,779,041 Class B shares carried ten each. Class C generally carries no votes. The combined founder row already includes both individuals.
+
+- **Larry Page and Sergey Brin combined** · Voting power · about 52.7%. Alphabet reported the combined voting power and that the two founders held about 89.4% of outstanding Class B shares at the same date. [Alphabet 2026 proxy statement, common stock ownership and voting rights · 2026-04-24](https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm) · [Alphabet Class A and Class C prospectus supplement, ownership concentration · 2026-06-02](https://www.sec.gov/Archives/edgar/data/1652044/000119312526256375/d152107d424b5.htm)
+- **Larry Page** · Voting power · 27.4%. The proxy lists 389,051,160 Alphabet Class B shares. [Alphabet 2026 proxy statement, common stock ownership and voting rights · 2026-04-24](https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm)
+- **Sergey Brin** · Voting power · 25.3%. The proxy lists 358,939,978 Alphabet Class B shares and 37,469 Class A shares. Brin later reported a November 30 Class B conversion in a transaction filing that supplies no same-date total voting-power denominator. [Alphabet 2026 proxy statement, common stock ownership and voting rights · 2026-04-24](https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm) · [Sergey Brin Form 4, November 30, 2026 Alphabet share transactions · 2026-12-02](https://www.sec.gov/Archives/edgar/data/1295032/000119312526485643/xslF345X06/ownership.xml)
+
+#### Alphabet Class A beneficial ownership in Vanguard’s filing · As of 2026-03-31
+
+Share of outstanding Alphabet Class A common stock reported on Schedule 13G. Alphabet’s Form 10-Q lists approximately 5,824 million Class A shares at March 31. Beneficial holdings can include client securities and overlap with fund and affiliate disclosures.
+
+- **Vanguard Capital Management and specified affiliates** · Equity interest · 7.48%. The adviser reported 436,027,408 Class A shares, with sole voting power over 57,765,829. Its filing covers specified affiliates and client or fund positions. The former Vanguard Group aggregate discussed in Alphabet’s proxy covers a different date and reporting perimeter. [Vanguard Capital Management Schedule 13G for Alphabet Class A · 2026-04-29](https://www.sec.gov/Archives/edgar/data/1652044/000210011926000161/xslSCHEDULE_13G_X02/primary_doc.xml) · [Alphabet first-quarter 2026 Form 10-Q, outstanding Class A common shares · 2026-04-30](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000048/goog-20260331.htm) · [Alphabet 2026 proxy statement, common stock ownership and voting rights · 2026-04-24](https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm)
+
+#### Alphabet Class A beneficial ownership in the proxy · As of 2026-04-06
+
+Share of 5,823,665,113 outstanding Alphabet Class A common shares, using the company’s proxy denominator and the older share count cited there. Beneficial ownership can overlap across managers, funds and affiliates.
+
+- **BlackRock, Inc. through subsidiaries** · Equity interest · 6.1%. The proxy’s numerator of 356,934,964 Class A shares comes from a Schedule 13G/A filed February 12, 2024. The proxy percentage mixes that historical share count with the April 2026 class denominator. [Alphabet 2026 proxy statement, common stock ownership and voting rights · 2026-04-24](https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm)
+
+#### Alphabet outstanding common shares by class · As of 2026-10-21
+
+Share of about 12,294 million Alphabet Class A, B and C shares outstanding, calculated from the rounded Form 10-Q counts. Class totals include all holders. Preferred shares, dilution and market value are outside this share-count denominator.
+
+- **Class A common stock (GOOGL)** · Equity interest · about 47.9%. 5,888 million shares outstanding. The class trades on Nasdaq and carries one vote per share. [Alphabet third-quarter 2026 Form 10-Q, listed securities and outstanding shares · 2026-10-29](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm) · [Alphabet Class A and Class C prospectus supplement, ownership concentration · 2026-06-02](https://www.sec.gov/Archives/edgar/data/1652044/000119312526256375/d152107d424b5.htm)
+- **Class B common stock** · Equity interest · about 6.7%. 827 million shares outstanding. The class carries ten votes per share. [Alphabet third-quarter 2026 Form 10-Q, listed securities and outstanding shares · 2026-10-29](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm) · [Alphabet Class A and Class C prospectus supplement, ownership concentration · 2026-06-02](https://www.sec.gov/Archives/edgar/data/1652044/000119312526256375/d152107d424b5.htm)
+- **Class C capital stock (GOOG)** · Equity interest · about 45.4%. 5,579 million shares outstanding. The class trades on Nasdaq and generally carries no votes. [Alphabet third-quarter 2026 Form 10-Q, listed securities and outstanding shares · 2026-10-29](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm) · [Alphabet Class A and Class C prospectus supplement, ownership concentration · 2026-06-02](https://www.sec.gov/Archives/edgar/data/1652044/000119312526256375/d152107d424b5.htm)
+- **Public float (non-affiliate common shares)** · Public float · Share unverified. The quarter’s reported share counts cover whole classes, including affiliate holdings. A non-affiliate float percentage for this date remains unverified. [Alphabet third-quarter 2026 Form 10-Q, listed securities and outstanding shares · 2026-10-29](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm)
+
+### Meta / Llama
+
+Llama is a Meta Platforms model family. Meta reported that co-founder Mark Zuckerberg held about 60.6% of parent-company voting power and 13.4% of its outstanding economic interests on October 1, 2026. A standalone cap table for Llama or Meta’s model organization remains undisclosed.
+
+#### Meta’s model organization · As of 2026-12-06
+
+Attribution to Meta Platforms from public announcements and SEC disclosures reviewed through December 6, 2026.
+
+- **Meta Platforms, Inc.** · Governance or control · See terms. Meta introduced its AI app with Llama 4 in 2025. In 2026, it separately attributed the Muse series to its Meta Superintelligence Labs organization. [Meta introduces its Llama 4-powered Meta AI app · 2025-04-29](https://about.fb.com/news/2025/04/introducing-meta-ai-app-new-way-access-ai-assistant/) · [Meta introduces Muse Spark from Meta Superintelligence Labs · 2026-04-08](https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/) · [Meta Platforms definitive information statement, ownership and Class C recapitalization · 2026-11-02](https://www.sec.gov/Archives/edgar/data/1326801/000162828026068935/meta-20261102.htm)
+- **Model organization employees and other holders** · Undisclosed holding · Share unverified. The public disclosures reviewed give no standalone shareholder register or ownership percentages for Llama or Meta Superintelligence Labs. [Meta introduces its Llama 4-powered Meta AI app · 2025-04-29](https://about.fb.com/news/2025/04/introducing-meta-ai-app-new-way-access-ai-assistant/) · [Meta introduces Muse Spark from Meta Superintelligence Labs · 2026-04-08](https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/) · [Meta Platforms definitive information statement, ownership and Class C recapitalization · 2026-11-02](https://www.sec.gov/Archives/edgar/data/1326801/000162828026068935/meta-20261102.htm)
+
+#### Meta Platforms voting power · As of 2026-10-01
+
+Share of total Meta votes as of October 1, 2026. Meta reported 2,214,455,318 Class A shares with one vote each and 341,786,026 Class B shares with ten votes each. The November 2 statement set January 19, 2027 for the charter amendment authorizing non-voting Class C. On November 23, Meta reported it would defer Class C issuance during the Delaware pre-trial and trial proceedings, with trial scheduled for April 19, 2027.
+
+- **Mark Zuckerberg** · Voting power · about 60.6%. The November statement attributes about 99.8% of Meta’s Class B shares to Zuckerberg. Meta’s annual proxy gives 60.8% of total votes at its earlier April 1 record date. [Meta Platforms definitive information statement, ownership and Class C recapitalization · 2026-11-02](https://www.sec.gov/Archives/edgar/data/1326801/000162828026068935/meta-20261102.htm) · [Meta Platforms 2026 proxy statement, beneficial ownership · 2026-04-16](https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm) · [Meta Platforms Form 8-K, Class C litigation and issuance timing · 2026-11-23](https://www.sec.gov/Archives/edgar/data/1326801/000162828026075541/meta-20261118.htm)
+
+#### Meta Platforms economic interest · As of 2026-10-01
+
+Share of Meta’s total outstanding economic interests across 2,556,241,344 Class A and Class B common shares.
+
+- **Mark Zuckerberg** · Equity interest · about 13.4%. Meta reported beneficial ownership of 1,220,703 Class A shares and 341,215,148 Class B shares, including holdings through related entities. These are the same shares underlying his voting-power figure and the percentages use different denominators. [Meta Platforms definitive information statement, ownership and Class C recapitalization · 2026-11-02](https://www.sec.gov/Archives/edgar/data/1326801/000162828026068935/meta-20261102.htm)
+
+#### Meta Class A beneficial ownership · As of 2026-10-01
+
+Share of 2,214,455,318 Meta Class A shares outstanding, using the October 1 denominator and earlier filings cited in Meta’s November information statement. Adviser-reported positions can overlap with fund, affiliate and client holdings.
+
+- **Entities affiliated with Vanguard Capital Management** · Equity interest · 7.4%. Meta uses the 163,839,861 shares in the Schedule 13G reporting on March 31, 2026. The adviser reported sole voting power over 21,701,704 of those shares. [Meta Platforms definitive information statement, ownership and Class C recapitalization · 2026-11-02](https://www.sec.gov/Archives/edgar/data/1326801/000162828026068935/meta-20261102.htm) · [Vanguard Capital Management Schedule 13G for Meta Class A · 2026-04-30](https://www.sec.gov/Archives/edgar/data/1326801/000210011926000840/xslSCHEDULE_13G_X02/primary_doc.xml)
+- **Entities affiliated with BlackRock** · Equity interest · 7.1%. Meta uses the 157,849,942 shares from a Schedule 13G/A filed February 12, 2024. The statement pairs that historical share count with the October 2026 class denominator. [Meta Platforms definitive information statement, ownership and Class C recapitalization · 2026-11-02](https://www.sec.gov/Archives/edgar/data/1326801/000162828026068935/meta-20261102.htm)
+- **Public float (non-affiliate Class A common shares)** · Public float · Share unverified. Class A trades on Nasdaq as META. The outstanding total includes all holders of the class. A non-affiliate float percentage for this date remains unverified. [Meta Platforms definitive information statement, ownership and Class C recapitalization · 2026-11-02](https://www.sec.gov/Archives/edgar/data/1326801/000162828026068935/meta-20261102.htm)
+
+### xAI / Grok
+
+SpaceX acquired the xAI holding company on February 2, 2026. Grok now sits within SpaceX’s Super Intelligence segment and the operating companies use the SpaceX Super Intelligence name. Historical xAI financing took place before the acquisition. Public SPCX shares represent ownership in SpaceX.
+
+#### SpaceX acquisition of the xAI holding company · As of 2026-02-02
+
+The percentage is the direct stake in the xAI holding company acquired at closing. SpaceX’s IPO prospectus identifies the post-merger holding company as X.AI Holdings LLC.
+
+- **Space Exploration Technologies Corp.** · Equity interest · 100%. SpaceX acquired X.AI Holdings Corp. as a wholly owned subsidiary. The holding company had acquired full ownership of X.AI Corp. and X Holdings Corp. on March 28, 2025. [SpaceX final IPO prospectus, Form 424B4 · 2026-06-12](https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm) · [SpaceX Q3 2026 Form 10-Q, Common Control Mergers · 2026-10-22](https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm)
+
+#### Grok operator and reporting segment · As of 2026-11-12
+
+SpaceX’s September-quarter SEC filing identifies the reporting segment. Grok’s consumer terms and a state filing identify the operating entities’ later names.
+
+- **SpaceX Super Intelligence segment** · Governance or control · See terms. SpaceX reports Grok in this segment. Grok’s October 27 consumer terms name SpaceX Super Intelligence LLC as the provider. Florida records show the corporation formerly called SpaceXAI Corp. filed its name change to SpaceX Super Intelligence Corp. on November 12. [SpaceX Q3 2026 Form 10-Q, Common Control Mergers · 2026-10-22](https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm) · [SpaceX Super Intelligence consumer terms for Grok · 2026-10-27](https://spacexsi.com/legal/terms-of-service) · [Florida Division of Corporations, SpaceX Super Intelligence Corp. name change · 2026-11-12](https://search.sunbiz.org/Inquiry/CorporationSearch/SearchResultDetail?aggregateId=forp-f24000001536-4a7de31f-4cb9-4265-9b9c-f4f46a4b8085&directionType=CurrentList&inquirytype=EntityName&listNameOrder=XAGMAFAMILYSERVICES+L190003022540&searchNameOrder=XAI+F240000015360&searchTerm=XAD+TRANSPORT+LLC)
+
+#### Founder voting interest before the SpaceX acquisition · As of 2026-02-02
+
+SpaceX’s prospectus describes the arrangements immediately preceding the common-control merger. The percentage refers to historical xAI voting power.
+
+- **Elon Musk** · Voting power · more than 50%. SpaceX disclosed that Musk had majority voting power in xAI before the merger. The prospectus gives no exact xAI voting or equity percentage for him in that disclosure. [SpaceX final IPO prospectus, Form 424B4 · 2026-06-12](https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm)
+
+#### Disclosed pre-acquisition Series E participation · As of 2026-01-06
+
+The original company announcement lists participants in the $20 billion round. It gives neither individual amounts nor ownership percentages for those named here.
+
+- **Baron Capital Group** · Financing participation · Participation only. Named investor in the Series E announcement. [xAI Series E financing announcement · 2026-01-06](https://spacexsi.com/news/series-e)
+- **Fidelity Management & Research Company** · Financing participation · Participation only. Named investor in the Series E announcement. [xAI Series E financing announcement · 2026-01-06](https://spacexsi.com/news/series-e)
+- **MGX** · Financing participation · Participation only. Named investor in the Series E announcement. [xAI Series E financing announcement · 2026-01-06](https://spacexsi.com/news/series-e)
+- **Qatar Investment Authority** · Financing participation · Participation only. Named investor in the Series E announcement. [xAI Series E financing announcement · 2026-01-06](https://spacexsi.com/news/series-e)
+- **StepStone Group** · Financing participation · Participation only. Named investor in the Series E announcement. [xAI Series E financing announcement · 2026-01-06](https://spacexsi.com/news/series-e)
+- **Valor Equity Partners** · Financing participation · Participation only. Named investor in the Series E announcement. [xAI Series E financing announcement · 2026-01-06](https://spacexsi.com/news/series-e)
+- **Cisco Investments** · Financing participation · Participation only. Named strategic investor in the Series E announcement. [xAI Series E financing announcement · 2026-01-06](https://spacexsi.com/news/series-e)
+- **NVIDIA** · Financing participation · Participation only. Named strategic investor in the Series E announcement. [xAI Series E financing announcement · 2026-01-06](https://spacexsi.com/news/series-e)
+
+#### Earlier investors named in Series C · As of 2024-12-23
+
+Selected investors from xAI’s $6 billion Series C announcement. It provides participation evidence with no investor-level ownership percentages.
+
+- **Andreessen Horowitz** · Financing participation · Participation only. Named investor in the Series C announcement. [xAI Series C financing announcement · 2024-12-23](https://spacexsi.com/news/series-c)
+- **Sequoia Capital** · Financing participation · Participation only. Named investor in the Series C announcement. [xAI Series C financing announcement · 2024-12-23](https://spacexsi.com/news/series-c)
+- **Kingdom Holding** · Financing participation · Participation only. Named investor in the Series C announcement. [xAI Series C financing announcement · 2024-12-23](https://spacexsi.com/news/series-c)
+- **BlackRock** · Financing participation · Participation only. Named investor in the Series C announcement. [xAI Series C financing announcement · 2024-12-23](https://spacexsi.com/news/series-c)
+- **Advanced Micro Devices, Inc.** · Financing participation · Participation only. Named strategic investor in the Series C announcement. [xAI Series C financing announcement · 2024-12-23](https://spacexsi.com/news/series-c)
+
+#### Tesla investment settlement · As of 2026-03-12
+
+The Tesla agreement was signed before the merger and settled afterward in shares issued by SpaceX, as disclosed in SpaceX’s prospectus.
+
+- **Tesla, Inc.** · Financing participation · Participation only. Tesla agreed to invest $2 billion in xAI Series E preferred stock on January 16. The right converted into a right to SpaceX Class A shares when SpaceX acquired xAI. SpaceX issued approximately 3.8 million pre-split Class A shares to Tesla on March 12. [SpaceX final IPO prospectus, Form 424B4 · 2026-06-12](https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm)
+
+### Mistral AI
+
+Mistral AI remains privately held. Its CEO reported that founders and employees together held more than half the company's capital in September 2026. ASML disclosed its 2025 stake and participated again in the September 2026 Series D. Its post-Series D percentage remains undisclosed.
+
+#### Founders and employees after Series D · As of 2026-09-24
+
+Share of company capital as described by CEO and co-founder Arthur Mensch in a published interview. The interview gives no dilution basis or voting percentage.
+
+- **Founders and employees** · Combined holder group · more than 50%. Mensch gave one combined threshold. Mistral's co-founders are Arthur Mensch, Guillaume Lample and Timothée Lacroix. [Mistral AI CEO Arthur Mensch's September 2026 interview with Le Monde · 2026-09-24](https://www.lemonde.fr/en/economy/article/2026/09/24/arthur-mensch-ceo-of-french-start-up-mistral-ai-ai-is-software-it-can-be-controlled_6757890_19.html) · [Arthur Mensch testimony to the French National Assembly · 2026-05-12](https://www.assemblee-nationale.fr/dyn/opendata/CRCANR5L17S2026PO878304N042.html)
+
+#### September 2026 Series D · As of 2026-09-08
+
+Mistral announced €3 billion in Series D equity financing at a post-money valuation above €21 billion. The release identifies the lead, co-leads and other participants.
+
+- **Samsung Electronics** · Equity interest · Share unverified. Samsung confirmed it acquired a strategic equity stake as the lead investor. Its ownership percentage is undisclosed. [Mistral AI Series D funding announcement · 2026-09-08](https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier/) · [Samsung Electronics Mistral AI investment and partnership announcement · 2026-09-08](https://news.samsungsemiconductor.com/global/samsung-and-mistral-ai-announce-strategic-partnership-for-intelligence-driven-semiconductor-infrastructure/)
+- **ASML** · Undisclosed holding · Share unverified. ASML participated again as an existing investor. Its October 2026 results interview discussed revaluation of its initial investment without giving a new ownership percentage. [Mistral AI Series D funding announcement · 2026-09-08](https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier/) · [ASML Q3 2026 results interview transcript · 2026-10-14](https://www.investor.asml.com/static-files/7ec38683-352c-4cc9-923e-c2af8199e876)
+- **Scaleup Europe Fund and PSG Equity** · Financing participation · Participation only. EQT manages Scaleup Europe Fund. PSG Equity was already a shareholder. Their individual stakes are undisclosed in the round announcement. [Mistral AI Series D funding announcement · 2026-09-08](https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier/)
+- **Advent, BlackRock-managed funds and accounts, and Luxembourg** · Financing participation · Participation only. Mistral named these as new investors in the round. [Mistral AI Series D funding announcement · 2026-09-08](https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier/)
+- **NVIDIA and other existing investors** · Financing participation · Participation only. Mistral's announcement names NVIDIA, a16z, Bpifrance, General Catalyst, Lightspeed, Salesforce Ventures and other returning participants. [Mistral AI Series D funding announcement · 2026-09-08](https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier/)
+
+#### T.Capital's Series D investment disclosure · As of 2026-11-19
+
+Deutsche Telekom's November announcement about its investment arm's Series D participation.
+
+- **T.Capital Tech Fund** · Financing participation · Participation only. Deutsche Telekom reported a €100 million investment with no ownership percentage. [Deutsche Telekom announcement of T.Capital Tech Fund's Mistral investment · 2026-11-19](https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/11/deutsche-telekom-advances-sovereign-ai-in-germany)
+
+#### Venture capital before Series D · As of 2026-05-12
+
+Share of company capital as described by the CEO in parliamentary testimony before the Series D financing.
+
+- **Venture capital firms** · Equity interest · less than 30%. Mensch gave a threshold for the venture capital firms as a group. [Arthur Mensch testimony to the French National Assembly · 2026-05-12](https://www.assemblee-nationale.fr/dyn/opendata/CRCANR5L17S2026PO878304N042.html)
+
+#### ASML's disclosed 2025 stake · As of 2025-12-31
+
+Fully diluted equity reported in ASML's year-end IFRS financial statements before Mistral's Series D.
+
+- **ASML** · Equity interest · 11.1%. ASML led the September 2025 Series C with €1.3 billion and initially announced the resulting stake as about 11%. [ASML Series C investment and strategic partnership announcement · 2025-09-09](https://www.asml.com/en/news/press-releases/2025/asml-mistral-ai-enter-strategic-partnership) · [ASML 2025 annual report based on IFRS, equity investments note · 2026-02-25](https://ourbrand.asml.com/m/6ea363f69344ebd4/original/asml-2025-annual-report-based-on-ifrs.pdf#page=330)
 
 > Integration note: Supplied by the author from drr.md, research date 2026-10-08. Source links and conclusions are attributed to that report and were not independently reverified during integration. Negative findings reflect its search scope.
 
@@ -5133,6 +5424,7 @@ The supplied draft’s SpaceX assessment is limited to its own search scope. Exi
 
 - https://reports.instap.net/data/model-lab-network.json
 - https://reports.instap.net/data/model-lab-world.geojson
+- https://reports.instap.net/research-topics/model-lab-network/diagram-manifest.json
 - https://reports.instap.net/research-topics/model-lab-network/openai-research-records.json
 - https://reports.instap.net/research-topics/model-lab-network/openai-research.md
 - https://reports.instap.net/research-topics/model-lab-network/research.md

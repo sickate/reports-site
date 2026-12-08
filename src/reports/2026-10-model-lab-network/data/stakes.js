@@ -190,7 +190,7 @@ export const STAKES = [
   { id: 'mgx-stargate', investor: 'mgx', investee: 'stargate', direction: 'upstream', instrument: 'commitment', date: '2025-01-21',
     amountB: 7, amountKind: 'conditional', grade: 'reported', sourceUrl: 'https://datacenterdynamics.com/en/news/openai-and-softbank-to-both-invest-19bn-in-stargate-report', basis: 'MGX ~$7B (The Information).' },
   { id: 'asml-mistral', investor: 'asml', investee: 'mistral', direction: 'downstream', instrument: 'equity', date: '2025-09-09',
-    amountB: 1.48, amountKind: 'invested', pct: 9.4, pctLow: 9.4, pctHigh: 11, pctGrade: 'estimate', grade: 'official', sourceUrl: SRC.mistralC,
+    amountB: 1.48, amountKind: 'invested', pct: 9.4, pctLow: 9.4, pctHigh: 11.1, pctGrade: 'estimate', grade: 'official', sourceUrl: SRC.mistralC,
     basis: '€1.3B lead of Series C (≈$1.48B at the derived 1.14 EUR/USD). ~11% after C, ~9.4% after D (estimate).' },
 ];
 

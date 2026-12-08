@@ -10,6 +10,7 @@ import FlowSankey from './components/FlowSankey.jsx';
 import CapTables, { SmallLabs } from './components/CapTables.jsx';
 import ComputeSection from './components/ComputeSection.jsx';
 import Methodology from './components/Methodology.jsx';
+import Ownership from './Ownership.jsx';
 
 function money(v, cur) { return cur === 'EUR' ? fmtB(v, 'EUR') : fmtB(v); }
 
@@ -42,7 +43,7 @@ export default function ModelLabNetwork() {
           <h1>Model Lab 势力范围与股权结构 <small>Spheres of influence &amp; cap tables</small></h1>
           <p className="mln-lede">Who owns the frontier labs, and what each cloud, chip and capital giant has bought into, upstream and downstream. Every figure is tagged official, reported, estimate or derived, with its source.</p>
           <nav className="mln-toc" aria-label="Sections">
-            <a href="#spheres">1 势力范围</a><a href="#flow">2 资本与算力流向</a><a href="#captables">3 股权结构</a><a href="#compute">4 算力采购承诺</a><a href="#method">5 方法与来源</a>
+            <a href="#spheres">1 势力范围</a><a href="#flow">2 资本与算力流向</a><a href="#captables">3 股权结构</a><a href="#model-lab-ownership">3b 持股与投票权披露</a><a href="#compute">4 算力采购承诺</a><a href="#method">5 方法与来源</a>
           </nav>
         </header>
 
@@ -69,6 +70,8 @@ export default function ModelLabNetwork() {
           <CapTables />
           <h3 className="mln-h3">Other labs <small>其他实验室 · no meaningful public cap table</small></h3>
           <SmallLabs />
+          <h3 className="mln-h3">Filing-level ownership &amp; voting disclosures <small>逐份文件的持股与投票权披露 · each table keeps its own date and share base</small></h3>
+          <Ownership />
         </section>
 
         <section className="mln-section">

@@ -1,0 +1,124 @@
+{
+  "id": "meta",
+  "name": "Meta / Llama",
+  "summary": "Llama is a Meta Platforms model family. Meta reported that co-founder Mark Zuckerberg held about 60.6% of parent-company voting power and 13.4% of its outstanding economic interests on October 1, 2026. A standalone cap table for Llama or Meta’s model organization remains undisclosed.",
+  "sources": [
+    {
+      "id": "metalab-llama-launch",
+      "title": "Meta introduces its Llama 4-powered Meta AI app",
+      "url": "https://about.fb.com/news/2025/04/introducing-meta-ai-app-new-way-access-ai-assistant/",
+      "date": "2025-04-29"
+    },
+    {
+      "id": "metalab-muse-spark",
+      "title": "Meta introduces Muse Spark from Meta Superintelligence Labs",
+      "url": "https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/",
+      "date": "2026-04-08"
+    },
+    {
+      "id": "metalab-meta-proxy-2026",
+      "title": "Meta Platforms 2026 proxy statement, beneficial ownership",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm",
+      "date": "2026-04-16"
+    },
+    {
+      "id": "metalab-vanguard-13g",
+      "title": "Vanguard Capital Management Schedule 13G for Meta Class A",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000210011926000840/xslSCHEDULE_13G_X02/primary_doc.xml",
+      "date": "2026-04-30"
+    },
+    {
+      "id": "metalab-meta-14c-2026",
+      "title": "Meta Platforms definitive information statement, ownership and Class C recapitalization",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026068935/meta-20261102.htm",
+      "date": "2026-11-02"
+    },
+    {
+      "id": "metalab-meta-8k-class-c",
+      "title": "Meta Platforms Form 8-K, Class C litigation and issuance timing",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026075541/meta-20261118.htm",
+      "date": "2026-11-23"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Meta’s model organization",
+      "asOf": "2026-12-06",
+      "basis": "Attribution to Meta Platforms from public announcements and SEC disclosures reviewed through December 6, 2026.",
+      "rows": [
+        {
+          "holder": "Meta Platforms, Inc.",
+          "kind": "control",
+          "value": null,
+          "note": "Meta introduced its AI app with Llama 4 in 2025. In 2026, it separately attributed the Muse series to its Meta Superintelligence Labs organization.",
+          "sourceIds": ["metalab-llama-launch", "metalab-muse-spark", "metalab-meta-14c-2026"]
+        },
+        {
+          "holder": "Model organization employees and other holders",
+          "kind": "undisclosed",
+          "value": null,
+          "note": "The public disclosures reviewed give no standalone shareholder register or ownership percentages for Llama or Meta Superintelligence Labs.",
+          "sourceIds": ["metalab-llama-launch", "metalab-muse-spark", "metalab-meta-14c-2026"]
+        }
+      ]
+    },
+    {
+      "title": "Meta Platforms voting power",
+      "asOf": "2026-10-01",
+      "basis": "Share of total Meta votes as of October 1, 2026. Meta reported 2,214,455,318 Class A shares with one vote each and 341,786,026 Class B shares with ten votes each. The November 2 statement set January 19, 2027 for the charter amendment authorizing non-voting Class C. On November 23, Meta reported it would defer Class C issuance during the Delaware pre-trial and trial proceedings, with trial scheduled for April 19, 2027.",
+      "rows": [
+        {
+          "holder": "Mark Zuckerberg",
+          "kind": "votes",
+          "value": 60.6,
+          "qualifier": "about",
+          "note": "The November statement attributes about 99.8% of Meta’s Class B shares to Zuckerberg. Meta’s annual proxy gives 60.8% of total votes at its earlier April 1 record date.",
+          "sourceIds": ["metalab-meta-14c-2026", "metalab-meta-proxy-2026", "metalab-meta-8k-class-c"]
+        }
+      ]
+    },
+    {
+      "title": "Meta Platforms economic interest",
+      "asOf": "2026-10-01",
+      "basis": "Share of Meta’s total outstanding economic interests across 2,556,241,344 Class A and Class B common shares.",
+      "rows": [
+        {
+          "holder": "Mark Zuckerberg",
+          "kind": "equity",
+          "value": 13.4,
+          "qualifier": "about",
+          "note": "Meta reported beneficial ownership of 1,220,703 Class A shares and 341,215,148 Class B shares, including holdings through related entities. These are the same shares underlying his voting-power figure and the percentages use different denominators.",
+          "sourceIds": ["metalab-meta-14c-2026"]
+        }
+      ]
+    },
+    {
+      "title": "Meta Class A beneficial ownership",
+      "asOf": "2026-10-01",
+      "basis": "Share of 2,214,455,318 Meta Class A shares outstanding, using the October 1 denominator and earlier filings cited in Meta’s November information statement. Adviser-reported positions can overlap with fund, affiliate and client holdings.",
+      "rows": [
+        {
+          "holder": "Entities affiliated with Vanguard Capital Management",
+          "kind": "equity",
+          "value": 7.4,
+          "note": "Meta uses the 163,839,861 shares in the Schedule 13G reporting on March 31, 2026. The adviser reported sole voting power over 21,701,704 of those shares.",
+          "sourceIds": ["metalab-meta-14c-2026", "metalab-vanguard-13g"]
+        },
+        {
+          "holder": "Entities affiliated with BlackRock",
+          "kind": "equity",
+          "value": 7.1,
+          "note": "Meta uses the 157,849,942 shares from a Schedule 13G/A filed February 12, 2024. The statement pairs that historical share count with the October 2026 class denominator.",
+          "sourceIds": ["metalab-meta-14c-2026"]
+        },
+        {
+          "holder": "Public float (non-affiliate Class A common shares)",
+          "kind": "public-float",
+          "value": null,
+          "note": "Class A trades on Nasdaq as META. The outstanding total includes all holders of the class. A non-affiliate float percentage for this date remains unverified.",
+          "sourceIds": ["metalab-meta-14c-2026"]
+        }
+      ]
+    }
+  ]
+}

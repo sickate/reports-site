@@ -2,7 +2,7 @@
 set -e
 
 # Configuration
-REMOTE_USER="tzhu"
+REMOTE_USER="${DEPLOY_SSH_USER:-tzhu}"
 REMOTE_HOST="maru"
 REMOTE_PATH="/var/www/reports"
 BUILD_DIR="dist"
@@ -12,8 +12,10 @@ GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m'
 
-echo -e "${YELLOW}=== Building project ===${NC}"
-npm run build
+if [[ "${1:-}" != "--skip-build" ]]; then
+  echo -e "${YELLOW}=== Building project ===${NC}"
+  npm run build
+fi
 
 if [ ! -f "$BUILD_DIR/data/company-financials.jsonl" ]; then
   echo "Missing $BUILD_DIR/data/company-financials.jsonl after build"
@@ -30,6 +32,7 @@ rsync -avz --delete --chmod=u=rwX,go=rX \
   --exclude '.DS_Store' \
   --exclude 'node_modules' \
   --exclude 'scripts' \
+  --exclude '/.backups/' \
   --exclude 'data/metals-daily.json' \
   "$BUILD_DIR/" "$REMOTE_USER@$REMOTE_HOST:$REMOTE_PATH/"
 
