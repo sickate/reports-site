@@ -696,10 +696,7 @@
   }
 }
 
-/* Model Lab research appendix and machine-readable content links. */
-.model-lab-access { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 16px; border: 1px solid var(--color-border); border-radius: 12px; margin-bottom: 16px; }
-.model-lab-access a { color: var(--color-accent, #60a5fa); font-size: 14px; }
-.model-lab-frame { width: 100%; border: 0; display: block; }
+/* Model Lab research appendix (collapsed markdown at the end of the report). */
 .model-lab-research { margin-top: 40px; line-height: 1.85; overflow-wrap: anywhere; scroll-margin-top: 80px; }
 .model-lab-research h1 { font-size: clamp(24px, 4vw, 36px); }
 .model-lab-research h2 { margin-top: 40px; font-size: 25px; }

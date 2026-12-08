@@ -17,12 +17,12 @@ export const reports = [
   },
   {
     slug: '2026-10-model-lab-network',
-    title: 'Model lab关系图',
-    description: '六家模型组织的资本、算力与全球基础设施网络；整合 OpenAI 与 Anthropic 研究，新增存储、融资、媒体授权、科研及收购关联，区分合同金额、建设容量和已投运资产。',
-    date: '2026-10-08',
+    title: 'Model Lab 势力范围与股权结构',
+    description: '微软、亚马逊、谷歌、英伟达、软银等 11 家巨头在模型实验室、新云/数据中心、芯片与能源上的持股与投资（$ 与 %）；OpenAI、Anthropic、SpaceX·xAI、Mistral 的股权结构、融资历史与估值；资本→实验室→算力供应商的资金流和算力采购承诺。每个数字标注 official / reported / estimate / derived 等级与来源。',
+    date: '2026-12-08',
     type: 'visualization',
     category: 'viz',
-    tags: ['AI Infrastructure', 'Anthropic', 'OpenAI', 'Network', 'Map'],
+    tags: ['AI Infrastructure', 'Anthropic', 'OpenAI', 'Cap Table', 'Compute', 'Network'],
     component: () => import('./2026-10-model-lab-network/index.jsx'),
   },
   {

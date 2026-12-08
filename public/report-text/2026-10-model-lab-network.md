@@ -1,12 +1,2892 @@
-# Model lab关系图
+# Model Lab 势力范围与股权结构
 
 Report: https://reports.instap.net/reports/2026-10-model-lab-network
-Date: 2026-10-08
+Date: 2026-12-08
 Coverage: complete-research-and-network-data
 
-六家模型组织的资本、算力与全球基础设施网络；整合 OpenAI 与 Anthropic 研究，新增存储、融资、媒体授权、科研及收购关联，区分合同金额、建设容量和已投运资产。
+微软、亚马逊、谷歌、英伟达、软银等 11 家巨头在模型实验室、新云/数据中心、芯片与能源上的持股与投资（$ 与 %）；OpenAI、Anthropic、SpaceX·xAI、Mistral 的股权结构、融资历史与估值；资本→实验室→算力供应商的资金流和算力采购承诺。每个数字标注 official / reported / estimate / derived 等级与来源。
 
 
+
+# Curated data: spheres of influence, cap tables, compute (as of 2026-12-08)
+
+Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = Official — company filing or announcement; reported = Reported — credible press, not confirmed by the company; estimate = Estimate — partial data or aggregator-only sourcing; derived = Derived — arithmetic on other figures (residuals, price × shares).
+
+## Caveats
+
+- Anthropic figures come from its SEC 424B4 prospectus (filed 2026-11-19) — the highest-confidence numbers on this page.
+- OpenAI is private. Only Microsoft (10-Q, 24%) and SoftBank (company IR, ~13%) disclose current stakes; the Foundation, NVIDIA and Amazon figures are estimates or reported.
+- OpenAI’s Nov-2026 round (target ~$20B at $1.25T pre-money) is shown as in progress; its first close was below $20B and the final close is undisclosed.
+- Amounts on different bases are never summed without a label: closed equity at cost ≠ up-to / conditional commitments ≠ 13F market value ≠ compute contract value.
+- Compute contract values are multi-year totals (minimums or ceilings), not annual spend. GW-only deals are shown as GW chips, never converted to $.
+- xAI has no standalone cap table since the 2026-02-02 SpaceX merger; SpaceX holders are shown as a parent layer. Unknown holders are folded into “Other / undisclosed”, never drawn as guesses.
+- Mistral reports in EUR; USD equivalents use the derived rate 1 EUR ≈ 1.14 USD implied by “€21B ≈ $24B”.
+- Stargate LLC ownership (OpenAI ~40%, SoftBank ~40%, Oracle/MGX ~$7B each) is from Jan-2025 reporting; 2026 reports describe disputes but no confirmed restructuring.
+- Rows citing “Icarus research library” come from the owner’s research library; where no public URL is given, the date and underlying publication are named instead.
+- Low-confidence items (aggregator-only or talks): Reflection AI 2026 Series C, OpenAI Aug-2026 tender, Thinking Machines round in talks, Meta–Oracle $20B.
+
+## Labs: valuations, cap tables, funding rounds, governance
+
+```json
+[
+ {
+  "id": "openai",
+  "name": "OpenAI",
+  "legalName": "OpenAI Group PBC",
+  "status": "Private",
+  "currency": "USD",
+  "valuation": {
+   "valueB": 852,
+   "label": "Post-money, $122B round",
+   "grade": "official",
+   "date": "2026-03-31",
+   "sourceUrl": "https://openai.com/index/accelerating-the-next-phase-ai/",
+   "basis": "Latest priced round: $122B primary closed 2026-03-31 at $730B pre / $852B post."
+  },
+  "valuationAlt": {
+   "valueB": 1250,
+   "label": "pre-money, Nov-2026 round in progress (not closed)",
+   "grade": "reported",
+   "date": "2026-11-12",
+   "sourceUrl": "https://www.benzinga.com/markets/private-markets/26/11/63213967/openai-raises-15b-at-1-25t-valuation-in-latest-funding-round-amid-ipo-plans",
+   "basis": "Target cut to ~$20B at $1.25T pre-money (Bloomberg 2026-10-31 / 11-12); first close < $20B ($11–15B reported); final close not disclosed. Shown as in-progress, not as a priced valuation."
+  },
+  "capTableValuationB": 852,
+  "capTableValuationLabel": "$852B post (Mar-2026)",
+  "capTable": [
+   {
+    "holder": "Microsoft",
+    "entity": "microsoft",
+    "pct": 24,
+    "grade": "official",
+    "date": "2026-09-30",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0000789019/000119312526436133/msft-20260930.htm",
+    "basis": "As-converted equity-method stake per Microsoft 10-Q (quarter ended 2026-09-30). Was ~27% at the Oct-2025 recap, 32.5% of the old for-profit."
+   },
+   {
+    "holder": "OpenAI Foundation",
+    "entity": "openai",
+    "pct": 23,
+    "pctLow": 22.5,
+    "pctHigh": 26,
+    "grade": "estimate",
+    "date": "2025-10-28",
+    "sourceUrl": "https://openai.com/our-structure/",
+    "basis": "26% is the only official figure (Oct-2025 recap). ~23% scales it by Microsoft’s 27%→24% dilution. Foundation also holds a warrant for more equity if value rises >10× within 15 years."
+   },
+   {
+    "holder": "SoftBank (Vision Fund 2)",
+    "entity": "softbank",
+    "pct": 13,
+    "pctLow": 13,
+    "pctHigh": 13.9,
+    "grade": "official",
+    "date": "2026-10-01",
+    "sourceUrl": "https://japanir.jp/en/company/company-9984/ir/9984-20261001-01_wp_share_buyback/",
+    "basis": "~13% per SoftBank after the final $10B tranche (cumulative $64.6B). 13.9% per SoftBank’s TSE filing as reported by Bloomberg / The Information (2026-10-03)."
+   },
+   {
+    "holder": "NVIDIA",
+    "entity": "nvidia",
+    "pct": 3.5,
+    "pctLow": 3,
+    "pctHigh": 4,
+    "grade": "estimate",
+    "date": "2026-03-31",
+    "sourceUrl": "https://www.bloomberg.com/news/articles/2026-03-31/openai-valued-at-852-billion-after-completing-122-billion-round",
+    "basis": "$30B in the Mar-2026 round ÷ $852B post-money. Ignores the small 2024 stake and later dilution."
+   },
+   {
+    "holder": "Amazon",
+    "entity": "amazon",
+    "pct": 5,
+    "grade": "reported",
+    "date": "2026-08-01",
+    "sourceLabel": "Icarus research library — The Information summary (2026-08-01)",
+    "basis": "~5% after the $50B commitment was fully funded by Jul-2026 (The Information). OpenAI has not disclosed it; our own bounds were 1.8% ($15B upfront ÷ $852B) to 5.9% ($50B ÷ $852B)."
+   },
+   {
+    "holder": "Other / undisclosed",
+    "residual": true,
+    "grade": "derived",
+    "date": "2026-12-08",
+    "basis": "Residual: employees, Thrive, Khosla, Altimeter, Dragoneer, MGX, T. Rowe, retail via banks, others. Individual stakes undisclosed."
+   }
+  ],
+  "capTableNote": "Only Microsoft (10-Q) and SoftBank (company IR) disclose a current %. The Oct-2025 recap split was Foundation 26% / Microsoft ~27% / others ~47% (fully diluted). The Nov-2026 round, if it closes as reported, dilutes everyone by roughly 1–2%.",
+  "governance": [
+   "OpenAI Group PBC is controlled by the non-profit OpenAI Foundation, which appoints the PBC board.",
+   "Microsoft keeps model/IP rights through 2032 but lost its right of first refusal on OpenAI compute (Oct-2025 recap).",
+   "OpenAI has ruled out a 2026 IPO; a confidential draft S-1 was reportedly filed mid-2026 (unverified).",
+   "TSMC’s board approved up to $500M of OpenAI Group PBC preferred stock (board resolution 2026-11-10; official, via Icarus research library)."
+  ],
+  "rounds": [
+   {
+    "date": "2019-07-22",
+    "short": "MSFT ’19",
+    "name": "Microsoft strategic investment",
+    "amount": 1,
+    "kind": "primary",
+    "grade": "official",
+    "sourceUrl": "https://openai.com/index/microsoft-invests-in-and-partners-with-openai/"
+   },
+   {
+    "date": "2023-01-23",
+    "short": "MSFT ’23",
+    "name": "Microsoft multiyear investment",
+    "amount": 10,
+    "kind": "primary",
+    "grade": "reported",
+    "sourceUrl": "https://blogs.microsoft.com/blog/2023/01/23/microsoftandopenaiextendpartnership/",
+    "note": "~$10B reported; Microsoft total ~$13B."
+   },
+   {
+    "date": "2024-10-02",
+    "short": "Oct ’24",
+    "name": "Primary round (Thrive lead)",
+    "amount": 6.6,
+    "post": 157,
+    "kind": "primary",
+    "grade": "official",
+    "sourceUrl": "https://openai.com/index/scale-the-benefits-of-ai/"
+   },
+   {
+    "date": "2025-03-31",
+    "short": "Mar ’25",
+    "name": "Primary round (SoftBank lead)",
+    "amount": 40,
+    "post": 300,
+    "kind": "primary",
+    "grade": "official",
+    "sourceUrl": "https://openai.com/index/march-funding-updates/",
+    "note": "Paid in tranches through Dec-2025; SoftBank $30B of $40B."
+   },
+   {
+    "date": "2025-10-02",
+    "short": "Oct ’25 sec.",
+    "name": "Employee secondary sale",
+    "amount": 6.6,
+    "post": 500,
+    "kind": "secondary",
+    "grade": "reported",
+    "sourceUrl": "https://www.cnbc.com/2025/10/02/openai-share-sale-500-billion-valuation.html"
+   },
+   {
+    "date": "2025-10-28",
+    "short": "Recap",
+    "name": "Recapitalisation into OpenAI Group PBC",
+    "amount": null,
+    "post": 500,
+    "kind": "restructuring",
+    "grade": "official",
+    "sourceUrl": "https://openai.com/our-structure/"
+   },
+   {
+    "date": "2026-03-31",
+    "short": "Mar ’26",
+    "name": "Primary round ($122B)",
+    "amount": 122,
+    "pre": 730,
+    "post": 852,
+    "kind": "primary",
+    "grade": "official",
+    "sourceUrl": "https://openai.com/index/accelerating-the-next-phase-ai/",
+    "note": "Amazon $50B ($35B contingent), NVIDIA $30B, SoftBank $30B (3 tranches); investor split per Bloomberg (reported)."
+   },
+   {
+    "date": "2026-08-15",
+    "short": "Aug ’26 tender",
+    "name": "Employee tender",
+    "amount": 7,
+    "post": 852,
+    "kind": "secondary",
+    "grade": "estimate",
+    "sourceUrl": "https://www.useluminix.com/reports/company-overviews/openai-valuation-and-ipo-timing",
+    "note": "Aggregator-only sourcing; unverified. Month only (Aug-2026)."
+   },
+   {
+    "date": "2026-11-12",
+    "short": "Nov ’26 (open)",
+    "name": "Primary round — in progress",
+    "amount": null,
+    "pre": 1250,
+    "kind": "in-progress",
+    "grade": "reported",
+    "sourceUrl": "https://americanbazaaronline.com/2026/11/07/openai-raises-11-billion-at-1-25-trillion-valuation-491769/",
+    "note": "Target ~$20B at $1.25T pre-money; first close < $20B ($11B Bloomberg/Reuters, $15B CNBC); final close not disclosed. Not plotted as a priced valuation."
+   }
+  ]
+ },
+ {
+  "id": "anthropic",
+  "name": "Anthropic",
+  "legalName": "Anthropic, PBC · Nasdaq: ANT",
+  "status": "Public since 2026-11-18 IPO ($83)",
+  "currency": "USD",
+  "valuation": {
+   "valueB": 1097,
+   "label": "Basic market cap at $83 IPO price",
+   "grade": "official",
+   "date": "2026-11-18",
+   "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+   "basis": "$83 × 13,219,642,276 shares outstanding post-IPO + placement (424B4). Excludes Amazon note shares and options."
+  },
+  "valuationAlt": {
+   "valueB": 1500,
+   "label": "fully diluted at $83 (CNBC)",
+   "grade": "reported",
+   "date": "2026-11-18",
+   "sourceUrl": "https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html",
+   "basis": "Fully diluted value at the IPO price per CNBC."
+  },
+  "capTableValuationB": 1097,
+  "capTableValuationLabel": "$1.10T basic at $83",
+  "capTable": [
+   {
+    "holder": "Amazon",
+    "entity": "amazon",
+    "pct": 14.65,
+    "grade": "official",
+    "date": "2026-11-19",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+    "basis": "1,936,452,353 Class N (non-voting) ÷ 13,219,642,276 shares. Remaining convertible notes are subject to a 12% ownership cap; uncapped ≈23.6%. Pre-IPO 16.2%."
+   },
+   {
+    "holder": "Google (Alphabet)",
+    "entity": "google",
+    "pct": 13.43,
+    "grade": "official",
+    "date": "2026-11-19",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+    "basis": "1,774,959,745 Class N (non-voting) incl. $10B bought in the concurrent placement. Capped at 14.99% fully diluted."
+   },
+   {
+    "holder": "Seven co-founders",
+    "entity": "anthropic",
+    "pct": 12.66,
+    "grade": "official",
+    "date": "2026-11-19",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+    "basis": "1,673,460,594 Class A incl. options/RSUs vesting within 60 days; ~1.8% each (Dario & Daniela Amodei, Brown, Clark, Kaplan, McCandlish, Olah)."
+   },
+   {
+    "holder": "IPO public investors",
+    "pct": 7.41,
+    "grade": "official",
+    "date": "2026-11-19",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+    "tone": 1,
+    "basis": "980,000,000 Class A at $83 (956.4M primary + 23.6M founder secondary), before the 147M-share greenshoe."
+   },
+   {
+    "holder": "Public Benefit Fund",
+    "pct": 6.41,
+    "grade": "official",
+    "date": "2026-11-19",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+    "tone": 2,
+    "basis": "846,840,960 shares (Initial Public Benefit Issuance) held by a wholly owned subsidiary; legally outstanding."
+   },
+   {
+    "holder": "Placement ex-Google",
+    "pct": 1.46,
+    "grade": "official",
+    "date": "2026-11-19",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+    "tone": 0,
+    "basis": "192,771,080 Class N = $16B of the $26B placement at $83: NVIDIA $10B, AMD $2.5B, Microsoft $1B, Broadcom $1B, Micron $1B, TSMC $0.5B."
+   },
+   {
+    "holder": "GIC, Sequoia (each)",
+    "pctLow": 0.5,
+    "pctHigh": 1.5,
+    "grade": "estimate",
+    "date": "2026-11-01",
+    "sourceUrl": "https://www.useluminix.com/reports/company-overviews/who-owns-anthropic",
+    "notDrawn": true,
+    "basis": "~1% each (Bloomberg-sourced, via aggregator). Inside the residual below; not drawn separately."
+   },
+   {
+    "holder": "Other / undisclosed",
+    "residual": true,
+    "grade": "derived",
+    "date": "2026-12-08",
+    "basis": "Residual: employees, Spark, Menlo, Lightspeed, ICONIQ, Fidelity, GIC, Coatue, Altimeter, Dragoneer, Greenoaks, Sequoia, MGX, Salesforce, ex-FTX stake buyers, etc. No VC holds >5% of voting Class A (424B4)."
+   }
+  ],
+  "capTableNote": "From the 424B4 prospectus (filed 2026-11-19) — the highest-confidence cap table on this page. Class N (Amazon + Google + placement) = 42.6% of capital stock, all non-voting.",
+  "governance": [
+   "Founders’ LLC holds one Class F share carrying a fixed 50.1% of general voting power.",
+   "The Long-Term Benefit Trust (Class T) elects a majority of the board.",
+   "Amazon and Google hold non-voting Class N stock; no board seats.",
+   "Amazon’s remaining convertible notes convert only within a 12% ownership cap; Google is capped at 14.99% fully diluted.",
+   "With the 147M-share greenshoe the IPO totals ~1.127B shares (~$93.5B) vs 980M / $81.3B base."
+  ],
+  "rounds": [
+   {
+    "date": "2021-05-28",
+    "short": "A",
+    "name": "Series A",
+    "amount": 0.124,
+    "kind": "primary",
+    "grade": "official",
+    "sourceUrl": "https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems"
+   },
+   {
+    "date": "2022-04-29",
+    "short": "B",
+    "name": "Series B (FTX/Alameda lead)",
+    "amount": 0.58,
+    "kind": "primary",
+    "grade": "official",
+    "sourceUrl": "https://www.anthropic.com/news/anthropic-raises-series-b-to-build-safe-reliable-ai"
+   },
+   {
+    "date": "2023-02-03",
+    "short": "GOOG",
+    "name": "Google investment",
+    "amount": 0.3,
+    "kind": "primary",
+    "grade": "reported",
+    "sourceUrl": "https://www.ft.com/content/583ead66-467c-4bd5-84d0-ed5df7b5bf9c"
+   },
+   {
+    "date": "2023-05-23",
+    "short": "C",
+    "name": "Series C (Spark lead)",
+    "amount": 0.45,
+    "post": 4.1,
+    "kind": "primary",
+    "grade": "official",
+    "sourceUrl": "https://www.anthropic.com/news/anthropic-series-c"
+   },
+   {
+    "date": "2023-09-25",
+    "short": "AMZN 1",
+    "name": "Amazon convertible notes, tranche 1",
+    "amount": 4,
+    "kind": "convertible",
+    "grade": "official",
+    "sourceUrl": "https://www.aboutamazon.com/news/company-news/amazon-aws-anthropic-ai",
+    "note": "$1.25B Sep-2023 + $2.75B Mar-2024."
+   },
+   {
+    "date": "2023-10-27",
+    "short": "GOOG 2",
+    "name": "Google commitment",
+    "amount": 2,
+    "kind": "primary",
+    "grade": "reported",
+    "sourceUrl": "https://www.wsj.com/tech/ai/google-commits-2-billion-in-funding-to-ai-startup-anthropic-db4d4c50"
+   },
+   {
+    "date": "2024-05-01",
+    "short": "D",
+    "name": "Series D (Menlo lead)",
+    "amount": 1.2,
+    "post": 18.4,
+    "kind": "primary",
+    "grade": "official",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+    "note": "Jan–May 2024; month only."
+   },
+   {
+    "date": "2024-11-22",
+    "short": "AMZN 2",
+    "name": "Amazon convertible notes, tranche 2",
+    "amount": 4,
+    "kind": "convertible",
+    "grade": "official",
+    "sourceUrl": "https://www.anthropic.com/news/anthropic-amazon-trainium"
+   },
+   {
+    "date": "2025-03-03",
+    "short": "E",
+    "name": "Series E (Lightspeed lead)",
+    "amount": 3.5,
+    "post": 61.5,
+    "kind": "primary",
+    "grade": "official",
+    "sourceUrl": "https://www.anthropic.com/news/anthropic-raises-series-e-at-usd61-5b-post-money-valuation"
+   },
+   {
+    "date": "2025-09-02",
+    "short": "F",
+    "name": "Series F (ICONIQ lead)",
+    "amount": 13,
+    "post": 183,
+    "kind": "primary",
+    "grade": "official",
+    "sourceUrl": "https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation"
+   },
+   {
+    "date": "2025-11-18",
+    "short": "MSFT+NVDA",
+    "name": "Microsoft (up to $5B) & NVIDIA (up to $10B) commitments",
+    "amount": 15,
+    "kind": "commitment",
+    "grade": "official",
+    "sourceUrl": "https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/",
+    "note": "Commitments, not a priced round; later folded into Series G/H and the IPO placement — overlaps those rounds."
+   },
+   {
+    "date": "2026-02-12",
+    "short": "G",
+    "name": "Series G (GIC, Coatue lead)",
+    "amount": 30,
+    "post": 380,
+    "kind": "primary",
+    "grade": "official",
+    "sourceUrl": "https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation",
+    "note": "G-1 cash $23.45B; rest previously committed strategic money. Series G-2: Google/Amazon note purchases at $259.14/share (S-1)."
+   },
+   {
+    "date": "2026-05-28",
+    "short": "H",
+    "name": "Series H",
+    "amount": 65,
+    "post": 965,
+    "kind": "primary",
+    "grade": "official",
+    "sourceUrl": "https://www.anthropic.com/news/series-h",
+    "note": "Includes ~$15B of already-committed cloud-vendor money (incl. $5B Amazon). Micron, Samsung, SK hynix joined. H-1 cash $45.73B."
+   },
+   {
+    "date": "2026-11-18",
+    "short": "IPO",
+    "name": "IPO (Nasdaq: ANT) + concurrent placement",
+    "amount": 107.3,
+    "publicB": 81.3,
+    "post": 1097,
+    "kind": "ipo",
+    "grade": "official",
+    "sourceUrl": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
+    "note": "980M sh × $83 = $81.3B (incl. $1.96B founder secondary) + $26B placement. With greenshoe: ~1.127B sh (~$93.5B) + placement."
+   }
+  ]
+ },
+ {
+  "id": "spacex",
+  "name": "SpaceX · xAI",
+  "legalName": "xAI is a wholly owned SpaceX subsidiary (merger 2026-02-02) · Nasdaq: SPCX",
+  "status": "SpaceX public since 2026-06-12 IPO ($135)",
+  "currency": "USD",
+  "valuation": {
+   "valueB": 1770,
+   "label": "SpaceX at $135 IPO price",
+   "grade": "reported",
+   "date": "2026-06-12",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Initial_public_offering_of_SpaceX",
+   "basis": "~$1.77T at the $135 IPO price; raised ~$75B (555.6M Class A × $135, before greenshoe)."
+  },
+  "valuationAlt": {
+   "valueB": 250,
+   "label": "xAI value in SpaceX merger",
+   "grade": "reported",
+   "date": "2026-02-02",
+   "sourceUrl": "https://www.cnbc.com/2026/02/03/musk-xai-spacex-biggest-merger-ever.html",
+   "basis": "Share exchange valued SpaceX $1T + xAI $250B (CNBC/Bloomberg; BBC cites $125B — minority view)."
+  },
+  "capTableValuationB": 250,
+  "capTableValuationLabel": "xAI $250B (merger value)",
+  "capTable": [
+   {
+    "holder": "SpaceX",
+    "entity": "spacex",
+    "pct": 100,
+    "grade": "reported",
+    "date": "2026-02-03",
+    "sourceUrl": "https://www.cnbc.com/2026/02/03/musk-xai-spacex-biggest-merger-ever.html",
+    "basis": "xAI is wholly owned after the share exchange (each xAI share → 0.1433 SpaceX share)."
+   }
+  ],
+  "parent": {
+   "name": "SpaceX holders (parent layer)",
+   "valuationB": 1770,
+   "valuationLabel": "$1.77T at $135",
+   "capTable": [
+    {
+     "holder": "Elon Musk",
+     "entity": "spacex",
+     "pct": 42.5,
+     "grade": "official",
+     "date": "2026-05-01",
+     "sourceLabel": "Icarus research library — FCC filing (as of 2026-05-01)",
+     "basis": "42.5% of equity and 83.8% of votes per SpaceX FCC filing as of 2026-05-01. Later reports (2026-12-08): ~42% equity / ~85% votes."
+    },
+    {
+     "holder": "IPO public investors",
+     "pct": 4.24,
+     "grade": "derived",
+     "date": "2026-06-12",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Initial_public_offering_of_SpaceX",
+     "tone": 1,
+     "basis": "~$75B raised ÷ ~$1.77T (555.6M Class A ÷ ~13.1B shares derived as $1.77T ÷ $135). Excludes the 83.3M greenshoe."
+    },
+    {
+     "holder": "NVIDIA",
+     "entity": "nvidia",
+     "pct": 1,
+     "grade": "derived",
+     "date": "2026-09-30",
+     "sourceUrl": "https://fourweekmba.com/ai-nvidias-13f-spacex-stake-up-6-3-to-130-5m-shares-in-q3/",
+     "basis": "~130.5M SpaceX Class A per NVIDIA 13F at 2026-09-30 (official holding; ~$19.7B market value) ÷ ~13.1B derived shares ≈ 1.0%. Originated as xAI equity."
+    },
+    {
+     "holder": "Former xAI holders",
+     "pctLow": 18,
+     "pctHigh": 20,
+     "grade": "derived",
+     "date": "2026-02-03",
+     "sourceUrl": "https://www.cnbc.com/2026/02/03/musk-xai-spacex-biggest-merger-ever.html",
+     "notDrawn": true,
+     "basis": "≈20% of the combined company pre-IPO ($250B ÷ $1.25T), ~19% post-IPO. Overlaps Musk and NVIDIA rows, so not drawn."
+    },
+    {
+     "holder": "Other / undisclosed",
+     "residual": true,
+     "grade": "derived",
+     "date": "2026-12-08",
+     "basis": "Residual: Founders Fund, Google, Fidelity, Valor, Baillie Gifford, ex-xAI investors (Sequoia, a16z, Kingdom Holding, QIA, Vy …), employees. No Google % is shown (only an unsourced podcast remark exists)."
+    }
+   ]
+  },
+  "capTableNote": "xAI no longer has its own cap table. X Corp merged into xAI on 2025-03-28 (xAI $80B + X $33B), then xAI into SpaceX on 2026-02-02.",
+  "governance": [
+   "Musk controls SpaceX through 10-vote Class B stock: 83.8% of votes (FCC filing, 2026-05-01); ~85% reported later.",
+   "xAI operates as “SpaceX AI”; it sells GPU compute to Anthropic (up to $120.5B) and Google ($920M/month).",
+   "SPCX traded from a ~$211 peak back below the $135 IPO price in late Nov-2026; valuation shown is at IPO price."
+  ],
+  "rounds": [
+   {
+    "date": "2023-12-01",
+    "short": "Initial",
+    "name": "xAI initial equity raise",
+    "amount": 0.135,
+    "kind": "primary",
+    "grade": "official",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1991564/000199156423000001/xslFormDX01.xml",
+    "note": "Form D: $135M of a $1B offering (month only)."
+   },
+   {
+    "date": "2024-05-26",
+    "short": "xAI B",
+    "name": "xAI Series B",
+    "amount": 6,
+    "post": 24,
+    "kind": "primary",
+    "grade": "official",
+    "sourceUrl": "https://x.ai/news/series-b",
+    "note": "Amount official; $24B post reported."
+   },
+   {
+    "date": "2024-12-23",
+    "short": "xAI C",
+    "name": "xAI Series C",
+    "amount": 6,
+    "post": 50,
+    "kind": "primary",
+    "grade": "official",
+    "sourceUrl": "https://x.ai/news/series-c",
+    "note": "NVIDIA and AMD participated; ~$50B reported."
+   },
+   {
+    "date": "2025-03-28",
+    "short": "+X Corp",
+    "name": "All-stock merger with X Corp",
+    "amount": null,
+    "post": 113,
+    "kind": "restructuring",
+    "grade": "reported",
+    "sourceUrl": "https://www.reuters.com/markets/deals/musks-xai-buys-social-media-platform-x-45-billion-2025-03-28/"
+   },
+   {
+    "date": "2025-07-01",
+    "short": "Debt+eq",
+    "name": "xAI debt + equity raise",
+    "amount": 10,
+    "equityAmount": 5,
+    "kind": "debt+equity",
+    "grade": "reported",
+    "sourceUrl": "https://www.reuters.com/business/finance/musks-xai-raises-10-billion-debt-equity-morgan-stanley-says-2025-07-01/",
+    "note": "$5B secured debt + $5B strategic equity."
+   },
+   {
+    "date": "2026-01-06",
+    "short": "xAI E",
+    "name": "xAI Series E",
+    "amount": 20,
+    "post": 230,
+    "kind": "primary",
+    "grade": "official",
+    "sourceUrl": "https://x.ai/news/series-e",
+    "note": "Amount official; ~$230B reported by CNBC."
+   },
+   {
+    "date": "2026-02-02",
+    "short": "→SpaceX",
+    "name": "Acquired by SpaceX (share exchange)",
+    "amount": null,
+    "post": 250,
+    "kind": "restructuring",
+    "grade": "reported",
+    "sourceUrl": "https://www.cnbc.com/2026/02/03/musk-xai-spacex-biggest-merger-ever.html",
+    "note": "xAI valued at $250B; SpaceX $1T."
+   },
+   {
+    "date": "2026-06-12",
+    "short": "SPCX IPO",
+    "name": "SpaceX IPO (parent)",
+    "amount": 75,
+    "publicB": 75,
+    "post": 1770,
+    "kind": "ipo",
+    "grade": "reported",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Initial_public_offering_of_SpaceX",
+    "note": "555.6M sh × $135 ≈ $75B before the 83.3M greenshoe; post = whole SpaceX at IPO price."
+   }
+  ]
+ },
+ {
+  "id": "mistral",
+  "name": "Mistral",
+  "legalName": "Mistral AI SAS",
+  "status": "Private",
+  "currency": "EUR",
+  "valuation": {
+   "valueB": 21,
+   "valueUsdB": 24,
+   "label": "Post-money, €3B Series D",
+   "grade": "reported",
+   "date": "2026-09-08",
+   "sourceUrl": "https://www.bloomberg.com/news/articles/2026-09-08/mistral-ai-raises-at-21-billion-valuation-in-samsung-led-round",
+   "basis": "“Just over €21B” (~$24B) post-money; Samsung-led €3B Series D."
+  },
+  "capTableValuationB": 21,
+  "capTableValuationLabel": "€21B post (Series D)",
+  "capTable": [
+   {
+    "holder": "Arthur Mensch (CEO)",
+    "barGroup": "founders",
+    "pct": 6.9,
+    "pctLow": 6.9,
+    "pctHigh": 13,
+    "grade": "estimate",
+    "date": "2025-09-11",
+    "sourceUrl": "https://www.bloomberg.com/news/articles/2025-09-11/first-ai-billionaires-emerge-from-french-homegrown-startup",
+    "tone": 1,
+    "basis": "≥8% (Bloomberg, Sep-2025) diluted by the €3B/€21B Series D → ~6.9%. Other sources: ~13% each (RevenueMemo), ~35.5% combined (Clubic)."
+   },
+   {
+    "holder": "Guillaume Lample",
+    "barGroup": "founders",
+    "pct": 6.9,
+    "pctLow": 6.9,
+    "pctHigh": 13,
+    "grade": "estimate",
+    "date": "2025-09-11",
+    "sourceUrl": "https://www.bloomberg.com/news/articles/2025-09-11/first-ai-billionaires-emerge-from-french-homegrown-startup",
+    "tone": 1,
+    "basis": "Same method as above."
+   },
+   {
+    "holder": "Timothée Lacroix",
+    "barGroup": "founders",
+    "pct": 6.9,
+    "pctLow": 6.9,
+    "pctHigh": 13,
+    "grade": "estimate",
+    "date": "2025-09-11",
+    "sourceUrl": "https://www.bloomberg.com/news/articles/2025-09-11/first-ai-billionaires-emerge-from-french-homegrown-startup",
+    "tone": 1,
+    "basis": "Same method as above."
+   },
+   {
+    "holder": "ASML",
+    "pct": 9.4,
+    "pctLow": 9.4,
+    "pctHigh": 11,
+    "grade": "estimate",
+    "date": "2026-09-08",
+    "sourceUrl": "https://www.freemalaysiatoday.com/category/business/2025/09/09/mistral-ai-raises-e1-7bil-as-asml-becomes-its-top-shareholder",
+    "tone": 0,
+    "basis": "~11% after leading Series C with €1.3B (Reuters, official-sourced), diluted by Series D assuming no pro-rata → ~9.4%."
+   },
+   {
+    "holder": "Samsung Electronics",
+    "pct": null,
+    "grade": "reported",
+    "date": "2026-09-08",
+    "sourceUrl": "https://www.bloomberg.com/news/articles/2026-09-08/mistral-ai-raises-at-21-billion-valuation-in-samsung-led-round",
+    "notDrawn": true,
+    "basis": "Led the €3B Series D; amount and % undisclosed. Inside the residual."
+   },
+   {
+    "holder": "Other / undisclosed",
+    "residual": true,
+    "grade": "derived",
+    "date": "2026-12-08",
+    "basis": "Residual: a16z, Lightspeed, General Catalyst, Index, DST, NVIDIA, Bpifrance, Microsoft (2024 €15M convertible), PSG, Scaleup Europe Fund, Samsung, employees."
+   }
+  ],
+  "barGroups": {
+   "founders": {
+    "label": "3 co-founders",
+    "tone": 1
+   }
+  },
+  "capTableNote": "No official cap table. Founder stakes conflict across sources (range shown). Founders + employees reportedly retain a majority.",
+  "governance": [
+   "Founders and employees reportedly retain majority control.",
+   "ASML was the largest outside holder after Series C (~11%, official-sourced); Samsung led Series D.",
+   "Microsoft did not participate in Series D (Reuters)."
+  ],
+  "rounds": [
+   {
+    "date": "2023-06-13",
+    "short": "Seed",
+    "name": "Seed (Lightspeed lead)",
+    "amount": 0.105,
+    "post": 0.24,
+    "kind": "primary",
+    "grade": "reported",
+    "sourceUrl": "https://techcrunch.com/2023/06/13/frances-mistral-ai-blows-in-with-a-113m-seed-round-at-a-260m-valuation-to-take-on-openai/"
+   },
+   {
+    "date": "2023-12-11",
+    "short": "A",
+    "name": "Series A (a16z lead)",
+    "amount": 0.385,
+    "post": 1.8,
+    "kind": "primary",
+    "grade": "reported",
+    "sourceUrl": "https://techcrunch.com/2023/12/11/mistral-ai-raises-415m/"
+   },
+   {
+    "date": "2024-02-26",
+    "short": "MSFT",
+    "name": "Microsoft convertible",
+    "amount": 0.015,
+    "kind": "convertible",
+    "grade": "reported",
+    "sourceUrl": "https://www.ft.com/content/cd6eb51a-3276-450f-87fd-97e8410db9eb"
+   },
+   {
+    "date": "2024-06-11",
+    "short": "B",
+    "name": "Series B (General Catalyst lead)",
+    "amount": 0.6,
+    "post": 5.8,
+    "kind": "primary",
+    "grade": "reported",
+    "sourceUrl": "https://techcrunch.com/2024/06/11/paris-based-ai-startup-mistral-ai-raises-640-million/",
+    "note": "€468M equity + €132M debt reported."
+   },
+   {
+    "date": "2025-09-09",
+    "short": "C",
+    "name": "Series C (ASML €1.3B lead)",
+    "amount": 1.7,
+    "pre": 10,
+    "post": 11.7,
+    "kind": "primary",
+    "grade": "official",
+    "sourceUrl": "https://mistral.ai/news/mistral-ai-raises-1-7-b-to-accelerate-technological-progress-with-ai"
+   },
+   {
+    "date": "2026-09-08",
+    "short": "D",
+    "name": "Series D (Samsung lead)",
+    "amount": 3,
+    "post": 21,
+    "kind": "primary",
+    "grade": "reported",
+    "sourceUrl": "https://www.bloomberg.com/news/articles/2026-09-08/mistral-ai-raises-at-21-billion-valuation-in-samsung-led-round",
+    "note": "“Just over €21B” (~$24B). Co-leads PSG Equity, Scaleup Europe Fund."
+   }
+  ]
+ }
+]
+```
+
+
+## Other labs
+
+```json
+[
+ {
+  "id": "deepmind",
+  "name": "Google DeepMind",
+  "headline": "100% Alphabet",
+  "grade": "official",
+  "date": "2014-01-26",
+  "sourceUrl": "https://abc.xyz/investor/",
+  "lines": [
+   "Wholly owned since the 2014 acquisition (~$500–650M).",
+   "Alphabet also owns 13.43% of Anthropic (424B4)."
+  ]
+ },
+ {
+  "id": "meta-msl",
+  "name": "Meta Superintelligence Labs",
+  "headline": "In-house · Meta 49% of Scale AI ($14.3B)",
+  "grade": "reported",
+  "date": "2025-06-13",
+  "sourceUrl": "https://fortune.com/2025/06/13/meta-scale-ai-alexandr-wang-superintelligence-team/",
+  "lines": [
+   "Lab sits inside Meta Platforms; no outside equity.",
+   "Non-voting 49% of Scale AI for ~$14.3B (Scale >$29B); Alexandr Wang joined Meta."
+  ]
+ },
+ {
+  "id": "ssi",
+  "name": "Safe Superintelligence (SSI)",
+  "headline": "$32B post (Apr-2025)",
+  "grade": "reported",
+  "date": "2025-04-12",
+  "sourceUrl": "https://techcrunch.com/2025/04/12/openai-co-founder-ilya-sutskevers-safe-superintelligence-reportedly-valued-at-32b",
+  "lines": [
+   "$1B (2024, $5B) then $2B Greenoaks-led round at $32B.",
+   "Investors: a16z, Sequoia, DST, Lightspeed, Alphabet, NVIDIA. NVIDIA strategic investment Jul-2026, amount undisclosed.",
+   "No % disclosed."
+  ]
+ },
+ {
+  "id": "tml",
+  "name": "Thinking Machines Lab",
+  "headline": "$12B post seed · talks at ≥$40B pre",
+  "grade": "reported",
+  "date": "2026-11-16",
+  "sourceUrl": "https://builtin.com/articles/thinking-machines-lab-raises-2b-10b-valuation-20250623",
+  "lines": [
+   "$2B seed (Jul-2025) led by a16z with NVIDIA, AMD, Cisco, Accel, ServiceNow, Jane Street.",
+   "In talks: $4–6B at ≥$40B pre-money (reports vary), NVIDIA ~half; not signed as of 2026-11-16 (reported).",
+   "Mira Murati holds super-voting shares (reported)."
+  ]
+ },
+ {
+  "id": "reflection",
+  "name": "Reflection AI",
+  "headline": "~$27.5B post (est.)",
+  "grade": "estimate",
+  "date": "2026-04-01",
+  "sourceUrl": "https://sacra.com/c/reflection-ai/",
+  "lines": [
+   "$2B Series B at $8B led by NVIDIA (Oct-2025, reported).",
+   "2026 Series C ~$2.5B at ~$25B pre — aggregator-only, low confidence."
+  ]
+ }
+]
+```
+
+
+## Stakes (investor → investee)
+
+```json
+[
+ {
+  "id": "msft-openai",
+  "investor": "microsoft",
+  "investee": "openai",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2026-09-30",
+  "amountB": 13.8,
+  "amountKind": "invested",
+  "amountGrade": "reported",
+  "pct": 24,
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/0000789019/000119312526436133/msft-20260930.htm",
+  "basis": "Cumulative cost ~$13.8B (press; Microsoft says “>$13B”). 24% as-converted per Microsoft 10-Q at 2026-09-30."
+ },
+ {
+  "id": "msft-anthropic-placement",
+  "investor": "microsoft",
+  "investee": "anthropic",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2026-11-19",
+  "amountB": 1,
+  "amountKind": "invested",
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "IPO concurrent placement: 12,048,192 Class N at $83 (non-voting)."
+ },
+ {
+  "id": "msft-anthropic-commit",
+  "investor": "microsoft",
+  "investee": "anthropic",
+  "direction": "downstream",
+  "instrument": "commitment",
+  "date": "2025-11-18",
+  "amountB": 5,
+  "amountKind": "conditional",
+  "grade": "official",
+  "sourceUrl": "https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/",
+  "basis": "“Up to $5B” (Nov-2025). Funded portion not broken out in the 424B4; may overlap the $1B placement."
+ },
+ {
+  "id": "msft-g42",
+  "investor": "microsoft",
+  "investee": "g42",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2024-04-16",
+  "amountB": 1.5,
+  "amountKind": "invested",
+  "grade": "reported",
+  "sourceUrl": null,
+  "basis": "$1.5B minority investment announced Apr-2024. Source link not re-verified this session."
+ },
+ {
+  "id": "amzn-anthropic",
+  "investor": "amazon",
+  "investee": "anthropic",
+  "direction": "downstream",
+  "instrument": "convertible",
+  "date": "2026-11-19",
+  "amountB": 13,
+  "amountKind": "invested",
+  "pct": 14.65,
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "$8B 2023–24 convertible notes + $5B Series G-2 note purchase at $259.14/sh. 1,936,452,353 Class N = 14.65%; $6.2B rollover notes subject to a 12% cap."
+ },
+ {
+  "id": "amzn-anthropic-cond",
+  "investor": "amazon",
+  "investee": "anthropic",
+  "direction": "downstream",
+  "instrument": "convertible",
+  "date": "2026-04-20",
+  "amountB": 15,
+  "amountKind": "conditional",
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "2026 NPA: $15B more in $5B increments on compute-capacity milestones, settled in Class N at 30-day VWAP, subject to cap."
+ },
+ {
+  "id": "amzn-openai",
+  "investor": "amazon",
+  "investee": "openai",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2026-07-31",
+  "amountB": 50,
+  "amountKind": "invested",
+  "pct": 5,
+  "grade": "reported",
+  "sourceUrl": "https://www.citybiz.co/article/882621/amazon-completes-50b-openai-investment-finalizing-35b-funding-tranche/",
+  "basis": "Part of the $122B round at $852B post: $15B upfront + $35B contingent tranche, fully funded by Jul-2026; ~5% stake (The Information summary, 2026-08-01, via Icarus research library). Our own bounds: 1.8–5.9%."
+ },
+ {
+  "id": "goog-anthropic-early",
+  "investor": "google",
+  "investee": "anthropic",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2026-11-19",
+  "amountB": 3,
+  "amountKind": "invested",
+  "amountGrade": "reported",
+  "pct": 13.43,
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "~$3B+ invested 2023–25 (press, court documents). 1,774,959,745 Class N = 13.43% post-IPO (424B4); 14.99% cap."
+ },
+ {
+  "id": "goog-anthropic-g2",
+  "investor": "google",
+  "investee": "anthropic",
+  "direction": "downstream",
+  "instrument": "convertible",
+  "date": "2026-03-15",
+  "amountB": 10,
+  "amountKind": "invested",
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "2026 NPA: 38.6M Series G-2 at $259.14 (~$10.0B). Month only (Mar-2026)."
+ },
+ {
+  "id": "goog-anthropic-placement",
+  "investor": "google",
+  "investee": "anthropic",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2026-11-19",
+  "amountB": 10,
+  "amountKind": "invested",
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "IPO concurrent placement: 120,481,927 Class N at $83."
+ },
+ {
+  "id": "goog-anthropic-npa",
+  "investor": "google",
+  "investee": "anthropic",
+  "direction": "downstream",
+  "instrument": "commitment",
+  "date": "2026-11-19",
+  "amountB": 10,
+  "amountKind": "conditional",
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "Remaining 2026 NPA capacity; draws through 2030 tied to compute agreements and revenue targets; 14.99% cap."
+ },
+ {
+  "id": "goog-terawulf",
+  "investor": "google",
+  "investee": "terawulf",
+  "direction": "upstream",
+  "instrument": "warrant",
+  "date": "2025-10-15",
+  "pct": 14,
+  "grade": "reported",
+  "sourceUrl": "https://cointelegraph.com/news/google-largest-shareholder-terawulf-ai-data-center-fluidstack",
+  "basis": "Warrants (~73M sh) for backstopping ~$3.2B of Fluidstack lease obligations at Lake Mariner. Month only."
+ },
+ {
+  "id": "goog-cipher",
+  "investor": "google",
+  "investee": "cipher",
+  "direction": "upstream",
+  "instrument": "warrant",
+  "date": "2025-09-25",
+  "pct": 5.4,
+  "grade": "reported",
+  "sourceUrl": "https://fortune.com/crypto/2025/09/25/google-fluidstack-cipher-mining-bitcoin-miner-ai-data-centers/",
+  "basis": "Warrants (~24M sh) for backstopping $1.4B of Fluidstack lease obligations at Barber Lake, TX; 5.4% pro forma."
+ },
+ {
+  "id": "goog-ssi",
+  "investor": "google",
+  "investee": "ssi",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2025-04-12",
+  "grade": "reported",
+  "sourceUrl": "https://techcrunch.com/2025/04/12/openai-co-founder-ilya-sutskevers-safe-superintelligence-reportedly-valued-at-32b",
+  "basis": "Alphabet participated in the 2025 round at $32B; amount and % undisclosed."
+ },
+ {
+  "id": "nvda-openai",
+  "investor": "nvidia",
+  "investee": "openai",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2026-03-31",
+  "amountB": 30,
+  "amountKind": "invested",
+  "pct": 3.5,
+  "pctLow": 3,
+  "pctHigh": 4,
+  "pctGrade": "estimate",
+  "grade": "official",
+  "sourceUrl": "https://openai.com/index/scaling-ai-for-everyone/",
+  "basis": "$30B equity in the $122B round (replaced the Sep-2025 $100B/10GW LOI). ~3.5% = $30B ÷ $852B (estimate)."
+ },
+ {
+  "id": "nvda-anthropic-placement",
+  "investor": "nvidia",
+  "investee": "anthropic",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2026-11-19",
+  "amountB": 10,
+  "amountKind": "invested",
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "IPO concurrent placement: 120,481,927 Class N at $83."
+ },
+ {
+  "id": "nvda-anthropic-commit",
+  "investor": "nvidia",
+  "investee": "anthropic",
+  "direction": "downstream",
+  "instrument": "commitment",
+  "date": "2025-11-18",
+  "amountB": 10,
+  "amountKind": "conditional",
+  "grade": "official",
+  "sourceUrl": "https://blogs.nvidia.com/blog/microsoft-nvidia-anthropic-announce-partnership/",
+  "basis": "“Up to $10B” (Nov-2025). Funded portion not broken out; may overlap the placement."
+ },
+ {
+  "id": "nvda-spacex",
+  "investor": "nvidia",
+  "investee": "spacex",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2026-09-30",
+  "amountB": 19.7,
+  "amountKind": "marketValue",
+  "pct": 1,
+  "pctGrade": "derived",
+  "grade": "official",
+  "sourceUrl": "https://fourweekmba.com/ai-nvidias-13f-spacex-stake-up-6-3-to-130-5m-shares-in-q3/",
+  "basis": "~130.5M SpaceX Class A per NVIDIA 13F at 2026-09-30 (~$19.7B market value, not cost); originated as xAI equity. ~1.0% = 130.5M ÷ ~13.1B derived shares."
+ },
+ {
+  "id": "nvda-coreweave",
+  "investor": "nvidia",
+  "investee": "coreweave",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2026-01-26",
+  "amountB": 2,
+  "amountKind": "invested",
+  "pct": 10,
+  "pctGrade": "reported",
+  "grade": "official",
+  "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-and-coreweave-strengthen-collaboration-to-accelerate-buildout-of-ai-factories",
+  "basis": "$2B of Class A at $87.20 (Jan-2026) on top of a prior ~6.3% stake; ~10% stake per Bernstein (2026-11-16, reported); 13F Q3-2026 ~47.2M sh (~$4.1B market value). NVIDIA also backstops >$6B of unused CoreWeave capacity through Apr-2032."
+ },
+ {
+  "id": "nvda-nebius",
+  "investor": "nvidia",
+  "investee": "nebius",
+  "direction": "downstream",
+  "instrument": "equity + warrant",
+  "date": "2026-03-11",
+  "amountB": 2,
+  "amountKind": "invested",
+  "pct": 9.3,
+  "grade": "reported",
+  "sourceUrl": "https://www.bnnbloomberg.ca/business/2026/03/11/nvidia-to-invest-us2-billion-in-neocloud-nebius-amid-ai-data-center-push/",
+  "basis": "$2B at $94.94 (~8.3% per Reuters); later 13G shows 9.3%. Partly pre-funded warrants."
+ },
+ {
+  "id": "nvda-intel",
+  "investor": "nvidia",
+  "investee": "intel",
+  "direction": "upstream",
+  "instrument": "equity",
+  "date": "2025-12-26",
+  "amountB": 5,
+  "amountKind": "invested",
+  "pct": 4,
+  "grade": "reported",
+  "sourceUrl": "https://siliconangle.com/2025/12/29/nvidia-finalizes-5b-purchase-intel-shares/",
+  "basis": "214.8M sh at $23.28 ≈ 4%. Q3-2026 13F shows ~161M sh after a ~25% cut → ~3% now (estimate)."
+ },
+ {
+  "id": "nvda-nokia",
+  "investor": "nvidia",
+  "investee": "nokia",
+  "direction": "upstream",
+  "instrument": "equity",
+  "date": "2025-10-28",
+  "amountB": 1,
+  "amountKind": "invested",
+  "grade": "reported",
+  "sourceUrl": "https://fourweekmba.com/ai-nvidias-13f-spacex-stake-up-6-3-to-130-5m-shares-in-q3/",
+  "basis": "$1B (~2.9%) Oct-2025; Q3-2026 13F cut ~56% to ~72.9M ADS (~$0.74B)."
+ },
+ {
+  "id": "nvda-synopsys",
+  "investor": "nvidia",
+  "investee": "synopsys",
+  "direction": "upstream",
+  "instrument": "equity",
+  "date": "2025-12-15",
+  "amountB": 2,
+  "amountKind": "invested",
+  "grade": "reported",
+  "sourceUrl": "https://fourweekmba.com/ai-nvidias-13f-spacex-stake-up-6-3-to-130-5m-shares-in-q3/",
+  "basis": "$2B original (Dec-2025); Q3-2026 13F ~4.35M sh (~$1.89B) after ~10% cut."
+ },
+ {
+  "id": "nvda-nscale",
+  "investor": "nvidia",
+  "investee": "nscale",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2026-03-15",
+  "grade": "reported",
+  "sourceUrl": null,
+  "basis": "Nscale $2B Series C (Mar-2026, $14.6B valuation). Named among NVIDIA private holdings in press coverage of NVIDIA’s Q3 FY27 filing (2026-11-17): private stakes total $65.5B; amount for this company undisclosed. Link not re-verified."
+ },
+ {
+  "id": "nvda-lambda",
+  "investor": "nvidia",
+  "investee": "lambda",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2026-11-17",
+  "grade": "reported",
+  "sourceUrl": null,
+  "basis": "Named among NVIDIA private holdings in press coverage of NVIDIA’s Q3 FY27 filing (2026-11-17): private stakes total $65.5B; amount for this company undisclosed. Link not re-verified."
+ },
+ {
+  "id": "nvda-crusoe",
+  "investor": "nvidia",
+  "investee": "crusoe",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2026-11-17",
+  "grade": "reported",
+  "sourceUrl": null,
+  "basis": "Named among NVIDIA private holdings in press coverage of NVIDIA’s Q3 FY27 filing (2026-11-17): private stakes total $65.5B; amount for this company undisclosed. Link not re-verified."
+ },
+ {
+  "id": "nvda-ssi",
+  "investor": "nvidia",
+  "investee": "ssi",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2026-07-27",
+  "grade": "reported",
+  "sourceUrl": "https://siliconangle.com/?p=798095",
+  "basis": "Strategic investment Jul-2026; amount and valuation undisclosed (aggregator $5B claims unverified)."
+ },
+ {
+  "id": "nvda-tml",
+  "investor": "nvidia",
+  "investee": "tml",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2025-07-15",
+  "grade": "reported",
+  "sourceUrl": "https://builtin.com/articles/thinking-machines-lab-raises-2b-10b-valuation-20250623",
+  "basis": "Participated in the $2B seed; reportedly ~half of a $4–6B round in talks at ≥$40B pre (not signed as of 2026-11-16)."
+ },
+ {
+  "id": "nvda-reflection",
+  "investor": "nvidia",
+  "investee": "reflection",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2025-10-09",
+  "grade": "reported",
+  "sourceUrl": "https://techcrunch.com/2025/10/09/reflection-raises-2b-to-be-americas-open-frontier-ai-lab-challenging-deepseek",
+  "basis": "Led the $2B Series B at $8B; NVIDIA’s own amount undisclosed."
+ },
+ {
+  "id": "nvda-mistral",
+  "investor": "nvidia",
+  "investee": "mistral",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2025-09-09",
+  "grade": "reported",
+  "sourceUrl": "https://mistral.ai/news/mistral-ai-raises-1-7-b-to-accelerate-technological-progress-with-ai",
+  "basis": "Participated in Series A, B and C; amounts undisclosed."
+ },
+ {
+  "id": "nvda-sbenergy",
+  "investor": "nvidia",
+  "investee": "sb-energy",
+  "direction": "upstream",
+  "instrument": "equity",
+  "date": "2026-10-08",
+  "amountB": 3,
+  "amountKind": "invested",
+  "grade": "reported",
+  "sourceLabel": "Icarus research library (2026-10-08)",
+  "basis": "~$3B investment in SB Energy (reported). Separately NVIDIA provides up to ~$105B of credit support for the OpenAI/SoftBank Ohio campus lease (WSJ) — a guarantee, not equity; not drawn."
+ },
+ {
+  "id": "sb-openai",
+  "investor": "softbank",
+  "investee": "openai",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2026-10-01",
+  "amountB": 64.6,
+  "amountKind": "invested",
+  "pct": 13,
+  "pctLow": 13,
+  "pctHigh": 13.9,
+  "grade": "official",
+  "sourceUrl": "https://group.softbank/en/news/press/20261001",
+  "basis": "Cumulative $64.6B ($34.6B pre-2026 + 3 × $10B tranches Apr/Jul/Oct-2026). ~13% per SoftBank; 13.9% per its TSE filing as reported by Bloomberg / The Information (2026-10-03)."
+ },
+ {
+  "id": "sb-stargate",
+  "investor": "softbank",
+  "investee": "stargate",
+  "direction": "upstream",
+  "instrument": "commitment",
+  "date": "2025-01-21",
+  "amountB": 19,
+  "amountKind": "conditional",
+  "pct": 40,
+  "pctGrade": "reported",
+  "grade": "reported",
+  "sourceUrl": "https://datacenterdynamics.com/en/news/openai-and-softbank-to-both-invest-19bn-in-stargate-report",
+  "basis": "Original Jan-2025 plan: SoftBank & OpenAI ~$19B each (~40% each), Oracle & MGX ~$7B each. 2026 reports describe control disputes; no confirmed restructuring."
+ },
+ {
+  "id": "sb-ampere",
+  "investor": "softbank",
+  "investee": "ampere",
+  "direction": "upstream",
+  "instrument": "acquisition",
+  "date": "2025-11-25",
+  "amountB": 6.5,
+  "amountKind": "invested",
+  "pct": 100,
+  "grade": "official",
+  "sourceUrl": "https://group.softbank/en/news/press/20251126",
+  "basis": "Acquisition completed; wholly owned."
+ },
+ {
+  "id": "sb-sbenergy",
+  "investor": "softbank",
+  "investee": "sb-energy",
+  "direction": "upstream",
+  "instrument": "equity",
+  "date": "2026-01-09",
+  "amountB": 0.5,
+  "amountKind": "invested",
+  "grade": "official",
+  "sourceUrl": "https://openai.com/index/stargate-sb-energy-partnership/",
+  "basis": "$500M new money alongside OpenAI; SB Energy is SoftBank-controlled (% not disclosed)."
+ },
+ {
+  "id": "amd-anthropic",
+  "investor": "amd",
+  "investee": "anthropic",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2026-11-19",
+  "amountB": 2.5,
+  "amountKind": "invested",
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "IPO placement: 30,120,481 Class N at $83."
+ },
+ {
+  "id": "amd-anthropic-put",
+  "investor": "amd",
+  "investee": "anthropic",
+  "direction": "downstream",
+  "instrument": "commitment",
+  "date": "2026-07-15",
+  "amountB": 5,
+  "amountKind": "conditional",
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "Hardware Supply Agreement: AMD must buy up to $5.0B of Class N at Anthropic’s election if conditions are met (a put option). Month only."
+ },
+ {
+  "id": "amd-tml",
+  "investor": "amd",
+  "investee": "tml",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2025-07-15",
+  "grade": "reported",
+  "sourceUrl": "https://builtin.com/articles/thinking-machines-lab-raises-2b-10b-valuation-20250623",
+  "basis": "Participated in the $2B seed; amount undisclosed."
+ },
+ {
+  "id": "avgo-anthropic",
+  "investor": "broadcom",
+  "investee": "anthropic",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2026-11-19",
+  "amountB": 1,
+  "amountKind": "invested",
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "IPO placement: 12,048,192 Class N at $83."
+ },
+ {
+  "id": "avgo-anthropic-notes",
+  "investor": "broadcom",
+  "investee": "anthropic",
+  "direction": "downstream",
+  "instrument": "convertible (financing)",
+  "date": "2026-11-19",
+  "amountB": 42,
+  "amountKind": "conditional",
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "Up to $42B convertible notes (9% PIK) solely to finance rent on Broadcom TPU equipment leases; undrawn. A financing facility, not an equity purchase."
+ },
+ {
+  "id": "meta-scale",
+  "investor": "meta",
+  "investee": "scale-ai",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2025-06-13",
+  "amountB": 14.3,
+  "amountKind": "invested",
+  "pct": 49,
+  "grade": "reported",
+  "sourceUrl": "https://fortune.com/2025/06/13/meta-scale-ai-alexandr-wang-superintelligence-team/",
+  "basis": "Non-voting 49% for ~$14.3B; Scale valued >$29B. Alexandr Wang joined Meta."
+ },
+ {
+  "id": "meta-amd",
+  "investor": "meta",
+  "investee": "amd",
+  "direction": "upstream",
+  "instrument": "warrant",
+  "date": "2026-02-24",
+  "pct": 10,
+  "grade": "reported",
+  "conditional": true,
+  "sourceUrl": "https://fortune.com/2026/02/24/meta-signs-ai-chips-deal-that-could-go-up-to-100-billion-option-for-10-stake-in-amd/",
+  "basis": "Warrant for up to 160M AMD shares at $0.01 (~10%), vesting with 1→6GW Instinct purchases and price hurdles to $600. Unvested."
+ },
+ {
+  "id": "orcl-stargate",
+  "investor": "oracle",
+  "investee": "stargate",
+  "direction": "downstream",
+  "instrument": "commitment",
+  "date": "2025-01-21",
+  "amountB": 7,
+  "amountKind": "conditional",
+  "grade": "reported",
+  "sourceUrl": "https://datacenterdynamics.com/en/news/openai-and-softbank-to-both-invest-19bn-in-stargate-report",
+  "basis": "~$7B equity contribution (The Information). Oracle’s main exposure to OpenAI is as ~$300B landlord, not equity."
+ },
+ {
+  "id": "oai-stargate",
+  "investor": "openai",
+  "investee": "stargate",
+  "direction": "upstream",
+  "instrument": "commitment",
+  "date": "2025-01-21",
+  "amountB": 19,
+  "amountKind": "conditional",
+  "pct": 40,
+  "grade": "reported",
+  "sourceUrl": "https://datacenterdynamics.com/en/news/openai-and-softbank-to-both-invest-19bn-in-stargate-report",
+  "basis": "See SoftBank row; OpenAI has operational responsibility. Jan-2025 plan, no confirmed restructuring."
+ },
+ {
+  "id": "oai-sbenergy",
+  "investor": "openai",
+  "investee": "sb-energy",
+  "direction": "upstream",
+  "instrument": "equity",
+  "date": "2026-01-09",
+  "amountB": 0.5,
+  "amountKind": "invested",
+  "grade": "official",
+  "sourceUrl": "https://openai.com/index/stargate-sb-energy-partnership/",
+  "basis": "$500M; SB Energy builds/operates OpenAI’s 1.2GW Milam County, TX site."
+ },
+ {
+  "id": "oai-coreweave",
+  "investor": "openai",
+  "investee": "coreweave",
+  "direction": "upstream",
+  "instrument": "equity",
+  "date": "2025-03-10",
+  "amountB": 0.35,
+  "amountKind": "invested",
+  "grade": "official",
+  "sourceUrl": "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Agreement-with-OpenAI-to-Deliver-AI-Infrastructure/default.aspx",
+  "basis": "$350M of CoreWeave stock issued alongside the $11.9B contract."
+ },
+ {
+  "id": "oai-amd",
+  "investor": "openai",
+  "investee": "amd",
+  "direction": "upstream",
+  "instrument": "warrant",
+  "date": "2025-10-06",
+  "pct": 10,
+  "grade": "official",
+  "conditional": true,
+  "sourceUrl": "https://ir.amd.com/news-events/press-releases/detail/1260/amd-and-openai-announce-strategic-partnership-to-deploy-6-gigawatts-of-amd-gpus",
+  "basis": "Warrant for up to 160M AMD shares at $0.01 (~10%), vesting on 1→6GW MI450 deployment + price hurdles to $600. None vested as of 2026-09-26."
+ },
+ {
+  "id": "oai-cerebras",
+  "investor": "openai",
+  "investee": "cerebras",
+  "direction": "upstream",
+  "instrument": "warrant (exercised)",
+  "date": "2026-07-15",
+  "pct": 4.22,
+  "grade": "reported",
+  "sourceUrl": "https://implicator.ai/openai-paid-100-for-a-4-2-cerebras-stake-weeks-before-ultrafast-launch",
+  "basis": "Exercised vested warrants for ~$100: 10,033,508 sh = 4.22% (Cerebras 10-Q). Unvested warrants on ~23.4M more; potential ~10–11%."
+ },
+ {
+  "id": "tsmc-openai",
+  "investor": "tsmc",
+  "investee": "openai",
+  "direction": "downstream",
+  "instrument": "preferred (approved)",
+  "date": "2026-11-10",
+  "amountB": 0.5,
+  "amountKind": "conditional",
+  "grade": "official",
+  "sourceLabel": "Icarus research library — TSMC board resolution (2026-11-10)",
+  "basis": "TSMC board approved up to $500M of OpenAI Group PBC preferred stock. Also approved up to $500M of Anthropic IPO stock (= the $0.5B placement)."
+ },
+ {
+  "id": "ant-akamai",
+  "investor": "anthropic",
+  "investee": "akamai",
+  "direction": "upstream",
+  "instrument": "warrant",
+  "date": "2026-09-24",
+  "pct": 5,
+  "grade": "official",
+  "conditional": true,
+  "sourceUrl": "https://www.akamai.com/newsroom/press-release/2026/akamai-announces-11-6-billion-multi-year-agreement-with-anthropic-to-support-growing-demand",
+  "basis": "Warrant for up to ~5% of Akamai common at a $111.33 strike: ~2% vested immediately with the $11.6B commitment, ~3% more if expanded by up to $9B (Akamai 8-K, Sep-2026)."
+ },
+ {
+  "id": "ant-dc-warrant",
+  "investor": "anthropic",
+  "investee": "undisclosed-dc",
+  "direction": "upstream",
+  "instrument": "warrant",
+  "date": "2026-09-30",
+  "amountB": 1.128,
+  "amountKind": "marketValue",
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "Warrant in an unnamed private company received as a lease incentive; fair value $1.128B at 2026-09-30 (from $345M at 2025-12-31). Not cost."
+ },
+ {
+  "id": "mu-anthropic",
+  "investor": "micron",
+  "investee": "anthropic",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2026-11-19",
+  "amountB": 1,
+  "amountKind": "invested",
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "IPO placement: 12,048,192 Class N at $83. Micron also joined Series H."
+ },
+ {
+  "id": "tsmc-anthropic",
+  "investor": "tsmc",
+  "investee": "anthropic",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2026-11-19",
+  "amountB": 0.5,
+  "amountKind": "invested",
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "IPO placement via TSMC Partners: 6,024,096 Class N at $83."
+ },
+ {
+  "id": "mgx-stargate",
+  "investor": "mgx",
+  "investee": "stargate",
+  "direction": "upstream",
+  "instrument": "commitment",
+  "date": "2025-01-21",
+  "amountB": 7,
+  "amountKind": "conditional",
+  "grade": "reported",
+  "sourceUrl": "https://datacenterdynamics.com/en/news/openai-and-softbank-to-both-invest-19bn-in-stargate-report",
+  "basis": "MGX ~$7B (The Information)."
+ },
+ {
+  "id": "asml-mistral",
+  "investor": "asml",
+  "investee": "mistral",
+  "direction": "downstream",
+  "instrument": "equity",
+  "date": "2025-09-09",
+  "amountB": 1.48,
+  "amountKind": "invested",
+  "pct": 9.4,
+  "pctLow": 9.4,
+  "pctHigh": 11,
+  "pctGrade": "estimate",
+  "grade": "official",
+  "sourceUrl": "https://mistral.ai/news/mistral-ai-raises-1-7-b-to-accelerate-technological-progress-with-ai",
+  "basis": "€1.3B lead of Series C (≈$1.48B at the derived 1.14 EUR/USD). ~11% after C, ~9.4% after D (estimate)."
+ }
+]
+```
+
+
+## Power notes
+
+```json
+{
+ "nvidia": [
+  {
+   "text": "Q3-2026 13F: 8 public positions worth $48.33B; SpaceX 40.7% and Intel 40.1% of that book (market value).",
+   "grade": "official",
+   "date": "2026-09-30",
+   "sourceUrl": "https://fourweekmba.com/ai-nvidias-13f-spacex-stake-up-6-3-to-130-5m-shares-in-q3/"
+  },
+  {
+   "text": "Private stakes totalled $65.5B at Q3 FY27 (reported, 2026-11-17).",
+   "grade": "reported",
+   "date": "2026-11-17",
+   "sourceUrl": null
+  },
+  {
+   "text": "Up to ~$105B credit support for the OpenAI/SoftBank Ohio lease (WSJ) — a guarantee, not equity or a purchase.",
+   "grade": "reported",
+   "date": "2026-11-17",
+   "sourceLabel": "Icarus research library — WSJ"
+  }
+ ],
+ "amazon": [
+  {
+   "text": "Anthropic convertible notes: $6.2B still outstanding, convertible only within a 12% ownership cap.",
+   "grade": "official",
+   "date": "2026-11-19",
+   "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+  }
+ ],
+ "broadcom": [
+  {
+   "text": "The $42B Anthropic note facility finances rent on Broadcom’s own TPU leases — vendor financing, not a stake.",
+   "grade": "official",
+   "date": "2026-11-19",
+   "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+  }
+ ]
+}
+```
+
+
+## Compute commitments (buyer → supplier)
+
+```json
+[
+ {
+  "id": "ant-broadcom",
+  "buyer": "anthropic",
+  "supplier": "broadcom",
+  "valueB": 161.2,
+  "valueKind": "minimum",
+  "status": "committed",
+  "term": "5 yr",
+  "date": "2026-11-19",
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "Five-year master TPU equipment finance leases; aggregate rent ~$161.2B ex-interest, for dedicated DCs operated by others. Online 2026–27."
+ },
+ {
+  "id": "ant-gcloud",
+  "buyer": "anthropic",
+  "supplier": "google-cloud",
+  "valueB": 121.3,
+  "valueKind": "minimum",
+  "status": "take-or-pay",
+  "term": "Apr-2026 → Jul-2033",
+  "date": "2026-11-19",
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "≥ ~$121.3B hosting agreement, take-or-pay with true-up. Additional 2028–31 TPU compute est. $125–150B is unfixed.",
+  "alt": "Earlier reported: $111.1B."
+ },
+ {
+  "id": "ant-spacex",
+  "buyer": "anthropic",
+  "supplier": "spacex-ai",
+  "valueB": 120.5,
+  "valueKind": "up-to",
+  "status": "up to · cancellable",
+  "term": "to 2029",
+  "date": "2026-11-19",
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "SpaceX AI (ex-xAI) NVIDIA-GPU compute incl. Colossus 1: up to $120.5B, ~$3.1B/month when fully delivered; cancellable on 90 days’ notice after Jan/Mar-2027.",
+  "alt": "Earlier reported: $1.25B/month to May-2029 (~$45B)."
+ },
+ {
+  "id": "ant-aws",
+  "buyer": "anthropic",
+  "supplier": "aws",
+  "valueB": 110,
+  "valueKind": "minimum",
+  "gw": 5,
+  "status": "take-or-pay",
+  "term": "May-2026 → Apr-2036",
+  "date": "2026-11-19",
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "≥ $110B, take-or-pay; up to 5GW (Trainium)."
+ },
+ {
+  "id": "ant-fluidstack",
+  "buyer": "anthropic",
+  "supplier": "fluidstack",
+  "valueB": 50,
+  "valueKind": "plan",
+  "status": "capex programme",
+  "date": "2025-11-12",
+  "grade": "official",
+  "sourceUrl": "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure",
+  "basis": "$50B of Anthropic-owned US datacenters (TX, NY) built/operated with Fluidstack. A capex plan, not a purchase contract; 424B4 gives no $ for the Fluidstack agreement."
+ },
+ {
+  "id": "ant-azure",
+  "buyer": "anthropic",
+  "supplier": "azure",
+  "valueB": 47.2,
+  "valueKind": "minimum",
+  "gw": 1,
+  "status": "committed",
+  "term": "Nov-2026 → Jun-2033",
+  "date": "2026-11-19",
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "$47.2–49.2B regardless of usage (originally $30B + up to 1GW, Nov-2025; amended Feb–Nov 2026).",
+  "alt": "Earlier reported: $30–31.4B (2026-10)."
+ },
+ {
+  "id": "ant-nscale",
+  "buyer": "anthropic",
+  "supplier": "nscale",
+  "valueB": 44.6,
+  "valueKind": "up-to",
+  "status": "up to · financing-contingent",
+  "term": "to 2033",
+  "date": "2026-11-19",
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "Up to ~$44.6B of NVIDIA-GPU services; pay as delivered; contingent on Nscale financing."
+ },
+ {
+  "id": "ant-lambda-firm",
+  "buyer": "anthropic",
+  "supplier": "lambda",
+  "valueB": 6.4,
+  "valueKind": "minimum",
+  "status": "committed",
+  "term": "to 2034",
+  "date": "2026-11-19",
+  "grade": "derived",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "$41.3B total (May/Jun/Aug 2026) minus the $34.9B terminable August agreement."
+ },
+ {
+  "id": "ant-lambda-term",
+  "buyer": "anthropic",
+  "supplier": "lambda",
+  "valueB": 34.9,
+  "valueKind": "up-to",
+  "status": "terminable",
+  "term": "to 2034",
+  "date": "2026-11-19",
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": "August agreement currently terminable (Lambda missed a facility-lease deadline); neither side has terminated."
+ },
+ {
+  "id": "ant-amd",
+  "buyer": "anthropic",
+  "supplier": "amd",
+  "valueB": 20,
+  "valueKind": "expected",
+  "status": ">$20B expected",
+  "term": "2027 tranche",
+  "date": "2026-11-19",
+  "grade": "official",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "basis": ">$20B expected for the initial 2027 tranche of Helios racks; option for about the same again; no fixed $ commitment."
+ },
+ {
+  "id": "ant-akamai",
+  "buyer": "anthropic",
+  "supplier": "akamai",
+  "valueB": 11.6,
+  "valueKind": "minimum",
+  "status": "committed",
+  "term": "7 yr",
+  "date": "2026-09-24",
+  "grade": "official",
+  "sourceUrl": "https://www.akamai.com/newsroom/press-release/2026/akamai-announces-11-6-billion-multi-year-agreement-with-anthropic-to-support-growing-demand",
+  "basis": "CPU-focused cloud; expandable by up to $9B (to ~$20B). Paired with an Akamai warrant."
+ },
+ {
+  "id": "ant-nvidia",
+  "buyer": "anthropic",
+  "supplier": "nvidia",
+  "valueB": null,
+  "gw": 1,
+  "status": "up to 1GW",
+  "date": "2025-11-18",
+  "grade": "official",
+  "sourceUrl": "https://blogs.nvidia.com/blog/microsoft-nvidia-anthropic-announce-partnership/",
+  "basis": "Up to 1GW of Grace Blackwell / Vera Rubin, delivered via Azure and others."
+ },
+ {
+  "id": "oai-oracle",
+  "buyer": "openai",
+  "supplier": "oracle",
+  "valueB": 300,
+  "valueKind": "minimum",
+  "gw": 4.5,
+  "status": "committed (reported $)",
+  "term": "~5 yr",
+  "date": "2025-09-23",
+  "grade": "reported",
+  "sourceUrl": "https://www.stocktitan.net/articles/openai-suppliers-nvidia-amd-broadcom-contracts-december-2026",
+  "basis": "~$300B over ~5 years (WSJ figure). OpenAI officially states 4.5GW with Oracle; Oracle filings do not name the customer."
+ },
+ {
+  "id": "oai-azure",
+  "buyer": "openai",
+  "supplier": "azure",
+  "valueB": 250,
+  "valueKind": "minimum",
+  "status": "committed",
+  "date": "2025-10-28",
+  "grade": "official",
+  "sourceUrl": "https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/",
+  "basis": "Incremental $250B Azure commitment at the Oct-2025 recap."
+ },
+ {
+  "id": "oai-aws-1",
+  "buyer": "openai",
+  "supplier": "aws",
+  "valueB": 38,
+  "valueKind": "minimum",
+  "status": "committed",
+  "term": "7 yr",
+  "date": "2025-11-03",
+  "grade": "official",
+  "sourceUrl": "https://www.stocktitan.net/articles/openai-suppliers-nvidia-amd-broadcom-contracts-december-2026",
+  "basis": "Original multi-year deal (Amazon release, 2025-11-03)."
+ },
+ {
+  "id": "oai-aws-2",
+  "buyer": "openai",
+  "supplier": "aws",
+  "valueB": 100,
+  "valueKind": "minimum",
+  "gw": 2,
+  "status": "committed (reported $)",
+  "term": "8 yr",
+  "date": "2026-02-27",
+  "grade": "reported",
+  "sourceUrl": "https://www.bloomberg.com/news/articles/2026-03-31/openai-valued-at-852-billion-after-completing-122-billion-round",
+  "basis": "Expansion tied to Amazon’s $50B equity; ~2GW Trainium. ~$138B total with AWS."
+ },
+ {
+  "id": "oai-coreweave",
+  "buyer": "openai",
+  "supplier": "coreweave",
+  "valueB": 22.4,
+  "valueKind": "up-to",
+  "status": "up to",
+  "term": "to 2031",
+  "date": "2025-09-25",
+  "grade": "official",
+  "sourceUrl": "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Agreement-with-OpenAI-to-Deliver-AI-Infrastructure/default.aspx",
+  "basis": "Up to $11.9B (Mar-2025) + $4B (May-2025) + $6.5B (Sep-2025)."
+ },
+ {
+  "id": "oai-cerebras",
+  "buyer": "openai",
+  "supplier": "cerebras",
+  "valueB": 20,
+  "valueKind": "minimum",
+  "gw": 0.75,
+  "status": ">$20B",
+  "term": "3 yr",
+  "date": "2026-04-17",
+  "grade": "reported",
+  "sourceUrl": "https://www.thestar.com.my/tech/tech-news/2026/04/17/openai-to-spend-more-than-20-billion-on-cerebras-chips-receive-stake-the-information-reports",
+  "basis": ">$20B over 3 years, 750MW committed + option for 1.25GW more. OpenAI = 34% of Cerebras Q3-2026 revenue."
+ },
+ {
+  "id": "oai-broadcom",
+  "buyer": "openai",
+  "supplier": "broadcom",
+  "valueB": null,
+  "gw": 10,
+  "status": "term sheet",
+  "term": "H2-2026 → 2029",
+  "date": "2025-10-13",
+  "grade": "reported",
+  "sourceUrl": "https://www.stocktitan.net/articles/openai-suppliers-nvidia-amd-broadcom-contracts-december-2026",
+  "basis": "10GW custom accelerators; term sheet; no $ disclosed."
+ },
+ {
+  "id": "oai-amd",
+  "buyer": "openai",
+  "supplier": "amd",
+  "valueB": null,
+  "gw": 6,
+  "status": "committed",
+  "date": "2025-10-06",
+  "grade": "official",
+  "sourceUrl": "https://ir.amd.com/news-events/press-releases/detail/1260/amd-and-openai-announce-strategic-partnership-to-deploy-6-gigawatts-of-amd-gpus",
+  "basis": "Up to 6GW Instinct, first 1GW MI450 from H2-2026; AMD: “tens of billions” of revenue. Paired with a 160M-share warrant."
+ },
+ {
+  "id": "oai-nvidia",
+  "buyer": "openai",
+  "supplier": "nvidia",
+  "valueB": null,
+  "gw": 10,
+  "status": "LOI",
+  "date": "2025-09-22",
+  "grade": "official",
+  "sourceUrl": "https://openai.com/index/scaling-ai-for-everyone/",
+  "basis": "≥10GW letter of intent (Sep-2025); no binding chip order disclosed. JPMorgan (2026-12) frames 5GW as Vera Rubin."
+ },
+ {
+  "id": "oai-sbe-ohio",
+  "buyer": "openai",
+  "supplier": "sb-energy",
+  "valueB": null,
+  "gw": 4.25,
+  "gwHigh": 8,
+  "status": "20-yr lease",
+  "date": "2026-12-06",
+  "grade": "reported",
+  "sourceLabel": "Icarus research library — JPMorgan (2026-12-06)",
+  "basis": "Ohio campus built by SB Energy on 20-year leases: 4.25GW initial (option to 8GW) vs 8GW per JPMorgan — sources differ. NVIDIA guarantees up to ~$105B of the lease/power payments (WSJ)."
+ },
+ {
+  "id": "oai-sbe-milam",
+  "buyer": "openai",
+  "supplier": "sb-energy",
+  "valueB": null,
+  "gw": 1.2,
+  "status": "site",
+  "date": "2026-01-09",
+  "grade": "official",
+  "sourceUrl": "https://openai.com/index/stargate-sb-energy-partnership/",
+  "basis": "Milam County, TX 1.2GW site built/operated by SB Energy."
+ },
+ {
+  "id": "meta-coreweave",
+  "buyer": "meta",
+  "supplier": "coreweave",
+  "valueB": 35.2,
+  "valueKind": "minimum",
+  "status": "committed",
+  "term": "to Dec-2032",
+  "date": "2026-04-09",
+  "grade": "reported",
+  "sourceUrl": "https://thenextweb.com/news/meta-coreweave-21-billion-ai-cloud-deal",
+  "basis": "$14.2B (Sep-2025) + $21B (Apr-2026)."
+ },
+ {
+  "id": "meta-nebius-firm",
+  "buyer": "meta",
+  "supplier": "nebius",
+  "valueB": 12,
+  "valueKind": "minimum",
+  "status": "committed",
+  "term": "5 yr",
+  "date": "2026-03-16",
+  "grade": "reported",
+  "sourceUrl": "https://www.bloomberg.com/news/articles/2026-03-16/meta-to-spend-up-to-27-billion-on-ai-infrastructure-from-nebius",
+  "basis": "$12B dedicated capacity from early 2027."
+ },
+ {
+  "id": "meta-nebius-opt",
+  "buyer": "meta",
+  "supplier": "nebius",
+  "valueB": 15,
+  "valueKind": "up-to",
+  "status": "up to",
+  "term": "5 yr",
+  "date": "2026-03-16",
+  "grade": "reported",
+  "sourceUrl": "https://www.bloomberg.com/news/articles/2026-03-16/meta-to-spend-up-to-27-billion-on-ai-infrastructure-from-nebius",
+  "basis": "Up to $15B more on top of the $12B (≤$27B total)."
+ },
+ {
+  "id": "meta-gcloud",
+  "buyer": "meta",
+  "supplier": "google-cloud",
+  "valueB": 10,
+  "valueKind": "minimum",
+  "status": "≥$10B",
+  "term": "6 yr",
+  "date": "2025-08-22",
+  "grade": "reported",
+  "sourceUrl": "https://www.bloomberg.com/news/articles/2025-08-22/meta-signs-10-billion-google-cloud-computing-deal-amid-ai-race",
+  "basis": "Minimum $10B over 6 years."
+ },
+ {
+  "id": "meta-oracle",
+  "buyer": "meta",
+  "supplier": "oracle",
+  "valueB": 20,
+  "valueKind": "talks",
+  "status": "talks only",
+  "date": "2025-09-19",
+  "grade": "reported",
+  "sourceUrl": "https://www.bloomberg.com/news/articles/2025-09-19/oracle-in-talks-with-meta-on-20-billion-ai-cloud-computing-deal",
+  "basis": "Only “in talks” reporting found; signing not confirmed."
+ },
+ {
+  "id": "meta-amd",
+  "buyer": "meta",
+  "supplier": "amd",
+  "valueB": null,
+  "gw": 6,
+  "status": "committed",
+  "term": "5 yr",
+  "date": "2026-02-24",
+  "grade": "reported",
+  "sourceUrl": "https://fortune.com/2026/02/24/meta-signs-ai-chips-deal-that-could-go-up-to-100-billion-option-for-10-stake-in-amd/",
+  "basis": "Up to 6GW Instinct; value estimates $60B to >$100B (undisclosed). Paired with a 160M-share warrant."
+ },
+ {
+  "id": "msft-nscale",
+  "buyer": "microsoft",
+  "supplier": "nscale",
+  "valueB": 43.8,
+  "valueKind": "up-to",
+  "status": "up to",
+  "term": "to 2033",
+  "date": "2026-11-30",
+  "grade": "reported",
+  "sourceUrl": "https://fourweekmba.com/ai-how-microsoft-rents-ai-capacity-3-neocloud-deals-70-9b/",
+  "basis": "Up to ~$43.8B per Nscale S-1 (earlier reported $23B). Nov-2026: Microsoft declined an option to double Texas capacity."
+ },
+ {
+  "id": "msft-nebius",
+  "buyer": "microsoft",
+  "supplier": "nebius",
+  "valueB": 17.4,
+  "valueKind": "up-to",
+  "status": "up to",
+  "term": "to 2031",
+  "date": "2025-09-08",
+  "grade": "reported",
+  "sourceUrl": "https://fourweekmba.com/ai-how-microsoft-rents-ai-capacity-3-neocloud-deals-70-9b/",
+  "basis": "Up to $17.4B per Nebius 20-F (announced as up to $19.4B)."
+ },
+ {
+  "id": "msft-iren",
+  "buyer": "microsoft",
+  "supplier": "iren",
+  "valueB": 9.7,
+  "valueKind": "minimum",
+  "status": "committed",
+  "term": "5 yr",
+  "date": "2025-11-15",
+  "grade": "reported",
+  "sourceUrl": "https://fourweekmba.com/ai-how-microsoft-rents-ai-capacity-3-neocloud-deals-70-9b/",
+  "basis": "~$9.7B through 2031 per IREN 10-K. Month only."
+ },
+ {
+  "id": "goog-spacex",
+  "buyer": "google",
+  "supplier": "spacex-ai",
+  "valueB": 30,
+  "valueKind": "up-to",
+  "status": "cancellable",
+  "term": "Oct-2026 → Jun-2029",
+  "date": "2026-06-05",
+  "grade": "reported",
+  "sourceUrl": "https://techcrunch.com/2026/06/05/google-will-pay-spacex-920m-per-month-for-compute/",
+  "basis": "$920M/month (~110k NVIDIA GPUs) per SpaceX filing; cancellable on 90 days’ notice after 2026-12-31."
+ },
+ {
+  "id": "nvda-coreweave-backstop",
+  "buyer": "nvidia",
+  "supplier": "coreweave",
+  "valueB": 6.3,
+  "valueKind": "up-to",
+  "status": "capacity backstop",
+  "term": "to Apr-2032",
+  "date": "2025-09-15",
+  "grade": "reported",
+  "sourceUrl": "https://www.bloomberg.com/news/articles/2026-01-26/nvidia-invests-another-2-billion-in-coreweave-offers-new-chip",
+  "basis": "NVIDIA agreed to buy >$6B of unused CoreWeave capacity through Apr-2032 (backstop, ~$6.3B initial)."
+ },
+ {
+  "id": "spacex-nvidia",
+  "buyer": "spacex",
+  "supplier": "nvidia",
+  "valueB": null,
+  "gw": 10,
+  "status": "reported target",
+  "date": "2026-08-15",
+  "grade": "reported",
+  "sourceUrl": "https://fortune.com/2026/08/15/nvidia-21-billion-spacex-stake-30-billion-intel-shares/",
+  "basis": "Reported SpaceX/xAI commitment to NVIDIA Vera Rubin targeting ~10GW by 2027; low confidence, no $."
+ }
+]
+```
+
+
+## Compute total notes
+
+```json
+{
+ "anthropic": {
+  "text": "~$901B of compute obligations in the 424B4 (incl. $451.2B of leases not yet commenced; ~$186.2B terminable/contingent) plus $150–175B unfixed. The earlier S-1 said $518B. Per-supplier figures above are the 424B4 minimums / ceilings.",
+  "grade": "official",
+  "date": "2026-11-19",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+ },
+ "openai": {
+  "text": "Totals differ by definition: ~$1.15T contracted per supplier filings/reports (2026-08) vs ~$750B through 2030 (2026-12 podcast estimate). We show per-supplier figures only — they are not summed.",
+  "grade": "reported",
+  "date": "2026-12-08",
+  "sourceLabel": "Icarus research library"
+ },
+ "meta": {
+  "text": "Meta mostly builds its own datacenters; these are its disclosed third-party cloud contracts.",
+  "grade": "reported",
+  "date": "2026-04-09",
+  "sourceUrl": null
+ },
+ "microsoft": {
+  "text": "Microsoft rents neocloud capacity to serve its own and OpenAI demand: ~$70.9B across three neoclouds (up-to amounts from supplier filings).",
+  "grade": "reported",
+  "date": "2026-11-30",
+  "sourceUrl": "https://fourweekmba.com/ai-how-microsoft-rents-ai-capacity-3-neocloud-deals-70-9b/"
+ }
+}
+```
+
+
+## Sources
+
+```json
+[
+ {
+  "url": "https://abc.xyz/investor/",
+  "label": null,
+  "dates": [
+   "2014-01-26"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.aboutamazon.com/news/company-news/amazon-aws-anthropic-ai",
+  "label": null,
+  "dates": [
+   "2023-09-25"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.akamai.com/newsroom/press-release/2026/akamai-announces-11-6-billion-multi-year-agreement-with-anthropic-to-support-growing-demand",
+  "label": null,
+  "dates": [
+   "2026-09-24"
+  ],
+  "figures": 2
+ },
+ {
+  "url": "https://americanbazaaronline.com/2026/11/07/openai-raises-11-billion-at-1-25-trillion-valuation-491769/",
+  "label": null,
+  "dates": [
+   "2026-11-12"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems",
+  "label": null,
+  "dates": [
+   "2021-05-28"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.anthropic.com/news/anthropic-raises-series-b-to-build-safe-reliable-ai",
+  "label": null,
+  "dates": [
+   "2022-04-29"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.anthropic.com/news/anthropic-series-c",
+  "label": null,
+  "dates": [
+   "2023-05-23"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.anthropic.com/news/anthropic-amazon-trainium",
+  "label": null,
+  "dates": [
+   "2024-11-22"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.anthropic.com/news/anthropic-raises-series-e-at-usd61-5b-post-money-valuation",
+  "label": null,
+  "dates": [
+   "2025-03-03"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation",
+  "label": null,
+  "dates": [
+   "2025-09-02"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation",
+  "label": null,
+  "dates": [
+   "2026-02-12"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.anthropic.com/news/series-h",
+  "label": null,
+  "dates": [
+   "2026-05-28"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
+  "label": null,
+  "dates": [
+   "2026-11-18"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure",
+  "label": null,
+  "dates": [
+   "2025-11-12"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.benzinga.com/markets/private-markets/26/11/63213967/openai-raises-15b-at-1-25t-valuation-in-latest-funding-round-amid-ipo-plans",
+  "label": null,
+  "dates": [
+   "2026-11-12"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://blogs.microsoft.com/blog/2023/01/23/microsoftandopenaiextendpartnership/",
+  "label": null,
+  "dates": [
+   "2023-01-23"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/",
+  "label": null,
+  "dates": [
+   "2025-11-18"
+  ],
+  "figures": 2
+ },
+ {
+  "url": "https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/",
+  "label": null,
+  "dates": [
+   "2025-10-28"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://blogs.nvidia.com/blog/microsoft-nvidia-anthropic-announce-partnership/",
+  "label": null,
+  "dates": [
+   "2025-11-18"
+  ],
+  "figures": 2
+ },
+ {
+  "url": "https://www.bloomberg.com/news/articles/2026-03-31/openai-valued-at-852-billion-after-completing-122-billion-round",
+  "label": null,
+  "dates": [
+   "2026-02-27",
+   "2026-03-31"
+  ],
+  "figures": 2
+ },
+ {
+  "url": "https://www.bloomberg.com/news/articles/2026-09-08/mistral-ai-raises-at-21-billion-valuation-in-samsung-led-round",
+  "label": null,
+  "dates": [
+   "2026-09-08"
+  ],
+  "figures": 3
+ },
+ {
+  "url": "https://www.bloomberg.com/news/articles/2025-09-11/first-ai-billionaires-emerge-from-french-homegrown-startup",
+  "label": null,
+  "dates": [
+   "2025-09-11"
+  ],
+  "figures": 3
+ },
+ {
+  "url": "https://www.bloomberg.com/news/articles/2026-03-16/meta-to-spend-up-to-27-billion-on-ai-infrastructure-from-nebius",
+  "label": null,
+  "dates": [
+   "2026-03-16"
+  ],
+  "figures": 2
+ },
+ {
+  "url": "https://www.bloomberg.com/news/articles/2025-08-22/meta-signs-10-billion-google-cloud-computing-deal-amid-ai-race",
+  "label": null,
+  "dates": [
+   "2025-08-22"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.bloomberg.com/news/articles/2025-09-19/oracle-in-talks-with-meta-on-20-billion-ai-cloud-computing-deal",
+  "label": null,
+  "dates": [
+   "2025-09-19"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.bloomberg.com/news/articles/2026-01-26/nvidia-invests-another-2-billion-in-coreweave-offers-new-chip",
+  "label": null,
+  "dates": [
+   "2025-09-15"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.bnnbloomberg.ca/business/2026/03/11/nvidia-to-invest-us2-billion-in-neocloud-nebius-amid-ai-data-center-push/",
+  "label": null,
+  "dates": [
+   "2026-03-11"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://builtin.com/articles/thinking-machines-lab-raises-2b-10b-valuation-20250623",
+  "label": null,
+  "dates": [
+   "2025-07-15",
+   "2026-11-16"
+  ],
+  "figures": 3
+ },
+ {
+  "url": "https://www.citybiz.co/article/882621/amazon-completes-50b-openai-investment-finalizing-35b-funding-tranche/",
+  "label": null,
+  "dates": [
+   "2026-07-31"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.cnbc.com/2025/10/02/openai-share-sale-500-billion-valuation.html",
+  "label": null,
+  "dates": [
+   "2025-10-02"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html",
+  "label": null,
+  "dates": [
+   "2026-11-18"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.cnbc.com/2026/02/03/musk-xai-spacex-biggest-merger-ever.html",
+  "label": null,
+  "dates": [
+   "2026-02-02",
+   "2026-02-03"
+  ],
+  "figures": 4
+ },
+ {
+  "url": "https://cointelegraph.com/news/google-largest-shareholder-terawulf-ai-data-center-fluidstack",
+  "label": null,
+  "dates": [
+   "2025-10-15"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://datacenterdynamics.com/en/news/openai-and-softbank-to-both-invest-19bn-in-stargate-report",
+  "label": null,
+  "dates": [
+   "2025-01-21"
+  ],
+  "figures": 4
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Initial_public_offering_of_SpaceX",
+  "label": null,
+  "dates": [
+   "2026-06-12"
+  ],
+  "figures": 3
+ },
+ {
+  "url": "https://fortune.com/2025/06/13/meta-scale-ai-alexandr-wang-superintelligence-team/",
+  "label": null,
+  "dates": [
+   "2025-06-13"
+  ],
+  "figures": 2
+ },
+ {
+  "url": "https://fortune.com/crypto/2025/09/25/google-fluidstack-cipher-mining-bitcoin-miner-ai-data-centers/",
+  "label": null,
+  "dates": [
+   "2025-09-25"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://fortune.com/2026/02/24/meta-signs-ai-chips-deal-that-could-go-up-to-100-billion-option-for-10-stake-in-amd/",
+  "label": null,
+  "dates": [
+   "2026-02-24"
+  ],
+  "figures": 2
+ },
+ {
+  "url": "https://fortune.com/2026/08/15/nvidia-21-billion-spacex-stake-30-billion-intel-shares/",
+  "label": null,
+  "dates": [
+   "2026-08-15"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://fourweekmba.com/ai-nvidias-13f-spacex-stake-up-6-3-to-130-5m-shares-in-q3/",
+  "label": null,
+  "dates": [
+   "2025-10-28",
+   "2025-12-15",
+   "2026-09-30"
+  ],
+  "figures": 5
+ },
+ {
+  "url": "https://fourweekmba.com/ai-how-microsoft-rents-ai-capacity-3-neocloud-deals-70-9b/",
+  "label": null,
+  "dates": [
+   "2025-09-08",
+   "2025-11-15",
+   "2026-11-30"
+  ],
+  "figures": 4
+ },
+ {
+  "url": "https://www.freemalaysiatoday.com/category/business/2025/09/09/mistral-ai-raises-e1-7bil-as-asml-becomes-its-top-shareholder",
+  "label": null,
+  "dates": [
+   "2026-09-08"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.ft.com/content/583ead66-467c-4bd5-84d0-ed5df7b5bf9c",
+  "label": null,
+  "dates": [
+   "2023-02-03"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.ft.com/content/cd6eb51a-3276-450f-87fd-97e8410db9eb",
+  "label": null,
+  "dates": [
+   "2024-02-26"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://group.softbank/en/news/press/20261001",
+  "label": null,
+  "dates": [
+   "2026-10-01"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://group.softbank/en/news/press/20251126",
+  "label": null,
+  "dates": [
+   "2025-11-25"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://implicator.ai/openai-paid-100-for-a-4-2-cerebras-stake-weeks-before-ultrafast-launch",
+  "label": null,
+  "dates": [
+   "2026-07-15"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Agreement-with-OpenAI-to-Deliver-AI-Infrastructure/default.aspx",
+  "label": null,
+  "dates": [
+   "2025-03-10",
+   "2025-09-25"
+  ],
+  "figures": 2
+ },
+ {
+  "url": "https://ir.amd.com/news-events/press-releases/detail/1260/amd-and-openai-announce-strategic-partnership-to-deploy-6-gigawatts-of-amd-gpus",
+  "label": null,
+  "dates": [
+   "2025-10-06"
+  ],
+  "figures": 2
+ },
+ {
+  "url": "https://japanir.jp/en/company/company-9984/ir/9984-20261001-01_wp_share_buyback/",
+  "label": null,
+  "dates": [
+   "2026-10-01"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://mistral.ai/news/mistral-ai-raises-1-7-b-to-accelerate-technological-progress-with-ai",
+  "label": null,
+  "dates": [
+   "2025-09-09"
+  ],
+  "figures": 3
+ },
+ {
+  "url": "https://nvidianews.nvidia.com/news/nvidia-and-coreweave-strengthen-collaboration-to-accelerate-buildout-of-ai-factories",
+  "label": null,
+  "dates": [
+   "2026-01-26"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://openai.com/index/accelerating-the-next-phase-ai/",
+  "label": null,
+  "dates": [
+   "2026-03-31"
+  ],
+  "figures": 2
+ },
+ {
+  "url": "https://openai.com/our-structure/",
+  "label": null,
+  "dates": [
+   "2025-10-28"
+  ],
+  "figures": 2
+ },
+ {
+  "url": "https://openai.com/index/microsoft-invests-in-and-partners-with-openai/",
+  "label": null,
+  "dates": [
+   "2019-07-22"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://openai.com/index/scale-the-benefits-of-ai/",
+  "label": null,
+  "dates": [
+   "2024-10-02"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://openai.com/index/march-funding-updates/",
+  "label": null,
+  "dates": [
+   "2025-03-31"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://openai.com/index/scaling-ai-for-everyone/",
+  "label": null,
+  "dates": [
+   "2025-09-22",
+   "2026-03-31"
+  ],
+  "figures": 2
+ },
+ {
+  "url": "https://openai.com/index/stargate-sb-energy-partnership/",
+  "label": null,
+  "dates": [
+   "2026-01-09"
+  ],
+  "figures": 3
+ },
+ {
+  "url": "https://www.reuters.com/markets/deals/musks-xai-buys-social-media-platform-x-45-billion-2025-03-28/",
+  "label": null,
+  "dates": [
+   "2025-03-28"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.reuters.com/business/finance/musks-xai-raises-10-billion-debt-equity-morgan-stanley-says-2025-07-01/",
+  "label": null,
+  "dates": [
+   "2025-07-01"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://sacra.com/c/reflection-ai/",
+  "label": null,
+  "dates": [
+   "2026-04-01"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.sec.gov/Archives/edgar/data/0000789019/000119312526436133/msft-20260930.htm",
+  "label": null,
+  "dates": [
+   "2026-09-30"
+  ],
+  "figures": 2
+ },
+ {
+  "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+  "label": null,
+  "dates": [
+   "2024-05-01",
+   "2026-03-15",
+   "2026-04-20",
+   "2026-07-15",
+   "2026-09-30",
+   "2026-11-18",
+   "2026-11-19"
+  ],
+  "figures": 35
+ },
+ {
+  "url": "https://www.sec.gov/Archives/edgar/data/1991564/000199156423000001/xslFormDX01.xml",
+  "label": null,
+  "dates": [
+   "2023-12-01"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://siliconangle.com/2025/12/29/nvidia-finalizes-5b-purchase-intel-shares/",
+  "label": null,
+  "dates": [
+   "2025-12-26"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://siliconangle.com/?p=798095",
+  "label": null,
+  "dates": [
+   "2026-07-27"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.stocktitan.net/articles/openai-suppliers-nvidia-amd-broadcom-contracts-december-2026",
+  "label": null,
+  "dates": [
+   "2025-09-23",
+   "2025-10-13",
+   "2025-11-03"
+  ],
+  "figures": 3
+ },
+ {
+  "url": "https://techcrunch.com/2023/06/13/frances-mistral-ai-blows-in-with-a-113m-seed-round-at-a-260m-valuation-to-take-on-openai/",
+  "label": null,
+  "dates": [
+   "2023-06-13"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://techcrunch.com/2023/12/11/mistral-ai-raises-415m/",
+  "label": null,
+  "dates": [
+   "2023-12-11"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://techcrunch.com/2024/06/11/paris-based-ai-startup-mistral-ai-raises-640-million/",
+  "label": null,
+  "dates": [
+   "2024-06-11"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://techcrunch.com/2025/04/12/openai-co-founder-ilya-sutskevers-safe-superintelligence-reportedly-valued-at-32b",
+  "label": null,
+  "dates": [
+   "2025-04-12"
+  ],
+  "figures": 2
+ },
+ {
+  "url": "https://techcrunch.com/2025/10/09/reflection-raises-2b-to-be-americas-open-frontier-ai-lab-challenging-deepseek",
+  "label": null,
+  "dates": [
+   "2025-10-09"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://techcrunch.com/2026/06/05/google-will-pay-spacex-920m-per-month-for-compute/",
+  "label": null,
+  "dates": [
+   "2026-06-05"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://thenextweb.com/news/meta-coreweave-21-billion-ai-cloud-deal",
+  "label": null,
+  "dates": [
+   "2026-04-09"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.thestar.com.my/tech/tech-news/2026/04/17/openai-to-spend-more-than-20-billion-on-cerebras-chips-receive-stake-the-information-reports",
+  "label": null,
+  "dates": [
+   "2026-04-17"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.useluminix.com/reports/company-overviews/openai-valuation-and-ipo-timing",
+  "label": null,
+  "dates": [
+   "2026-08-15"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.useluminix.com/reports/company-overviews/who-owns-anthropic",
+  "label": null,
+  "dates": [
+   "2026-11-01"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://www.wsj.com/tech/ai/google-commits-2-billion-in-funding-to-ai-startup-anthropic-db4d4c50",
+  "label": null,
+  "dates": [
+   "2023-10-27"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://x.ai/news/series-b",
+  "label": null,
+  "dates": [
+   "2024-05-26"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://x.ai/news/series-c",
+  "label": null,
+  "dates": [
+   "2024-12-23"
+  ],
+  "figures": 1
+ },
+ {
+  "url": "https://x.ai/news/series-e",
+  "label": null,
+  "dates": [
+   "2026-01-06"
+  ],
+  "figures": 1
+ },
+ {
+  "url": null,
+  "label": "Icarus research library",
+  "dates": [
+   "2026-12-08"
+  ],
+  "figures": 1
+ },
+ {
+  "url": null,
+  "label": "Icarus research library — FCC filing (as of 2026-05-01)",
+  "dates": [
+   "2026-05-01"
+  ],
+  "figures": 1
+ },
+ {
+  "url": null,
+  "label": "Icarus research library — JPMorgan (2026-12-06)",
+  "dates": [
+   "2026-12-06"
+  ],
+  "figures": 1
+ },
+ {
+  "url": null,
+  "label": "Icarus research library — The Information summary (2026-08-01)",
+  "dates": [
+   "2026-08-01"
+  ],
+  "figures": 1
+ },
+ {
+  "url": null,
+  "label": "Icarus research library — TSMC board resolution (2026-11-10)",
+  "dates": [
+   "2026-11-10"
+  ],
+  "figures": 1
+ },
+ {
+  "url": null,
+  "label": "Icarus research library — WSJ",
+  "dates": [
+   "2026-11-17"
+  ],
+  "figures": 1
+ },
+ {
+  "url": null,
+  "label": "Icarus research library (2026-10-08)",
+  "dates": [
+   "2026-10-08"
+  ],
+  "figures": 1
+ }
+]
+```
+
+
+# Research appendix and legacy network data
 
 > Integration note: Supplied by the author from drr.md, research date 2026-10-08. Source links and conclusions are attributed to that report and were not independently reverified during integration. Negative findings reflect its search scope.
 
@@ -2253,7 +5133,6 @@ The supplied draft’s SpaceX assessment is limited to its own search scope. Exi
 
 - https://reports.instap.net/data/model-lab-network.json
 - https://reports.instap.net/data/model-lab-world.geojson
-- https://reports.instap.net/research-topics/model-lab-network/index.html
 - https://reports.instap.net/research-topics/model-lab-network/openai-research-records.json
 - https://reports.instap.net/research-topics/model-lab-network/openai-research.md
 - https://reports.instap.net/research-topics/model-lab-network/research.md

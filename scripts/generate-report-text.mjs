@@ -76,6 +76,20 @@ try {
       body += '\n\n## Existing network and integration policy\n\n' + Object.entries(data.meta).map(([k,v]) => `${k}: ${typeof v === 'string' ? v : JSON.stringify(v)}`).join('\n');
       body += '\n\nThe supplied draft’s SpaceX assessment is limited to its own search scope. Existing official Anthropic–SpaceX evidence is preserved separately in the network.\n';
       for (const key of ['entities', 'relations', 'sites', 'sources']) body += `\n\n## ${key}\n\n` + data[key].map(row => JSON.stringify(row)).join('\n\n');
+      // Curated spheres-of-influence / cap-table data rendered on the page (src/reports/<slug>/data/).
+      const curated = await vite.ssrLoadModule('/src/reports/2026-10-model-lab-network/data/index.js');
+      let head = '# Curated data: spheres of influence, cap tables, compute (as of ' + curated.AS_OF + ')\n\n';
+      head += 'Source module: src/reports/2026-10-model-lab-network/data/. Grades: ' + Object.entries(curated.GRADES).map(([k, g]) => `${k} = ${g.long}`).join('; ') + '.\n\n';
+      head += '## Caveats\n\n' + curated.CAVEATS.map(c => '- ' + c).join('\n');
+      const section = (title, value) => `\n\n## ${title}\n\n\`\`\`json\n${JSON.stringify(value, null, 1)}\n\`\`\`\n`;
+      head += section('Labs: valuations, cap tables, funding rounds, governance', curated.LABS);
+      head += section('Other labs', curated.SMALL_LABS);
+      head += section('Stakes (investor → investee)', curated.STAKES);
+      head += section('Power notes', curated.POWER_NOTES);
+      head += section('Compute commitments (buyer → supplier)', curated.COMPUTE);
+      head += section('Compute total notes', curated.COMPUTE_TOTAL_NOTES);
+      head += section('Sources', curated.collectSources().map(s => ({ url: s.url, label: s.label, dates: s.dates, figures: s.uses.length })));
+      body = head + '\n\n# Research appendix and legacy network data\n\n' + body;
       coverage = 'complete-research-and-network-data';
     } else {
       try {
