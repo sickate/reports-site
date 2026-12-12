@@ -51,49 +51,63 @@ function Cursor({label, dates, index, set, value, bars}) {
     }}/>;
 }
 
-function Dates({dates,bars}) {
+function Dates({dates,bars,axisTick}) {
   return <div className="or-dates">{[0,.25,.5,.75,1].map(t => {
     const i = Math.round(t*(dates.length-1));
-    return <span key={t} style={{left:pos(bars?(i+.5)/dates.length:i/(dates.length-1)),transform:'translateX(-'+t*100+'%)'}}>{dates[i].slice(0,7).replace('-','.')}</span>;
+    return <span key={t} style={{left:pos(bars?(i+.5)/dates.length:i/(dates.length-1)),transform:'translateX(-'+t*100+'%)'}}>{axisTick ? axisTick(i) : dates[i].slice(0,7).replace('-','.')}</span>;
   })}</div>;
 }
 
-function Plot({label, dates, rows, max, format, tick, bars=false, stack=false, marker, selected, select}) {
+function Plot({label, dates, rows, max, format, tick, bars=false, stack=false, marker, selected, select, axisTick}) {
   const id = useId().replace(/:/g,'');
   const last = dates.length-1;
   const [local,setLocal] = useState(last);
   const i = selected ?? local, set = select ?? setLocal;
   const x = n => bars ? (n+.5)/(last+1) : n/last;
   const y = v => 1-v/max;
-  const summary = rows.map(([name,,vs]) => name+' '+format(vs[i])).join('，');
+  const read = v => v == null ? '无数据' : format(v);
+  const summary = rows.map(([name,,vs]) => name+' '+read(vs[i])).join('，');
   return <>
-    <div className="or-read"><time>{dates[i]}</time>{rows.map(([name,c,vs]) =>
-      <span key={name}><i style={{background:c}}/>{name} <b style={{color:c}}>{format(vs[i])}</b></span>)}</div>
+    <div className="or-read">{axisTick ? <span>{dates[i]}</span> : <time>{dates[i]}</time>}{rows.map(([name,c,vs]) =>
+      <span key={name}><i style={{background:c}}/>{name} <b style={{color:c}}>{read(vs[i])}</b></span>)}</div>
     <div className="or-plot">
       {[0,.25,.5,.75,1].map(t => <div key={t} className="or-grid" style={{top:pos(1-t)}}><span>{tick(t*max)}</span></div>)}
       <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
         {stack && <rect width="1000" height="300" fill={pink} opacity=".75"/>}
-        {rows.map(([name,c,vs],j) => {
+        {rows.map(([name,c,vs,dashed],j) => {
           if (stack && j) return null;
-          const points = vs.map((v,n) => x(n)*1000+','+y(v)*300).join(' ');
           if (bars) return <g key={name}>{vs.map((v,n) => {
             const base = rows.slice(0,j).reduce((s,r) => s+r[2][n],0);
             return <rect key={n} x={x(n)*1000-375/(last+1)} y={y(base+v)*300} width={750/(last+1)} height={300*v/max} fill={c}/>;
           })}</g>;
+          const runs = [];
+          vs.forEach((v,n) => {
+            if (v == null) return;
+            if (vs[n-1] == null) runs.push([]);
+            runs.at(-1).push(n);
+          });
           return <g key={name}>
             <defs><linearGradient id={id+j} x1="0" y1="0" x2="0" y2="1">
               <stop stopColor={c} stopOpacity={j ? .12 : .42}/><stop offset="1" stopColor={c} stopOpacity=".01"/>
             </linearGradient></defs>
-            <polygon fill={stack ? mint : `url(#${id+j})`} opacity={stack ? .85 : 1} points={'0,300 '+points+' 1000,300'}/>
-            <polyline points={points} fill="none" stroke={c} strokeWidth="2.5" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
+            {runs.map(run => {
+              const points = run.map(n => x(n)*1000+','+y(vs[n])*300).join(' ');
+              return <React.Fragment key={run[0]}>
+                {!dashed && <polygon fill={stack ? mint : `url(#${id+j})`} opacity={stack ? .85 : 1}
+                  points={`${x(run[0])*1000},300 ${points} ${x(run.at(-1))*1000},300`}/>}
+                <polyline points={points} fill="none" stroke={c} strokeWidth="2.5" strokeLinejoin="round"
+                  strokeDasharray={dashed ? '6 5' : undefined} vectorEffect="non-scaling-stroke"/>
+              </React.Fragment>;
+            })}
           </g>;
         })}
       </svg>
       {marker && <div className={dates.indexOf(marker[0])<last/2 ? "or-marker or-left" : "or-marker"} style={{left:pos(x(dates.indexOf(marker[0])))}}><span>{marker[1]}</span></div>}
       <div className="or-guide" style={{left:pos(x(i))}}/>
-      {!bars && rows.slice(0,stack?1:rows.length).map(([name,c,vs]) => <i key={name} style={{left:pos(x(i)),top:pos(y(vs[i])),background:c}}/>)}
+      {!bars && rows.slice(0,stack?1:rows.length).map(([name,c,vs]) => vs[i] != null &&
+        <i key={name} style={{left:pos(x(i)),top:pos(y(vs[i])),background:c}}/>)}
       <Cursor {...{dates,index:i,set,label,bars,value:summary}}/>
-      <Dates dates={dates} bars={bars}/>
+      <Dates dates={dates} bars={bars} axisTick={axisTick}/>
     </div>
   </>;
 }
@@ -103,20 +117,34 @@ export function Growth() {
   const chart = f['II.1'];
   const [before,now] = chart.panels[mode].series.map(s=>s.pts);
   const [,a,b] = chart.tiles[mode];
-  const unit = mode ? ' 亿次' : ' 万亿';
-  const scale = mode ? 1e8 : 1e12;
-  const [i,select] = useState(51);
+  const cumulative = mode >= 2;
+  const title = ['每周 Token 量','每周请求数','首次出现流量的模型累计数','新增端点累计数'][mode];
+  const unit = ['万亿','亿次','款','个'][mode];
+  const scale = [1e12,1e8,1,1][mode];
+  const weeks = [...new Set([...before,...now].map(p=>p[0]))].sort((a,b)=>a-b);
+  const [i,select] = useState(weeks.length-1);
+  const pointMaps = [now,before].map(points => new Map(points.map(p=>[p[0],p])));
+  const dates = weeks.map(week => cumulative ? '周序 '+week : pointMaps[0].get(week)[2]);
+  const rows = pointMaps.map((points,j) => [j?'上期':'本期',j?blue:purple,weeks.map(week => {
+    const point = points.get(week);
+    return point && point[1]/scale;
+  })]);
+  const format = v => (cumulative ? num(v) : v.toFixed(2))+' '+unit;
   return <>
-    <div className="or-tools"><strong>每周{mode ? '请求数' : ' Token 量'}<small> / {unit}</small></strong>
-      <Switch items={['Token 用量','请求次数']} value={mode} change={set}/></div>
+    <div className="or-tools"><strong>{title}<small> / {unit}</small></strong>
+      <Switch items={['Token 用量','请求次数','新增模型','新增端点']} value={mode} change={set}/></div>
     <div className="or-growth">
-      <aside><em>{(b/a).toFixed(1)}×</em><p>本期总量 / 上期总量</p>
-        {[now,before].map((s,j)=><div key={j}><i style={{background:j?blue:purple}}/>{s[i][2]}<b>{(s[i][1]/scale).toFixed(2)}{unit}</b></div>)}
+      <aside><em>{(b/a).toFixed(1)}×</em><p>{cumulative?'两期各自末次累计值之比':'本期总量 / 上期总量'}</p>
+        {rows.map(([name,color,values],j) => <div key={name}><i style={{background:color}}/>{name}{' '}
+          {cumulative ? dates[i] : pointMaps[j].get(weeks[i])[2]}
+          <b>{values[i] == null ? '无数据' : format(values[i])}</b>
+        </div>)}
       </aside>
       <div className="or-trend">
-        <Plot key={mode} label="逐周比较两个报告期" dates={now.map(p=>p[2])}
-          rows={[[ '本期',purple,now.map(p=>p[1]/scale)],['上期',blue,before.map(p=>p[1]/scale)]]}
-          max={mode?120:280} tick={n=>n} format={v=>v.toFixed(2)}
+        {cumulative && <small>横轴为原图周序</small>}
+        <Plot key={mode} label={title+'，逐周比较本期与上期'} dates={dates} rows={rows}
+          max={[280,120,600,2800][mode]} tick={num} format={format}
+          axisTick={cumulative ? index=>weeks[index] : undefined}
           marker={!mode && ['2026-09-28','单周超过上期全年']} selected={i} select={select}/>
       </div>
     </div>
@@ -128,22 +156,33 @@ export function Agents() {
   const [m,set] = useState(0);
   const totals = s.x.map((_,i)=>s.series.reduce((sum,r)=>sum+r.vals[i],0));
   return <>
-    <div className="or-tools"><strong>每周 Token 用量</strong><Switch items={['总量','占比']} value={m} change={set}/></div>
+    <div className="or-tools"><strong>每周 Token 用量{!m && <small> / 万亿</small>}</strong><Switch items={['总量','占比']} value={m} change={set}/></div>
     <Plot label="各类密钥每周用量" dates={s.x} bars={!!m} marker={!m && ['2026-02-02','02.02 · 首次超过人类']} rows={keys.map(([name,c],j)=>[name,c,s.series[j].vals.map((v,i)=>v/(m?totals[i]:1e12))])}
-      max={m?1:240} tick={n=>m?num(n*100)+'%':n+'T'} format={m?pct:v=>v.toFixed(1)+'T'}/>
+      max={m?1:240} tick={n=>m?num(n*100)+'%':num(n)} format={m?pct:v=>v.toFixed(1)+' 万亿'}/>
   </>;
 }
 
 export function Lengths() {
-  const [m,set] = useState(0);
-  const [human,agent] = f['III.4'].panels[m].series;
-  const ratio = m>=2;
+  const panels = f['III.4'].panels;
+  const [active, setActive] = useState(0);
+  const [month, setMonth] = useState(panels[0].series[0].pts.length-1);
+  const titles = ['单次输入 Token','单次输出 Token','推理占输出的比例','调用工具的请求比例'];
   return <>
-    <div className="or-tools"><strong>{['单次输入 Token','单次输出 Token','推理占输出的比例','调用工具的请求比例'][m]}</strong>
-      <Switch items={['输入','输出','推理','工具']} value={m} change={set}/></div>
-    <Plot key={m} label="每月请求特征" dates={agent.pts.map(p=>p[0])}
-      rows={[[ 'Agent',purple,agent.pts.map(p=>p[1])],['人类',blue,human.pts.map(p=>p[1])]]}
-      max={[100000,1200,1,1][m]} tick={v=>ratio?num(v*100)+'%':m?num(v):v/1000+'k'} format={ratio?pct:num}/>
+    <div className="or-months">
+      <time>{panels[0].series[0].pts[month][0]}</time>
+      <Switch items={['输入','输出','推理','工具']} value={active} change={setActive}/>
+      <span>移动指针或按方向键，同步比较四项指标</span>
+    </div>
+    <div className="or-multiples">{panels.map((panel,m) => {
+      const [human,agent] = panel.series;
+      const ratio = m>=2;
+      return <div key={panel.title} className={m===active ? 'or-current' : undefined}>
+        <strong>{titles[m]}</strong>
+        <Plot label={titles[m]} dates={agent.pts.map(p=>p[0])} selected={month} select={setMonth}
+          rows={[[ 'Agent',purple,agent.pts.map(p=>p[1])],['人类',blue,human.pts.map(p=>p[1])]]}
+          max={[100000,1200,1,1][m]} tick={v=>ratio?num(v*100)+'%':!m && v?v/10000+'万':num(v)} format={ratio?pct:num}/>
+      </div>;
+    })}</div>
   </>;
 }
 
@@ -155,7 +194,7 @@ export function Lines({kind}) {
     [['按用量加权',mint],['模型平均',blue],['P90',purple]];
   return <>
     {price && <div className="or-tools"><strong>美元 / 百万付费 Token</strong><Switch items={['整体','分组']} value={m} change={set}/></div>}
-    <Plot key={m} dates={series[0].pts.map(p=>p[0])} rows={names.map(([name,c],j)=>[name,c,series[j].pts.map(p=>p[1])])}
+    <Plot key={m} dates={series[0].pts.map(p=>p[0])} rows={names.map(([name,c],j)=>[name,c,series[j].pts.map(p=>p[1]),series[j].dash])}
       label={price?'每周混合均价':cache?'每周缓存占比':'每月供应商数量'} max={price?(m?1.6:1):cache?1:44}
       format={price?v=>'$'+v.toFixed(3):cache?pct:v=>v.toFixed(1)}
       tick={cache?n=>num(n*100)+'%':n=>+n.toFixed(2)}/>

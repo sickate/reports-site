@@ -116,3 +116,41 @@
   .or-figurehead h3{text-wrap:pretty}
 }
 .or-follow{margin-top:32px}
+.or-story figure{scroll-margin-top:82px}
+.or-switch{max-width:100%;flex-wrap:wrap}
+.or-story figcaption div+div{margin-top:8px;color:#cdd5ec}
+.or-story figcaption b{color:#bda5ff;font-weight:600;margin-right:10px}
+.or-story figcaption div+div b{color:#74dacd}
+.or-story .or-index{margin:0 auto;max-width:1120px;padding:16px 0;border-bottom:1px solid var(--line)}
+.or-index summary{font-size:14px;font-weight:600}
+.or-index summary span{display:inline-block;margin-left:10px;font-size:13px;font-weight:400;color:var(--soft)}
+.or-index h4{font-size:16px;margin:24px 0 6px;color:#edf1ff}
+.or-index ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.or-index li a{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:6px;min-height:44px;padding:6px 0;border-top:1px solid var(--line);font-size:14px;color:#cdd5ec}
+.or-index li span,.or-index li b{font:12px ui-monospace,monospace;color:var(--soft)}
+.or-index li a[href^="#"] b{color:#74dacd}
+@media(max-width:720px){
+  #or-1 .or-switch{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .or-index ul{grid-template-columns:1fr}
+  .or-index li a{font-size:13px;grid-template-columns:44px 1fr auto}
+  .or-index summary span{font-size:12px;margin-left:4px}
+}
+.or-months{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--soft);font-size:13px;margin-bottom:16px}
+.or-months time{font-size:16px;color:#eee}
+.or-months .or-switch,.or-multiples time{display:none}
+.or-multiples{display:grid;gap:20px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.or-multiples .or-plot{height:160px;margin-left:41px}
+.or-multiples .or-read{font-size:12px;gap:6px 10px;margin-top:7px}
+.or-multiples .or-read span{gap:4px}
+.or-multiples .or-dates span:nth-child(even){display:none}
+.or-multiples .or-dates span,.or-multiples .or-grid span{font-size:11px}
+.or-story #or-2 .or-pair{grid-template-columns:1fr}
+@media(max-width:1080px){
+  .or-multiples{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .or-months .or-switch{display:flex}
+  .or-months span,.or-multiples>div:not(.or-current){display:none}
+  .or-multiples{grid-template-columns:1fr}
+  .or-multiples .or-plot{height:210px}
+}

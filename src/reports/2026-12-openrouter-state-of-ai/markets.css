@@ -91,23 +91,26 @@
   padding: .65rem .35rem 0 0;
 }
 .orm-coding-axis {
-  display: flex;
-  flex-direction: column;
+  position: relative;
   height: var(--orm-plot-height);
-  justify-content: space-between;
-  align-items: end;
-  transform: translateY(-.38rem);
   line-height: .75rem;
   font-size: .7rem;
   color: var(--orm-muted);
 }
+.orm-coding-axis span {
+  position: absolute;
+  right: 0;
+  transform: translateY(50%);
+}
 .orm-coding-main {
   position: relative;
 }
-.orm-coding-grid {
+.orm-coding-grid,
+.orm-coding-line {
   height: var(--orm-plot-height);
   position: absolute;
   inset: 0 0 auto;
+  width: 100%;
   pointer-events: none;
 }
 .orm-coding-grid i {
@@ -115,42 +118,61 @@
   inset-inline: 0;
   border-top: 1px solid var(--orm-grid);
 }
-.orm-coding-bars {
+.orm-coding-line {
+  stroke: var(--orm-muted);
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+}
+.orm-coding-weeks {
   display: grid;
-  grid-template-columns: repeat(52, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--orm-week-count), minmax(0, 1fr));
   position: relative;
   height: var(--orm-plot-height);
+  isolation: isolate;
 }
-.orm-coding-bars button {
+.orm-coding-weeks button {
   position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
   padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
   min-width: 0;
 }
-.orm-coding-bars i {
-  width: 75%;
-  height: var(--orm-share);
+.orm-coding-weeks i {
+  position: absolute;
+  left: 50%;
+  bottom: var(--orm-share);
+  transform: translate(-50%, 50%);
+  width: clamp(4px, .65vw, 8px);
+  aspect-ratio: 1;
   background: var(--orm-color);
-  opacity: .75;
-  border-radius: 2px 2px 0 0;
+  border-radius: 50%;
   pointer-events: none;
 }
-.orm-coding-bars .orm-bar-active {
-  background: #dce4ff12;
-}
-.orm-coding-bars .orm-bar-active i {
-  opacity: 1;
-  box-shadow: 0 0 8px color-mix(in srgb, var(--orm-color), transparent 58%);
-}
-.orm-coding-bars button:focus-visible {
-  position: relative;
+.orm-coding-weeks .orm-week-active {
   z-index: 1;
-  outline-offset: -1px;
+}
+.orm-week-active::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 1px dashed var(--orm-muted);
+  pointer-events: none;
+}
+.orm-coding-weeks .orm-week-active i {
+  width: 11px;
+  box-shadow: 0 0 0 2px var(--orm-text);
+}
+.orm-coding-weeks button:focus-visible {
+  z-index: 2;
+  outline: none;
+}
+.orm-coding-weeks button:focus-visible i {
+  width: 11px;
+  outline: 2px solid var(--orm-text);
+  outline-offset: 3px;
 }
 .orm-coding-dates {
   position: relative;
@@ -197,6 +219,10 @@
   margin: 0;
   font-size: .76rem;
 }
+.orm-legend li span,
+.orm-readout strong {
+  overflow-wrap: anywhere;
+}
 .orm-legend i,
 .orm-provider-key i {
   align-self: center;
@@ -212,7 +238,7 @@
 .orm-water-axis,
 .orm-water-row {
   display: grid;
-  grid-template-columns: minmax(6rem, 24%) minmax(0, 1fr) 5.2rem;
+  grid-template-columns: minmax(6rem, 24%) minmax(0, 1fr) 6rem;
   gap: .8rem;
   align-items: center;
   width: 100%;
@@ -375,9 +401,6 @@
     padding-inline: .45rem;
     font-size: .78rem;
   }
-  .orm-nav button {
-    width: 36px;
-  }
   .orm-coding-dates span:nth-child(even) {
     display: none;
   }
@@ -395,6 +418,10 @@
   }
   .orm-water-row b {
     font-size: .72rem;
+  }
+  .orm-water-unit {
+    display: block;
+    line-height: 1.2;
   }
   .orm-water-axis div span:nth-child(even) {
     visibility: hidden;

@@ -2,11 +2,14 @@ import { useId, useRef, useState } from 'react';
 import data from './data.json';
 import './markets.css';
 
-const modelColors = [
-  '#ac8aff', '#51ded1', '#ff82b7', '#78b6ff', '#f3c777', '#b3dc85',
-  '#ed9979', '#86d5ff', '#d5a7ee', '#69c7b0', '#fa9bcc', '#b1b2fa',
-  '#d9d183', '#9ed9c7',
-];
+// Brighten the source colors that fall below 4.5:1 against the chart's dark background.
+const modelColors = {
+  '#475569': '#79879a',
+  '#6366f1': '#8184ff',
+  '#be185d': '#e4518e',
+  '#9333ea': '#a865f4',
+  '#0f766e': '#2d9589',
+};
 const providerNames = {
   'Lowest-priced provider': '价格最低的供应商',
   'Highest-priced provider': '价格最高的供应商',
@@ -16,17 +19,19 @@ const percent = (value) => `${(value * 100).toFixed(2)}%`;
 const shortDate = (date) => date.slice(5).replace(/^0/, '').replace('-0', '/').replace('-', '/');
 
 const codingViews = data.figures['IV.6'].views.map(({ series }) => {
-  const points = series[0].pts.map(([date, share, [name]]) => ({ date, share, name }));
+  const points = series[0].pts.map(([date, share, [name, color]]) => ({
+    date, share, name, color: modelColors[color] ?? color,
+  }));
   const byName = new Map();
-  for (const { name } of points) {
+  for (const { name, color } of points) {
     if (!byName.has(name)) {
-      byName.set(name, { name, color: modelColors[byName.size], total: 0 });
+      byName.set(name, { name, color, total: 0 });
     }
     byName.get(name).total++;
   }
   return {
     points,
-    byName,
+    line: points.map(({ share }, index) => `${index + 0.5},${1 - share}`).join(' '),
     leaders: [...byName.values()].sort((a, b) => b.total - a.total),
   };
 });
@@ -43,8 +48,8 @@ export function Coding() {
   const [metric, setMetric] = useState(0);
   const [selected, setSelected] = useState(codingViews[0].points.length - 1);
   const [hovered, setHovered] = useState(null);
-  const bars = useRef([]);
-  const { points, byName, leaders } = codingViews[metric];
+  const weeks = useRef([]);
+  const { points, line, leaders } = codingViews[metric];
   const activeIndex = hovered ?? selected;
   const active = points[activeIndex];
   const ticks = [1, 0.75, 0.5, 0.25, 0];
@@ -52,7 +57,7 @@ export function Coding() {
   function selectWeek(index, focus = false) {
     setHovered(null);
     setSelected(index);
-    if (focus) bars.current[index]?.focus();
+    if (focus) weeks.current[index]?.focus();
   }
 
   return (
@@ -77,25 +82,30 @@ export function Coding() {
       </div>
       <div className="orm-readout" aria-live="polite">
         <span className="orm-muted">{active.date} 当周</span>
-        <strong style={{ color: byName.get(active.name).color }}>{active.name}</strong>
+        <strong style={{ color: active.color }}>{active.name}</strong>
         <strong>{percent(active.share)}</strong>
       </div>
       <div className="orm-coding" role="group" aria-label="第一名模型的每周份额">
         <div className="orm-coding-axis" aria-hidden="true">
-          {ticks.map((tick) => <span key={tick}>{tick * 100}%</span>)}
+          {ticks.map(tick => <span key={tick} style={{ bottom: `${tick * 100}%` }}>{tick * 100}%</span>)}
         </div>
         <div className="orm-coding-main">
           <div className="orm-coding-grid" aria-hidden="true">
             {ticks.map((tick) => <i key={tick} style={{ bottom: `${tick * 100}%` }} />)}
           </div>
-          <div className="orm-coding-bars" onPointerLeave={() => setHovered(null)}>
-            {points.map(({ date, share, name }, index) => (
-              <button key={date} type="button" ref={node => { bars.current[index] = node; }}
+          <svg className="orm-coding-line" aria-hidden="true"
+            viewBox={`0 0 ${points.length} 1`} preserveAspectRatio="none">
+            <polyline points={line} fill="none" vectorEffect="non-scaling-stroke" />
+          </svg>
+          <div className="orm-coding-weeks" style={{ '--orm-week-count': points.length }}
+            onPointerLeave={() => setHovered(null)}>
+            {points.map(({ date, share, name, color }, index) => (
+              <button key={date} type="button" ref={node => { weeks.current[index] = node; }}
                 tabIndex={index === selected ? 0 : -1}
                 aria-label={`${date} 当周，${name}，${percent(share)}`}
                 aria-pressed={index === selected}
-                className={index === activeIndex ? 'orm-bar-active' : undefined}
-                style={{ '--orm-color': byName.get(name).color, '--orm-share': `${share * 100}%` }}
+                className={index === activeIndex ? 'orm-week-active' : undefined}
+                style={{ '--orm-color': color, '--orm-share': `${share * 100}%` }}
                 onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(index); }}
                 onClick={() => selectWeek(index)}
                 onKeyDown={event => handleChartKeys(event, index, points.length, next => selectWeek(next, true))}>
@@ -105,7 +115,7 @@ export function Coding() {
           </div>
           <div className="orm-coding-dates" aria-hidden="true">
             {[0, 9, 17, 26, 35, 43, 51].map(index => (
-              <span key={index} style={{ '--orm-date-x': `${index / (points.length - 1) * 100}%` }}>
+              <span key={index} style={{ '--orm-date-x': `${(index + 0.5) / points.length * 100}%` }}>
                 {shortDate(points[index].date)}
               </span>
             ))}
@@ -177,7 +187,7 @@ export function Waterfall() {
                 width: `${Math.abs(to - from) * 100}%`,
               }} />
             </span>
-            <b>{price ? dollars(price) : `${changePoints(change)} pp`}</b>
+            <b>{price ? dollars(price) : <>{changePoints(change)} <span className="orm-water-unit">个百分点</span></>}</b>
           </button>
         ))}
       </div>
