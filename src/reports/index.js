@@ -6,6 +6,16 @@
 
 export const reports = [
   {
+    slug: '2026-12-openrouter-state-of-ai',
+    title: 'OpenRouter 2026 年度 AI 使用报告',
+    description: '基于 OpenRouter 使用数据，追踪 Agent token 增长与缓存变化，对比开放权重模型的使用量和支出，并分析编程模型及供应商定价格局。',
+    date: '2026-12-13',
+    type: 'visualization',
+    category: 'industry',
+    tags: ['AI', 'OpenRouter', 'Agents', 'Open Weights', 'Coding Models', '模型定价'],
+    component: () => import('./2026-12-openrouter-state-of-ai/index.jsx'),
+  },
+  {
     slug: '2026-11-china-semiconductor',
     title: '中国半导体制造产业链全景图：设备、材料、核心零部件与 HBM',
     description: '整合 Paul Triolo 研究事实、日期与争议，按制造工艺拆解中国半导体上下游，提供交互关系图、企业检索、先进封装流程、国产化成熟度及 2027–2028 跟踪框架。',
