@@ -332,7 +332,7 @@ export default function Research({ stage, part, company, onCompany }) {
               {details.map((section) => (
                 <section key={section.key}>
                   <h3>{section.title}</h3>
-                  {section.content.map((paragraph) => (
+                  {[section.content].flat().map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </section>
