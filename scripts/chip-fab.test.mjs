@@ -60,3 +60,47 @@ test('公司实绩排除旧预测，未知公司不借用其他厂商财报', ()
   assert.equal(financeFor('unlisted-test', data), null);
   assert.equal(financeFor('ASML', data).unit, 'EUR mn');
 });
+
+import { sites, edges, route } from '../src/reports/2026-12-chip-fab/factoryData.js';
+import { machines } from '../src/reports/2026-12-chip-fab/atlas.js';
+test('园区主线连续，厂址与来源可追溯，示意连线单独标记', () => {
+  const ids = new Set(sites.map((s) => s.id));
+  assert.equal(ids.size, sites.length);
+  for (const site of sites) {
+    assert.ok(site.sources.length && site.processes.length && site.city && site.output && site.input);
+    for (const s of site.sources) assert.equal(new URL(s.url).protocol, 'https:');
+    for (const id of site.steps) assert.ok(stages.some((s) => s.id === id));
+  }
+  for (const e of edges) {
+    assert.ok(ids.has(e.from) && ids.has(e.to) && ['site', 'company', 'process'].includes(e.level));
+    assert.equal(new URL(e.url).protocol, 'https:');
+  }
+  assert.ok(edges.some((e) => e.level === 'process') && edges.some((e) => e.level === 'site'));
+  for (let i = 1; i < route.length; i++)
+    assert.ok(edges.some((e) => e.from === route[i - 1] && e.to === route[i]));
+  assert.deepEqual(
+    new Set(sites.filter((s) => route.includes(s.id)).flatMap((s) => s.steps)),
+    new Set(stages.map((s) => s.id)),
+  );
+});
+test('三种精拆均有 11 个独立模型，标注与稳定目录编号双向映射', () => {
+  for (const id of ['lithography', 'etch', 'deposition']) {
+    const stage = machines.find((s) => s.id === id);
+    assert.equal(stage.meshes.length, 11);
+    assert.equal(new Set(stage.order).size, stage.parts.length);
+    assert.deepEqual(
+      stage.order.slice(0, 11).map((i) => stage.parts[i]),
+      stage.meshes,
+    );
+    assert.equal(new Set(stage.parts.map((p) => p.name)).size, stage.parts.length);
+    const pieces = makeMachine(id, true);
+    assert.equal(pieces.length, 11);
+    for (const piece of pieces) {
+      assert.ok(piece.meshes.length && !piece.bounds.isEmpty());
+      for (const { geometry } of piece.meshes) {
+        assert.ok(geometry.attributes.position.array.every(Number.isFinite));
+        geometry.dispose();
+      }
+    }
+  }
+});

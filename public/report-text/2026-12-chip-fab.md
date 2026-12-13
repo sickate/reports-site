@@ -4,11 +4,157 @@ Report: https://reports.instap.net/reports/2026-12-chip-fab
 Date: 2026-12-14
 Coverage: process-catalog-and-research
 
-沿 20 道代表工序拆解制造设备，追踪晶圆、材料和零部件的变化，查看细分市场、国内外厂商与公司财报。
+沿 12 个真实矿区和厂址，从石英岩走到封装芯片。查看厂际供应证据，拆解光刻、刻蚀和沉积设备，对照产业链公司的历年财报。
 
 
 
 厂商按产品领域列举，客户、供货与合作关系仅以具体披露为准。工序会循环，模型为原理示意。
+
+## 工厂全景
+
+工艺示例，非同一批货物的物流记录。Tana 矿山 → Holla 冶炼 → Burghausen 提纯 → Freiberg 拉晶 → Dresden 晶圆厂 → Porto 封装测试
+
+### Elkem Tana 石英岩矿 · 挪威 · Austertana（Tana）
+
+含石英的岩层 → 分级的块状石英岩（主要成分为 SiO₂）
+
+露天开采、破碎和分级，交付适于工业炉料的不同规格。
+
+矿石提供硅原子来源。拉晶用石英坩埚是另一路石英制品。
+
+[Elkem · Tana 矿山与石英岩产品](https://www.elkem.com/about-elkem/worldwide-presence/norway/elkem-tana/) · [挪威地质调查局 · 石英资源与冶炼用途](https://www.ngu.no/en/geological-resources/quartz-resources-norway)
+
+### WACKER Holla 金属硅厂 · 挪威 · Kyrksæterøra（Heim）
+
+块状石英、煤等碳质还原料、电力 → 冶金级硅（金属硅）
+
+以电炉和碳质还原料将二氧化硅转化为液态硅，再冷却。
+
+WACKER 2025 年报记载，Holla 已开始以生物碳替代部分化石煤。
+
+[WACKER 2021 年报 · Holla 金属硅与德国工厂](https://reports.wacker.com/2021/annual-report/sustainable-solutions/renewable-substances-for-chemical-processes.html) · [WACKER 2025 年报 · Holla 冶炼用生物碳](https://reports.wacker.com/2025/annual-report/for-our-shareholders/highlights-from-2025.html) · [挪威企业登记局 · Holla 工厂登记地址](https://virksomhet.brreg.no/nb/oppslag/underenheter/873175702)
+
+### WACKER Burghausen 多晶硅厂 · 德国 · Burghausen
+
+冶金级硅、氯化氢、氢气 → 超纯半导体级多晶硅料
+
+将金属硅转成三氯氢硅，蒸馏分离杂质，再以气相沉积得到多晶硅。
+
+2025 年启用的 Etching Line Next 用于清洁半导体级多晶硅。
+
+[WACKER 2025 年报 · Burghausen 半导体级多晶硅产线](https://reports.wacker.com/2025/annual-report/for-our-shareholders/highlights-from-2025.html) · [WACKER 2022 年报 · Burghausen 超纯多晶硅制程](https://reports.wacker.com/2022/annual-report/sustainable-solutions/purity-is-our-recipe-for-success.html)
+
+### Siltronic 弗赖贝格拉晶与硅片厂 · 德国 · Freiberg
+
+高纯多晶硅、籽晶及石英坩埚等辅材 → 300 mm 单晶硅棒和洁净、抛光的硅片
+
+拉制单晶硅棒，并在同一厂区制成半导体硅片。
+
+硅片工序包括多线切片、倒角、研磨、表面蚀刻与抛光。
+
+[Siltronic · 弗赖贝格拉晶厂和 300 mm 硅片制造](https://www.siltronic.com/en/press/press-releases/siltronic-inaugurates-extension-to-crystal-pulling-hall-at-freiberg-site.html) · [Siltronic · 硅片产品与制造工序](https://www.siltronic.com/en/products) · [Siltronic 2025 年报 · 对 WACKER 的采购及长期协议](https://www.siltronic.com/fileadmin/investorrelations/2025/Q4/260312_Siltronic_Geschaeftsbericht_2025_safe.pdf#page=153)
+
+### GlobalFoundries 德累斯顿 Fab 1 · 德国 · Dresden
+
+与制程适配的 300 mm 衬底，例如 22FDX 使用的 FD-SOI → 已形成器件和互连的晶圆
+
+通过沉积、光刻、刻蚀、注入和互连等反复工序制造电路。
+
+厂址支持 22FDX 等特色平台。各平台按自身规格选择衬底与工艺。
+
+[GlobalFoundries · 德累斯顿晶圆制造能力](https://gf.com/manufacturing/dresden/) · [GlobalFoundries 20-F 附件 4.11 · 2023 年 FD-SOI 采购补充协议](https://investors.gf.com/static-files/cc73efd0-09c1-442a-b4dd-0bcb74610e31#page=146) · [GlobalFoundries 与 Amkor · 2024 年波尔图合作与产线移转](https://gf.com/news-and-events/news/amkor-and-globalfoundries-cut-ribbon-on-strategic-cooperation-in-portugal/)
+
+### Amkor Technology Portugal（ATEP） · 葡萄牙 · Vila do Conde（波尔图地区）
+
+已加工的半导体晶圆、封装基板等材料 → 经组装、终测和分档的封装芯片
+
+晶圆凸点和电测分选，以及倒装组装、晶圆级封装与封装后测试。
+
+波尔图大学 2020 年驻厂项目记录了扇出封装线的晶圆切割、裸片重构和成品单颗化。
+
+2024 年联合公告记录从德累斯顿移入的 300 mm 凸点与分选设备，以及客户产品开始认证。切割、组装及终测是该工厂的能力，公告披露的合作环节以凸点和分选为主。
+
+[GlobalFoundries 与 Amkor · 2024 年波尔图合作与产线移转](https://gf.com/news-and-events/news/amkor-and-globalfoundries-cut-ribbon-on-strategic-cooperation-in-portugal/) · [Amkor · 葡萄牙厂的封装与测试能力](https://amkor.com/amkor-technology-portugal/) · [Amkor · 葡萄牙凸点、探针、组装和终测共址](https://amkor.com/services/wafer-bumping/) · [波尔图大学 · 2020 年 ATEP 驻厂项目，第 1.2 节](https://sigarra.up.pt/fcnaup/en/pub_geral.show_file?pi_doc_id=280010#page=18)
+
+### Soitec Bernin 2 衬底厂 · 法国 · Bernin
+
+符合规格的硅片与氧化层 → 300 mm 绝缘体上硅（SOI）衬底
+
+采用 Smart Cut 等技术将薄单晶层转移到支撑片上，形成埋氧层上的器件硅层。
+
+Bernin 2 提供 FD-SOI、RF-SOI、光子与成像用 SOI。
+
+[Soitec · Bernin 2 工厂产品与尺寸](https://www.soitec.com/home/technology/manufacturing/semiconductor-fabs-mvc) · [Soitec · Smart Cut 单晶层转移技术](https://www.soitec.com/home/technology/innovation/smart-cut) · [GlobalFoundries 20-F 附件 4.11 · 2023 年 FD-SOI 采购补充协议](https://investors.gf.com/static-files/cc73efd0-09c1-442a-b4dd-0bcb74610e31#page=146)
+
+### GlobalWafers MEMC 密苏里 SOI 厂 · 美国 · O’Fallon（密苏里州）
+
+硅片及 SOI 加工所需材料 → 200 mm 与 300 mm SOI 晶圆衬底
+
+制造 SOI 衬底。2021 年供货协议包含扩充 200 mm 线以及增建 300 mm 线。
+
+美国 NIST 披露的 CHIPS 项目也将此处列为 300 mm SOI 设施。
+
+[MEMC · O’Fallon 厂 200 mm 与 300 mm SOI 衬底](https://www.memc.com/overview-locations/) · [美国 NIST · GlobalWafers 密苏里州项目](https://www.nist.gov/chips/globalwafers-missouri-st-peters) · [GlobalFoundries 与 GlobalWafers · 2021 年 SOI 厂际供货协议](https://investors.gf.com/news-releases/news-release-details/globalfoundries-and-globalwafers-partnering-expand-semiconductor)
+
+### GlobalFoundries Malta Fab 8 · 美国 · Malta（纽约州）
+
+300 mm 衬底，部分平台采用 RF-SOI → 完成前道加工的射频、光子或其他特色工艺晶圆
+
+运行 300 mm 晶圆制造平台，覆盖射频和硅光子等应用。
+
+2021 年供货协议将 Fab 8 列为 MEMC 密苏里产 300 mm SOI 晶圆的接收厂。
+
+[GlobalFoundries 与 GlobalWafers · 2021 年 SOI 厂际供货协议](https://investors.gf.com/news-releases/news-release-details/globalfoundries-and-globalwafers-partnering-expand-semiconductor) · [GlobalFoundries · 射频制造厂址与工艺](https://gf.com/technologies/rf/)
+
+### GlobalFoundries Vermont Fab 9 · 美国 · Essex Junction（佛蒙特州）
+
+200 mm 衬底，部分平台采用 RF-SOI → 完成前道加工的特色工艺晶圆
+
+运行成熟 200 mm 晶圆产线，厂区也是 RF-SOI 等工艺的制造基地。
+
+2021 年供货协议将 Fab 9 列为 MEMC 密苏里产 200 mm SOI 晶圆的接收厂。
+
+[GlobalFoundries 与 GlobalWafers · 2021 年 SOI 厂际供货协议](https://investors.gf.com/news-releases/news-release-details/globalfoundries-and-globalwafers-partnering-expand-semiconductor) · [GlobalFoundries · Burlington 地区 Fab 9 制造能力](https://gf.com/manufacturing/burlington/)
+
+### Intel Ocotillo Fab 52 · 美国 · Chandler（亚利桑那州）
+
+符合 Intel 18A 规格的 300 mm 硅晶圆 → 形成处理器芯粒电路的晶圆
+
+在 Intel 18A 产线制造采用 RibbonFET 与背面供电的逻辑芯粒。
+
+Intel 点名 Fab 52 生产 Panther Lake、Clearwater Forest 等产品的 18A 部分。
+
+[Intel · Fab 52、Intel 18A 与两地制造分工](https://www.intel.com/content/www/us/en/newsroom/news/client-computing/intel-unveils-panther-lake-architecture-first-ai-pc-platform-built-on-18a.html)
+
+### Intel Rio Rancho Fab 9 / Fab 11x · 美国 · Rio Rancho（新墨西哥州）
+
+已制造的不同芯粒和封装用中介层 → 已组装并单颗化的多芯粒封装
+
+同厂区量产 3D 先进封装。以 Foveros 贴装工艺将多颗芯粒集成至承载晶圆。
+
+Intel 公开的厂内工艺包括贴装后的水冷刀片切割，使封装晶圆分离为单颗封装。
+
+[Intel · Rio Rancho Foveros 贴装和封装单颗化](https://www.intel.com/content/www/us/en/newsroom/news/intel-foundry/intels-us-advanced-packaging-enables-next-generation-ai-semiconductors.html) · [Intel · 2024 年 Rio Rancho Fab 9 投产](https://www.intel.com/content/www/us/en/newsroom/news/intel-opens-fab-9-new-mexico.html)
+
+## 厂际关系、公司披露与工艺示意
+
+[Tana 矿山 → Holla 冶炼](https://www.elkem.com/about-elkem/worldwide-presence/norway/elkem-tana/) · 工艺示意 · 块状石英岩。Tana 出产可作冶炼原料的石英岩，Holla 使用石英炉料。现有引文只证实两地各自的供料与冶炼能力。
+
+[Holla 冶炼 → Burghausen 提纯](https://reports.wacker.com/2021/annual-report/sustainable-solutions/renewable-substances-for-chemical-processes.html) · 厂址披露 · 金属硅 · 厂际运输。WACKER 2021 年报明确记载，挪威 Holla 金属硅运往德国 Burghausen 和 Nünchritz，作为多晶硅及有机硅原料。
+
+[Burghausen 提纯 → Freiberg 拉晶](https://origin.siltronic.com/fileadmin/investorrelations/HV_2022/03_Siltronic_Annual_Report_2021.pdf#page=169) · 公司披露 · 多晶硅 · 企业采购。Siltronic 2021 年报明确披露向 WACKER 采购多晶硅，2025 年报继续披露双方的原料采购与长期协议。Burghausen 与 Freiberg 为相应工序的代表厂址。
+
+[Freiberg 拉晶 → Dresden 晶圆厂](https://gf.com/manufacturing/dresden/) · 工艺示意 · 半导体硅片。硅片进入晶圆厂前需满足其衬底规格。此连线示意材料如何进入前道，22FDX 等路线还需要指定的工程衬底。
+
+[Dresden 晶圆厂 → Porto 封装测试](https://gf.com/news-and-events/news/amkor-and-globalfoundries-cut-ribbon-on-strategic-cooperation-in-portugal/) · 厂址披露 · 凸点与分选 · 产线移转。2024 年 1 月联合公告披露，自 2023 年 2 月起德累斯顿已向波尔图移转 50 台设备，涉及 300 mm 凸点与分选，首批客户产品开始认证。公告的厂际证据是产线移转及认证进展。
+
+[Bernin SOI → Dresden 晶圆厂](https://investors.gf.com/static-files/cc73efd0-09c1-442a-b4dd-0bcb74610e31#page=146) · 公司披露 · FD-SOI · 采购协议。GF 2023 年 20-F 的 FD-SOI 采购补充协议明确引用 Dresden Module One 的采购附件。采购方有厂址对应，所引文件仅列 Soitec 的公司地址，Bernin 2 是具备该产品能力的工厂。
+
+[MEMC 衬底 → Malta 晶圆厂](https://investors.gf.com/news-releases/news-release-details/globalfoundries-and-globalwafers-partnering-expand-semiconductor) · 厂址披露 · 300 mm SOI · 合同指定。2021 年 6 月，双方公告将密苏里 O’Fallon 的 MEMC 厂列为产地，纽约州 Fab 8 列为 300 mm SOI 衬底的合同接收厂。公告披露的是约定用途与目的地。
+
+[MEMC 衬底 → Vermont 晶圆厂](https://investors.gf.com/news-releases/news-release-details/globalfoundries-and-globalwafers-partnering-expand-semiconductor) · 厂址披露 · 200 mm SOI · 合同指定。2021 年 6 月，双方公告将密苏里 O’Fallon 的 MEMC 厂列为产地，佛蒙特州 Fab 9 列为 200 mm SOI 衬底的合同接收厂。
+
+[Arizona 晶圆厂 → Rio Rancho 封装](https://www.intel.com/content/www/us/en/newsroom/news/client-computing/intel-unveils-panther-lake-architecture-first-ai-pc-platform-built-on-18a.html) · 公司披露 · 逻辑晶圆与先进封装。Intel 2025 年 10 月公告同时披露亚利桑那制造和新墨西哥封装的集团分工。Fab 52 与 Rio Rancho 分别展示这些能力，公告未指明对应批次或直接交接。
 
 ## 电子级硅提纯 · 西门子法多晶硅还原炉
 
@@ -149,12 +295,20 @@ CVD 通过表面反应成膜，ALD 交替脉冲前驱体与共反应物并利用
 - **六氟化钨（WF₆）**（电子特气）用作化学气相沉积钨源。 SK Specialty、Merck KGaA、中船特气
 - **三氟化氮（NF₃）**（电子特气）可经等离子体活化，清除沉积腔内的某些残膜。 SK Specialty、Merck KGaA、中船特气
 - **臭氧（O₃）**（超纯工艺介质）现场产生，作为部分 ALD 膜的共反应物。
+- **工艺气体输送子系统**（气体流量控制）通过气路、阀组与流量控制单元向工艺腔输送气体，控制气体隔离、剂量与纯度。 Ichor Systems
+- **排气节流阀**（真空阀）在排气侧改变开口导通能力，与真空计和抽气系统配合调节腔内压力。 VAT Group
 
 Applied Materials、Lam、TEL 和 Kokusai 覆盖多种沉积工艺。ASM 在 ALD 有独立产品布局。PVD、PECVD、ALD 的腔体、温控和前驱体规格各异。
 
 北方华创、拓荆科技、微导纳米对应不同技术路线。拓荆 2026 半年报称多款先进工艺产品获得批量验收，适用层别和客户清单随产品变化。
 
 GAA、DRAM 与高层数 NAND 拉动多层薄膜与高深宽比结构。前驱体消耗及腔体备件随装机和配方变化。
+
+[CVD／PECVD 沉积设备 · Applied Materials / TSMC](https://ir.appliedmaterials.com/node/8836/pdf#page=1) 历史交付。2003 年 4 月，应用材料宣布向台积电出货其第 100 台 300 mm Producer CVD 系统，用于铜互连的氮化物阻挡膜与刻蚀停止层。
+
+[工艺气体输送子系统 · Ichor Systems / Applied Materials](https://www.sec.gov/Archives/edgar/data/1652535/000165253526000012/ichr-20251226.htm) 公司级销售。Ichor 2025 年报披露对该客户的总销售额约为 3.717 亿美元。输气子系统用于刻蚀和沉积，客户金额包含其他产品，跨工序重复展示，不可相加。
+
+[工艺气体输送子系统 · Ichor Systems / Lam Research](https://www.sec.gov/Archives/edgar/data/1652535/000165253526000012/ichr-20251226.htm) 公司级销售。Ichor 2025 年报披露对该客户的总销售额约为 3.514 亿美元。输气子系统用于刻蚀和沉积，客户金额包含其他产品，跨工序重复展示，不可相加。
 
 ## 涂胶、烘烤与显影 · 光刻涂胶显影机（Track）
 
@@ -207,12 +361,16 @@ TEL 是 Track 主要供应商，SCREEN 也有产品。系统与曝光机节拍�
 - **EUV 掩模防护膜（Pellicle）**（掩模防护膜）将落尘移出掩模焦面，膜需要兼顾 EUV 透射、热负荷和机械稳定性。 ASML、Mitsui Chemicals
 - **电子束掩模写入设备**（掩模制造设备）在掩模制造环节按设计数据写入图形。 NuFlare、IMS Nanofabrication、JEOL
 - **对准与调平传感器**（光刻设备）测量对准标记与表面高度，修正套刻和焦平面。 ASML
+- **EUV 收集镜**（光刻光学）凹面多层反射镜收集锡等离子体辐射，将可用 EUV 光送到照明系统的入口。 ZEISS
+- **晶圆交换机械手**（晶圆自动搬运）在设备进出片处接取晶圆，通过负载锁完成大气侧与真空侧的交接。 ASML
 
 ASML 是商用 EUV 整机供应方，Nikon 和 Canon 也供应 DUV 或成熟工艺设备。光源、光学、掩模、隔振和对准需按平台协同验证。
 
 国产成熟曝光设备具备局部应用，浸没式 DUV 验收与批量装机证据仍有限。公开报道涉及 EUV 原型，商用交付需公开的合格芯片和设备验证。
 
 ASML 2026 年第三季度净销售额为 117 亿欧元。先进工艺需求上行推动低 NA 与 High-NA 扩产，产品组合仍要看节点和客户。
+
+[EUV 光刻扫描机 · ASML / imec](https://www.asml.com/news/press-releases/2024/asml-imec-opening-high-na-euv-lithography-lab) 联合研发。2024 年 6 月，双方在荷兰费尔德霍芬开放 High-NA EUV 联合实验室，供芯片厂和材料设备企业开发工艺。
 
 [EUV 光刻扫描机 · ASML / Intel](https://www.intel.com/content/www/us/en/newsroom/news/intel-foundry-opens-new-frontier-chipmaking.html) 采购与交付。2024 年 4 月，Intel 确认完成俄勒冈研发站点的 ASML TWINSCAN EXE:5000 组装，当时进入校准。
 
@@ -250,12 +408,20 @@ ASML 2026 年第三季度净销售额为 117 亿欧元。先进工艺需求上�
 - **三氯化硼（BCl₃）**（电子特气）用于部分铝及化合物半导体刻蚀。 Air Liquide、Linde、华特气体
 - **溴化氢（HBr）**（电子特气）用于部分硅刻蚀，帮助控制侧壁选择性及轮廓。 Air Liquide、Linde
 - **高纯氦气（He）**（电子特气）通过卡盘与晶圆背面间隙改善传热。 Air Liquide、Linde、金宏气体
+- **工艺气体输送子系统**（气体流量控制）通过气路、阀组与流量控制单元向工艺腔输送气体，控制气体隔离、剂量与纯度。 Ichor Systems
+- **背面氦气与冷却回路**（静电卡盘）将氦气送入片背与静电卡盘间隙，改善传热。卡盘底部的独立液冷通道带走热量。 Shinko Electric
 
 Lam、TEL、Applied Materials 为干法刻蚀主要参与者。高深宽比存储刻蚀考验轮廓、选择比和腔间一致性，逻辑 GAA 还需要选择性去除。
 
 中微、北方华创已布局多类工艺设备。静电卡盘、射频电源、真空件和腔体同步评估寿命、颗粒与整机认证。
 
 刻蚀的价值量与工艺次数、深度、材料组合和装机后的备件消耗共同变化。
+
+[等离子刻蚀机 · Applied Materials / TSMC](https://ir.appliedmaterials.com/node/8496/pdf#page=1) 历史装机。2000 年公告记录在台积电安装第 50 套多腔室介质刻蚀系统。该记录不能证明当前订单。
+
+[工艺气体输送子系统 · Ichor Systems / Applied Materials](https://www.sec.gov/Archives/edgar/data/1652535/000165253526000012/ichr-20251226.htm) 公司级销售。Ichor 2025 年报披露对该客户的总销售额约为 3.717 亿美元。输气子系统用于刻蚀和沉积，客户金额包含其他产品，跨工序重复展示，不可相加。
+
+[工艺气体输送子系统 · Ichor Systems / Lam Research](https://www.sec.gov/Archives/edgar/data/1652535/000165253526000012/ichr-20251226.htm) 公司级销售。Ichor 2025 年报披露对该客户的总销售额约为 3.514 亿美元。输气子系统用于刻蚀和沉积，客户金额包含其他产品，跨工序重复展示，不可相加。
 
 [等离子刻蚀机 · Lam Research / Samsung Electronics](https://newsroom.lamresearch.com/1999-02-24-Lam-Receives-A-Significant-Order-For-Multiple-Systems-From-Samsung) 历史采购。1999 年 2 月，Lam 公告收到三星电子的多种刻蚀设备采购订单，覆盖金属、多晶硅和介质。
 
@@ -603,6 +769,63 @@ CMP抛光液 · CMP 抛光液与抛光垫（合计） · 2022 3 / 2023 2.6 / 202
 
 ## 公司实绩（报告期、营收、净利润、毛利率 %）
 
+ZEISS · EUR mn
+FY2023 | 10108 | 1257
+FY2024 | 10894 | 1031
+FY2025 | 11896 | 952
+
+蔡司集团合并口径，财年截至 9 月。包括半导体制造技术、医疗技术等业务。
+
+[ZEISS · 2024/25 年报](https://www.zeiss.com/annual-report/key-figures.html)
+
+TRUMPF · EUR mn
+FY2024 | 5172.5
+FY2025 | 4329
+FY2026 | 4339
+
+通快集团，财年截至 6 月。未列净利润。集团 2025/26 财年息税前利润为 4.76 亿欧元，上年为 0.59 亿欧元。
+
+[TRUMPF · 2024/25 年报](https://www.trumpf.com/filestorage/TRUMPF_Master/Corporate/Annual_report/Current/TRUMPF-Annual-Report-2024-2025.pdf#page=2)
+
+[TRUMPF · 2025/26 年度发布会](https://www.trumpf.com/filestorage/TRUMPF_Master/Corporate/Newsroom/Fiscal_year_figures/2026/20261015-Annual-Press-Conference-Presentation-2026.pdf#page=3)
+
+Nikon · JPY bn
+FY2024 | 717.2 | 32.5
+FY2025 | 715.2 | 6.1
+FY2026 | 677.163 | -86.088
+
+尼康集团，财年截至 3 月，利润取归母口径。2024、2025 两期采用业绩说明会披露精度。光刻业务只是精机业务的一部分。
+
+[Nikon · FY2025](https://www.nikon.com/content/dam/web-assets/nikoncom/company/local/global/en/ir/ir_library/result/pdf/2025/25_all_e.pdf#page=5)
+
+[Nikon · FY2026](https://www.nikon.com/content/dam/web-assets/nikoncom/company/local/global/en/ir/ir_library/result/pdf/2026/26_4qf_c_e.pdf#page=1)
+
+MKS Instruments · USD mn
+2023 | 3622 | -1841
+2024 | 3586 | 190 | 47.6
+2025 | 3931 | 295 | 46.7
+
+MKS Inc. 集团合并数字，覆盖半导体、电子及其他工业市场。2023 年亏损受资产减值影响。
+
+[MKS · 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1049502/000119312526066820/mksi-20251231.htm)
+
+Ichor Systems · USD mn
+FY2023 | 811.1 | -42.985
+FY2024 | 849.04 | -20.82 | 12.2
+FY2025 | 947.652 | -52.781 | 9.3
+
+Ichor Holdings 合并数据，财年截至 12 月下旬。客户销售总额不能用于估算单一机型零部件价值。
+
+[Ichor · 2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1652535/000165253526000012/ichr-20251226.htm)
+
+ASM International · EUR mn
+2024 | 2932.7 | 685.7 | 50.5
+2025 | 3173.2 | 723.7 | 51.8
+
+ASM International 集团合并口径，利润归属于普通股股东。与封装设备商 ASMPT 分列。
+
+[ASM · 2025 年报](https://www.asm.com/media/3skhiimk/asm-2025-annual-report.pdf#page=159)
+
 ASML · EUR mn
 2023 | 27559 | 7839 | 51.3
 2024 | 28263 | 7572 | 51.3
@@ -758,6 +981,14 @@ US GAAP，财政年度截至 6 月 30 日。含半导体过程控制、特色半
 [ASMPT · 封装工艺设备](https://semi.asmpt.com/en/products/)
 
 [Advantest · 晶圆测试及封装终测设备](https://www.advantest.com/en/semiconductor-basics/automated-test-equipment/)
+
+[ASML · EUV 光刻机、负载锁与晶圆交换](https://www.asml.com/en/products/euv-lithography-systems)
+
+[ZEISS · EUV 收集、照明与投影光学](https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/euv-lithography.html)
+
+[SHINKO · 静电卡盘背面供气与水冷结构](https://patentimages.storage.googleapis.com/32/48/c7/762d360fdfece7/US20100220425A1.pdf)
+
+[VAT · CVD／ALD 蝶式压力控制阀](https://www.vatgroup.com/series/butterfly-control-vacuum-valve?_locale=en)
 
 ## Existing data files
 

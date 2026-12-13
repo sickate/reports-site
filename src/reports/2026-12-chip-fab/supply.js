@@ -1,6 +1,29 @@
 // 日期为披露时间或所引财报期间。note 标明公开原文证实的关系与进度。
 export const supplies = [
   {
+    stage: 'lithography', part: 'EUV 光刻扫描机', from: 'ASML', to: 'imec',
+    note: '联合研发。2024 年 6 月，双方在荷兰费尔德霍芬开放 High-NA EUV 联合实验室，供芯片厂和材料设备企业开发工艺。',
+    url: 'https://www.asml.com/news/press-releases/2024/asml-imec-opening-high-na-euv-lithography-lab',
+  },
+  {
+    stage: 'deposition', part: 'CVD／PECVD 沉积设备', from: 'Applied Materials', to: 'TSMC',
+    note: '历史交付。2003 年 4 月，应用材料宣布向台积电出货其第 100 台 300 mm Producer CVD 系统，用于铜互连的氮化物阻挡膜与刻蚀停止层。',
+    url: 'https://ir.appliedmaterials.com/node/8836/pdf#page=1',
+  },
+  {
+    stage: 'etch', part: '等离子刻蚀机', from: 'Applied Materials', to: 'TSMC',
+    note: '历史装机。2000 年公告记录在台积电安装第 50 套多腔室介质刻蚀系统。该记录不能证明当前订单。',
+    url: 'https://ir.appliedmaterials.com/node/8496/pdf#page=1',
+  },
+  ...['etch','deposition'].flatMap(stage=>[
+    ['Applied Materials','3.717'], ['Lam Research','3.514'],
+  ].map(([to,sales])=>({
+    stage, part: '工艺气体输送子系统', from: 'Ichor Systems', to,
+    note: '公司级销售。Ichor 2025 年报披露对该客户的总销售额约为 '+sales+' 亿美元。输气子系统用于刻蚀和沉积，客户金额包含其他产品，跨工序重复展示，不可相加。',
+    url: 'https://www.sec.gov/Archives/edgar/data/1652535/000165253526000012/ichr-20251226.htm',
+  }))),
+
+  {
     stage: 'silicon',
     part: '电子级多晶硅',
     from: 'Wacker',

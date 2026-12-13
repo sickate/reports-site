@@ -1,4 +1,4 @@
-import { Component, useEffect, useMemo, useRef } from 'react';
+import { Component, createRef, useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Grid, Html, OrbitControls } from '@react-three/drei';
 import { Box3, MathUtils, PMREMGenerator, Vector3 } from 'three';
@@ -18,13 +18,32 @@ const explodeOffsets = [
   [-0.25, 2.5, 0.36],
   [0.13, 3.32, 0],
 ].map(offset => new Vector3(...offset));
+const origin = new Vector3();
 
-function framing(drawing, exploded) {
+// Keep the core assembly on its vertical axis and pull service modules to either side.
+const detailPositions = {
+  lithography: [null, [0, 2.65], [0, 4.05], [-0.1, 5.6], [0.25, 7.4], [3.75, 2.75], [3.5, 4.35], [-3.1, 5], [-3.1, 6.48], [-2.8, 3.31], [3.55, 1.18]],
+  etch: [null, [0, 2.72], [0, 3.9], [0, 5.08], [0, 6.55], [-2.78, 4.65], [-2.95, 3.24], [2.87, 2.39], [2.87, 3.71], [2.87, 5.02], [-2.58, 1.72]],
+  deposition: [null, [0, 2.63], [0, 3.75], [0, 4.92], [0, 6.5], [2.8, 5.64], [2.93, 3.93], [-2.7, 2.52], [-2.8, 5.52], [2.95, 2.06], [-2.78, 3.89]],
+};
+
+function separation(stage, drawing, detailed) {
+  const positions = detailed && detailPositions[stage];
+  if (!positions) return explodeOffsets;
+  return positions.map((position, index) => {
+    if (!position) return origin;
+    const center = drawing[index].bounds.getCenter(new Vector3());
+    const offset = viewRight.clone().multiplyScalar(position[0] - center.dot(viewRight));
+    offset.y = (position[1] - center.dot(viewUp)) / viewUp.y;
+    return offset;
+  });
+}
+
+function framing(drawing, offsets) {
   const bounds = new Box3();
   const points = [];
   drawing.forEach((part, index) => {
-    const offset = exploded ? explodeOffsets[index] : new Vector3();
-    const { min, max } = part.bounds.clone().translate(offset);
+    const { min, max } = part.bounds.clone().translate(offsets?.[index] ?? origin);
     bounds.union(new Box3(min, max));
     for (const x of [min.x, max.x]) {
       for (const y of [min.y, max.y]) {
@@ -39,7 +58,7 @@ function framing(drawing, exploded) {
   return { center, width: 2 * radius(viewRight), height: 2 * radius(viewUp) };
 }
 
-function Camera({ drawing, exploded, resetKey }) {
+function Camera({ drawing, offsets, resetKey }) {
   const controls = useRef();
   const nextTarget = useRef(new Vector3());
   const nextZoom = useRef(1);
@@ -49,7 +68,7 @@ function Camera({ drawing, exploded, resetKey }) {
 
   useEffect(() => {
     if (!controls.current || !size.width || !size.height) return;
-    const fit = framing(drawing, exploded);
+    const fit = framing(drawing, offsets);
     nextTarget.current.copy(fit.center);
     nextZoom.current = Math.min(size.width / (fit.width * 1.24), size.height / (fit.height * 1.18));
     if (!hasPosition.current) {
@@ -63,7 +82,7 @@ function Camera({ drawing, exploded, resetKey }) {
       animation.current = true;
     }
     invalidate();
-  }, [camera, drawing, exploded, invalidate, size.height, size.width]);
+  }, [camera, drawing, offsets, invalidate, size.height, size.width]);
 
   useEffect(() => {
     if (!controls.current || !hasPosition.current) return;
@@ -72,6 +91,7 @@ function Camera({ drawing, exploded, resetKey }) {
     camera.zoom = nextZoom.current;
     camera.updateProjectionMatrix();
     controls.current.update();
+    animation.current = false;
     invalidate();
   }, [camera, invalidate, resetKey]);
 
@@ -179,28 +199,52 @@ const markerStyle = {
   font: '600 11px ui-monospace, monospace',
 };
 
-function MachinePart({ part, index, name, exploded, active, onClick }) {
-  const group = useRef();
+const selectedMarkerStyle = { ...markerStyle, background: '#7bd0be', color: '#0b1623' };
+
+function PartButton({ active, index, name, onClick, style }) {
+  return (
+    <button
+      type="button"
+      style={{ ...(active ? selectedMarkerStyle : markerStyle), ...style }}
+      aria-label={name}
+      aria-pressed={active}
+      title={name}
+      onPointerDown={event => event.stopPropagation()}
+      onClick={event => {
+        event.stopPropagation();
+        onClick(index);
+      }}
+    >
+      {index + 1}
+    </button>
+  );
+}
+
+function MachinePart({ part, index, name, group, offset, showMarker, active, muted, onClick }) {
   const invalidate = useThree(state => state.invalidate);
-  const offset = exploded ? explodeOffsets[index] : new Vector3();
   const marker = useMemo(() => {
     const { min, max } = part.bounds;
     return [max.x + 0.07, (min.y + max.y) * 0.5 + 0.07, max.z + 0.05];
   }, [part]);
 
   const materials = useMemo(() => {
-    if (!active) return part.meshes.map(mesh => mesh.material);
+    if (!active && !muted) return part.meshes.map(mesh => mesh.material);
     return part.meshes.map(({ material }) => {
       const tinted = material.clone();
-      tinted.emissive.set('#30c6b0');
-      tinted.emissiveIntensity = 0.24;
+      if (active) {
+        tinted.emissive.set('#30c6b0');
+        tinted.emissiveIntensity = 0.42;
+      } else {
+        tinted.color.multiplyScalar(0.55);
+        tinted.emissiveIntensity *= 0.3;
+      }
       return tinted;
     });
-  }, [active, part]);
+  }, [active, muted, part]);
 
   useEffect(() => () => {
-    if (active) materials.forEach(material => material.dispose());
-  }, [active, materials]);
+    if (active || muted) materials.forEach(material => material.dispose());
+  }, [active, muted, materials]);
 
   useFrame((_, delta) => {
     const position = group.current.position;
@@ -233,37 +277,100 @@ function MachinePart({ part, index, name, exploded, active, onClick }) {
           dispose={null}
         />
       ))}
-      {exploded && (
+      {showMarker && (
         <Html position={marker} center zIndexRange={[9, 1]}>
-          <button
-            type="button"
-            style={active ? { ...markerStyle, background: '#7bd0be', color: '#0b1623' } : markerStyle}
-            aria-label={name}
-            aria-pressed={active}
-            title={name}
-            onClick={event => {
-              event.stopPropagation();
-              onClick(index);
-            }}
-          >
-            {index + 1}
-          </button>
+          <PartButton active={active} index={index} name={name} onClick={onClick} />
         </Html>
       )}
     </group>
   );
 }
 
-function Model({ stage, selected, exploded, onSelect, onExplode, resetKey, product }) {
-  const drawing = useMemo(() => product ? [makeProduct(stage.id)] : makeMachine(stage.id), [product, stage.id]);
+const overlayPosition = (_, __, size) => [size.width / 2, size.height / 2];
+
+function layoutColumn(points, height) {
+  const margin = 19;
+  const gap = Math.min(34, (height - 2 * margin) / Math.max(1, points.length - 1));
+  let previous = margin - gap;
+  points.sort((a, b) => a.y - b.y).forEach(point => {
+    point.labelY = Math.max(point.y, previous + gap);
+    previous = point.labelY;
+  });
+  let next = height - margin + gap;
+  for (let i = points.length - 1; i >= 0; i--) {
+    points[i].labelY = Math.min(points[i].labelY, next - gap);
+    next = points[i].labelY;
+  }
+}
+
+function DetailMarkers({ drawing, groups, stage, selected, onSelect }) {
+  const overlay = useRef();
+  const invalidate = useThree(state => state.invalidate);
+  const anchors = useMemo(() => drawing.map(part => part.bounds.getCenter(new Vector3())), [drawing]);
+  const projected = useMemo(() => new Vector3(), []);
+
+  useFrame(({ camera, size }) => {
+    if (!overlay.current) return;
+    camera.updateMatrixWorld();
+    const points = anchors.map((anchor, index) => {
+      projected.copy(anchor).add(groups[index].current.position).project(camera);
+      return {
+        index,
+        x: (projected.x + 1) * size.width / 2,
+        y: (1 - projected.y) * size.height / 2,
+      };
+    }).sort((a, b) => a.x - b.x);
+    const split = Math.floor(points.length / 2);
+    const columns = [points.slice(0, split), points.slice(split)];
+
+    columns.forEach((column, side) => {
+      layoutColumn(column, size.height);
+      const nearEdge = side ? Math.max(...column.map(point => point.x)) + 26 : Math.min(...column.map(point => point.x)) - 26;
+      const labelX = side ? MathUtils.clamp(nearEdge, size.width * 0.8, size.width - 19) : MathUtils.clamp(nearEdge, 19, size.width * 0.2);
+      for (const { index, x, y, labelY } of column) {
+        const [line, button] = overlay.current.children[index].children;
+        const dx = x - labelX;
+        const dy = y - labelY;
+        line.style.width = `${Math.hypot(dx, dy)}px`;
+        line.style.transform = `translate(${labelX}px, ${labelY}px) rotate(${Math.atan2(dy, dx)}rad)`;
+        button.style.transform = `translate(${labelX - 13.5}px, ${labelY - 13.5}px)`;
+      }
+    });
+  });
+
+  return (
+    <Html fullscreen calculatePosition={overlayPosition} style={{ pointerEvents: 'none', overflow: 'hidden' }} zIndexRange={[9, 1]}>
+      <div ref={element => { overlay.current = element; if (element) invalidate(); }}>
+        {drawing.map((_, index) => (
+          <div key={index} style={{ position: 'absolute', inset: 0, zIndex: selected === index ? 1 : 0 }}>
+            <span aria-hidden="true" style={{ position: 'absolute', height: 1, transformOrigin: '0 50%', background: selected === index ? '#a3e8d4' : '#87a5b480' }} />
+            <PartButton
+              active={selected === index}
+              index={index}
+              name={stage.parts[index].name}
+              onClick={onSelect}
+              style={{ position: 'absolute', top: 0, left: 0, pointerEvents: 'auto' }}
+            />
+          </div>
+        ))}
+      </div>
+    </Html>
+  );
+}
+
+function Model({ stage, selected, exploded, onSelect, onExplode, resetKey, product, detailed }) {
+  const precision = Boolean(detailed && detailPositions[stage.id] && !product);
+  const drawing = useMemo(() => product ? [makeProduct(stage.id)] : makeMachine(stage.id, precision), [product, stage.id, precision]);
+  const groups = useMemo(() => drawing.map(() => createRef()), [drawing]);
   const partsSeparated = exploded && !product;
+  const offsets = useMemo(() => partsSeparated ? separation(stage.id, drawing, precision) : null, [partsSeparated, stage.id, drawing, precision]);
   const invalidate = useThree(state => state.invalidate);
 
   useEffect(() => () => {
     drawing.forEach(part => part.meshes.forEach(({ geometry }) => geometry.dispose()));
   }, [drawing]);
 
-  useEffect(() => { invalidate(); }, [partsSeparated, invalidate]);
+  useEffect(() => { invalidate(); }, [offsets, selected, invalidate]);
 
   function select(index) {
     if (!exploded) return onExplode();
@@ -273,7 +380,7 @@ function Model({ stage, selected, exploded, onSelect, onExplode, resetKey, produ
   return (
     <>
       <Studio />
-      <Camera drawing={drawing} exploded={partsSeparated} resetKey={resetKey} />
+      <Camera drawing={drawing} offsets={offsets} resetKey={resetKey} />
       {drawing.map((part, index) => (
         <MachinePart
           key={product ? stage.id : stage.id + index}
@@ -281,10 +388,14 @@ function Model({ stage, selected, exploded, onSelect, onExplode, resetKey, produ
           index={index}
           name={stage.parts[index].name}
           active={partsSeparated && selected === index}
-          exploded={partsSeparated}
+          muted={precision && partsSeparated && selected >= 0 && selected !== index}
+          group={groups[index]}
+          offset={offsets?.[index] ?? origin}
+          showMarker={partsSeparated && !precision}
           onClick={product ? undefined : select}
         />
       ))}
+      {partsSeparated && precision && <DetailMarkers drawing={drawing} groups={groups} stage={stage} selected={selected} onSelect={select} />}
     </>
   );
 }
@@ -298,7 +409,7 @@ const frameStyle = {
   isolation: 'isolate',
 };
 
-function Fallback({ stage, onSelect, selected, product }) {
+function Fallback({ stage, onSelect, selected, product, detailed }) {
   return (
     <div style={{ ...frameStyle, display: 'grid', alignContent: 'center', justifyItems: 'center', gap: 16, padding: 22 }}>
       <p style={{ margin: 0, color: '#a8bcc9', fontSize: 13 }}>
@@ -306,7 +417,7 @@ function Fallback({ stage, onSelect, selected, product }) {
       </p>
       {product ? <p style={{ margin: 0, color: '#d2f2e8' }}>{stage.output}</p> : (
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 8 }}>
-          {stage.parts.slice(0, 5).map((part, index) => (
+          {(detailed ? stage.parts : stage.parts.slice(0, 5)).map((part, index) => (
             <button
               key={part.name}
               type="button"

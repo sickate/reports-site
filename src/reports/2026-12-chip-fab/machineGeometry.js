@@ -1,6 +1,6 @@
 import {
-  Box3, BoxGeometry, CatmullRomCurve3, CylinderGeometry, Euler, Matrix4, MeshStandardMaterial,
-  Quaternion, SphereGeometry, TorusGeometry, TubeGeometry, Vector3,
+  Box3, BoxGeometry, CatmullRomCurve3, CylinderGeometry, Euler, LatheGeometry, Matrix4,
+  MeshStandardMaterial, Quaternion, SphereGeometry, TorusGeometry, TubeGeometry, Vector2, Vector3,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -32,6 +32,8 @@ export const materials = {
   rose: material('#b46e73', 0.42, 0.36),
   silicon: material('#7b889b', 0.68, 0.24),
   crystal: material('#aeb9c7', 0.7, 0.22),
+  optic: material('#827eb5', 0.78, 0.16),
+  plasma: material('#ad95f0', 0.24, 0.32, { emissive: '#8053ec', emissiveIntensity: 0.65 }),
 };
 
 const xAxis = [0, 0, Math.PI / 2];
@@ -74,6 +76,11 @@ export class Drawing {
 
   ring(position, radius, thickness, metal, angles = horizontal) {
     this.add(new TorusGeometry(radius, thickness, 8, 36), position, metal, angles);
+  }
+
+  revolve(position, profile, metal, { angles, start = 0, arc = Math.PI * 2 } = {}) {
+    const points = profile.map(([radius, height]) => new Vector2(radius, height));
+    this.add(new LatheGeometry(points, 48, start, arc), position, metal, angles);
   }
 
   sphere(position, radius, metal, scale = [1, 1, 1]) {

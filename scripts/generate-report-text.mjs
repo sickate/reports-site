@@ -71,12 +71,26 @@ try {
     let failure = null;
     if (report.slug === '2026-12-chip-fab') {
       const load = file => vite.ssrLoadModule('/src/reports/' + report.slug + '/' + file);
-      const { stages, catalogSources } = await load('catalog.js');
+      const { catalogSources } = await load('catalog.js');
+      const { machines: stages } = await load('atlas.js');
+      const { precisionSources } = await load('precision.js');
+      const { sites, edges, route } = await load('factoryData.js');
       const { stageResearch, links, publishedMarkets } = await load('researchData.js');
       const { supplies } = await load('supply.js');
       const { verifiedFinancials } = await load('researchFinance.js');
       coverage = 'process-catalog-and-research';
       const sections = ['厂商按产品领域列举，客户、供货与合作关系仅以具体披露为准。工序会循环，模型为原理示意。'];
+      const siteName = id => sites.find(s => s.id === id).short;
+      sections.push('## 工厂全景', '工艺示例，非同一批货物的物流记录。' + route.map(siteName).join(' → '));
+      for (const s of sites) {
+        sections.push('### ' + s.name + ' · ' + s.city, s.input + ' → ' + s.output, ...s.processes);
+        sections.push(s.sources.map(r => '[' + r.title + '](' + r.url + ')').join(' · '));
+      }
+      sections.push('## 厂际关系、公司披露与工艺示意');
+      for (const e of edges) {
+        const level = {site: '厂址披露', company: '公司披露', process: '工艺示意'}[e.level];
+        sections.push('[' + siteName(e.from) + ' → ' + siteName(e.to) + '](' + e.url + ') · ' + level + ' · ' + e.label + '。' + e.note);
+      }
       for (const stage of stages) {
         sections.push('## ' + stage.name + ' · ' + stage.machine, stage.description, '产出 · ' + stage.output);
         sections.push(stage.parts.map(p => '- **' + p.name + '**（' + p.segment + '）' + p.role + (p.vendors.length ? ' ' + p.vendors.join('、') : '')).join('\n'));
@@ -95,7 +109,7 @@ try {
         for (const [title, url] of f.sources || []) sections.push('[' + title + '](' + url + ')');
       }
       sections.push('## 来源');
-      for (const [label, url] of [...Object.values(links), ...catalogSources.map(s => [s.name, s.url])]) {
+      for (const [label, url] of [...Object.values(links), ...[...catalogSources, ...precisionSources].map(s => [s.name, s.url])]) {
         sections.push('[' + label + '](' + url + ')');
       }
       body = sections.join('\n\n');

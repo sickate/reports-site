@@ -56,16 +56,18 @@ const lithography = [
     d.ring([x, 2.95, z], 1.07, 0.039, 'gold');
     boltRow(d, 2.91, 1.05, 'rail', 14, x, z);
   },
-  d => {
+  (d, detailed) => {
     d.box([-0.44, 3.17, 0.02], [2.96, 0.34, 2.12], 'dark', 0.07);
     for (const z of [-0.74, 0.73]) {
       d.box([-0.44, 3.36, z], [2.68, 0.15, 0.23], 'steel');
       d.box([-0.44, 3.45, z], [2.68, 0.071, 0.078], 'rail');
     }
     d.box([-0.45, 3.36, 0], [1.37, 0.26, 1.14], 'ivory');
-    d.box([-0.45, 3.51, 0], [0.83, 0.084, 0.83], 'gold');
-    d.box([-0.45, 3.56, 0], [0.64, 0.053, 0.64], 'glass');
-    for (let i = 0; i < 5; i++) d.box([-0.66 + i * 0.105, 3.597, 0], [0.012, 0.014, 0.5], 'rail', 0.002);
+    if (!detailed) {
+      d.box([-0.45, 3.51, 0], [0.83, 0.084, 0.83], 'gold');
+      d.box([-0.45, 3.56, 0], [0.64, 0.053, 0.64], 'glass');
+      for (let i = 0; i < 5; i++) d.box([-0.66 + i * 0.105, 3.597, 0], [0.012, 0.014, 0.5], 'rail', 0.002);
+    }
     for (const x of [-1.76, 0.88]) {
       d.box([x, 3.24, 0.95], [0.19, 0.23, 0.29], 'ivory');
       d.box([x, 3.25, 1.105], [0.067, 0.054, 0.026], 'amber');
@@ -588,10 +590,180 @@ const machines = {
   implant, anneal, clean, cmp, metal, inspect, probe, dice, bond, package: packaging, test,
 };
 
-export function makeMachine(stage) {
-  return machines[stage].map(build => {
+function transferArm(d, x, y, z) {
+  const joints = [[x, y, z], [x - 0.46, y, z + 0.36], [x - 1.01, y + 0.03, z + 0.26]];
+  joints.forEach(([u, v, w]) => {
+    d.cylinder([u, v, w], 0.2, 0.147, 'steel');
+    d.cylinder([u, v + 0.082, w], 0.128, 0.041, 'rail');
+    d.ring([u, v + 0.105, w], 0.09, 0.018, 'gold');
+  });
+  const [base, elbow, wrist] = joints;
+  d.rod(base, elbow, 0.125, 'ceramic');
+  d.rod(elbow, wrist, 0.1, 'rail');
+  for (const sign of [-1, 1]) {
+    d.pipe([wrist, [x - 1.28, y + 0.04, z + 0.26 + sign * 0.28], [x - 1.64, y + 0.04, z + 0.26 + sign * 0.24]], 0.048, 'ceramic');
+    d.box([x - 1.59, y + 0.09, z + 0.26 + sign * 0.24], [0.18, 0.032, 0.086], 'gold');
+  }
+}
+
+function vacuumValve(d, x, y, z) {
+  const profile = [[0.28, -0.105], [0.39, -0.105], [0.39, 0.105], [0.28, 0.105], [0.28, -0.105]];
+  d.revolve([x, y, z], profile, 'rail', { angles: front });
+  d.ring([x, y, z + 0.12], 0.325, 0.028, 'gold', front);
+  d.cylinder([x, y, z], 0.277, 0.038, 'dark', [0.77, 0, 0]);
+  spindle(d, x + 0.48, y, z, 0.154, 'x', 'teal', 0.29);
+  d.rod([x - 0.36, y, z], [x + 0.47, y, z], 0.04, 'gold');
+  for (const a of [0.8, 2.36, 3.92, 5.49]) {
+    d.cylinder([x + Math.cos(a) * 0.34, y + Math.sin(a) * 0.34, z + 0.152], 0.035, 0.045, 'steel', front, 0.035, 6);
+  }
+}
+
+const precision = {
+  lithography: [
+    d => {
+      d.box([2.61, 1.47, -0.74], [1.31, 0.27, 1.26], 'dark', 0.06);
+      d.revolve([2.63, 1.63, -0.74], [[0.17, 0], [0.73, 0], [0.68, 0.42], [0.48, 0.66], [0.39, 0.66], [0.61, 0.37], [0.61, 0.07], [0.17, 0.07]], 'steel', { start: Math.PI / 2, arc: Math.PI });
+      d.cylinder([2.62, 2.15, -0.92], 0.15, 0.38, 'gold');
+      d.cylinder([2.62, 1.98, -0.92], 0.085, 0.25, 'rail');
+      for (const y of [1.77, 1.86, 1.93]) d.sphere([2.62, y, -0.92], 0.033, 'gold');
+      d.sphere([2.62, 1.72, -0.92], 0.13, 'plasma', [1, 0.78, 1]);
+      spindle(d, 3.26, 1.72, -0.92, 0.14, 'x', 'black', 0.38);
+      d.rod([3.08, 1.72, -0.92], [2.64, 1.72, -0.92], 0.025, 'amber');
+    },
+    d => {
+      const profile = [[0.15, 0], [0.64, 0.24], [0.64, 0.32], [0.51, 0.25], [0.38, 0.19], [0.26, 0.11], [0.15, 0.06], [0.15, 0]];
+      d.revolve([2.57, 1.51, -0.89], profile, 'optic');
+      d.ring([2.57, 1.78, -0.89], 0.65, 0.044, 'gold');
+      d.ring([2.57, 1.56, -0.89], 0.15, 0.028, 'rail');
+      boltRow(d, 1.8, 0.65, 'rail', 12, 2.57, -0.89);
+    },
+    d => {
+      d.box([-0.45, 3.53, 0], [0.92, 0.105, 0.86], 'gold', 0.01);
+      d.box([-0.45, 3.586, 0], [0.83, 0.018, 0.77], 'optic', 0.006);
+      for (const z of [-0.23, 0.03, 0.23]) {
+        for (let i = 0; i < 10; i++) {
+          const length = 0.08 + ((i * 5) % 7) * 0.018;
+          d.box([-0.77 + i * 0.07, 3.601, z], [0.024, 0.012, length], i % 3 ? 'rail' : 'teal', 0);
+        }
+      }
+    },
+    d => {
+      for (const x of [-0.904, 0.004]) d.box([x, 3.66, 0], [0.067, 0.105, 0.92], 'rail');
+      for (const z of [-0.43, 0.43]) d.box([-0.45, 3.66, z], [0.86, 0.105, 0.067], 'rail');
+      d.box([-0.45, 3.711, 0], [0.84, 0.014, 0.8], 'optic', 0);
+      corners(0.89, 0.85, (x, z) => d.cylinder([x, 3.72, z], 0.026, 0.025, 'gold', undefined, 0.026, 6), -0.45);
+    },
+    d => {
+      d.box([-1.37, 1.84, -0.29], [0.35, 0.4, 0.77], 'dark');
+      for (const z of [-0.52, -0.1]) {
+        d.cylinder([-1.36, 1.623, z], 0.133, 0.18, 'steel');
+        d.cylinder([-1.36, 1.526, z], 0.098, 0.046, 'optic');
+        d.ring([-1.36, 1.504, z], 0.107, 0.02, 'gold');
+      }
+      d.pipe([[-1.51, 1.96, -0.54], [-1.83, 1.93, -0.54], [-1.95, 1.66, -0.66]], 0.045, 'copper');
+    },
+    d => {
+      d.box([2.67, 1.17, 1.15], [1.34, 0.17, 1.31], 'steel');
+      d.box([2.77, 1.43, 0.66], [1.38, 0.42, 0.19], 'ivory');
+      d.cylinder([2.9, 1.41, 1.26], 0.29, 0.38, 'teal');
+      transferArm(d, 2.9, 1.65, 1.26);
+    },
+  ],
+  etch: [
+    d => {
+      d.box([-1.94, 2.08, -0.42], [0.78, 0.82, 0.97], 'dark', 0.065);
+      panel(d, -1.94, 2.11, 0.073, 0.68, 0.69, 'steel');
+      display(d, -1.94, 2.25, 0.179, 0.49);
+      vent(d, -1.94, 1.97, 0.179, 4);
+      for (const z of [-0.71, -0.43]) d.pipe([[-1.62, 2.32, z], [-1.36, 2.42, z], [-1.32, 2.65, z], [-1.05, 2.72, z]], 0.058, 'gold');
+    },
+    d => {
+      const profile = [[1.16, 0], [1.32, 0], [1.32, 0.54], [1.26, 0.63], [1.18, 0.63], [1.16, 0]];
+      d.revolve([0, 1.58, 0], profile, 'ceramic', { start: Math.PI * 0.53, arc: Math.PI * 0.96 });
+      for (const y of [1.72, 1.91, 2.12]) d.revolve([0, y, 0], [[1.16, 0], [1.33, 0], [1.33, 0.028], [1.16, 0.028]], 'rail', { start: Math.PI * 0.53, arc: Math.PI * 0.96 });
+    },
+    d => {
+      d.cylinder([2.03, 1.41, 0.53], 0.42, 0.66, 'teal', undefined, 0.46);
+      d.revolve([2.03, 1.79, 0.53], [[0.36, -0.07], [0.51, -0.07], [0.51, 0.07], [0.36, 0.07], [0.36, -0.07]], 'rail');
+      d.cylinder([2.03, 1.78, 0.53], 0.13, 0.21, 'gold');
+      for (let i = 0; i < 16; i++) {
+        const a = i * Math.PI / 8;
+        d.box([2.03 + Math.sin(a) * 0.265, 1.81, 0.53 + Math.cos(a) * 0.265], [0.064, 0.072, 0.245], 'steel', 0.007, [0, a, 0.43]);
+      }
+      boltRow(d, 1.88, 0.465, 'gold', 10, 2.03, 0.53);
+      for (const y of [1.18, 1.31, 1.44]) d.ring([2.03, y, 0.53], 0.43, 0.022, 'rail');
+    },
+    d => vacuumValve(d, 1.92, 1.49, -0.43),
+    d => {
+      spindle(d, 1.63, 2.05, 0.38, 0.22, 'x', 'dark', 0.49);
+      d.cylinder([1.81, 2.05, 0.38], 0.219, 0.077, 'steel', sideways);
+      d.pipe([[1.35, 2.05, 0.38], [1.26, 2.04, 0.42], [1.16, 1.89, 0.54]], 0.056, 'rail');
+      d.box([1.72, 2.07, 0.574], [0.26, 0.16, 0.081], 'glass');
+    },
+    d => {
+      const path = [];
+      for (let i = 0; i <= 44; i++) {
+        const radius = 0.22 + i * 0.015;
+        path.push([Math.sin(i * 0.42) * radius, 1.59, Math.cos(i * 0.42) * radius]);
+      }
+      d.pipe(path, 0.032, 'water');
+      d.ring([0, 1.57, 0], 0.94, 0.064, 'steel');
+      for (const x of [-0.35, 0.35]) d.pipe([[x, 1.61, 0.72], [x, 1.54, 0.97], [x, 1.42, 1.17], [x, 1.29, 1.34]], 0.047, 'teal');
+      d.pipe([[0, 1.69, 0], [0, 1.51, 0.02], [0, 1.48, 0.67], [0, 1.35, 1.21]], 0.033, 'gold');
+    },
+  ],
+  deposition: [
+    d => {
+      d.box([0.64, 3.1, -0.84], [1.18, 0.12, 0.44], 'steel');
+      for (const x of [0.2, 0.64, 1.08]) {
+        d.box([x, 3.23, -0.84], [0.28, 0.22, 0.34], 'rail');
+        d.cylinder([x, 3.46, -0.84], 0.148, 0.28, 'teal');
+        d.cylinder([x, 3.61, -0.84], 0.11, 0.082, 'gold');
+        d.rod([x, 3.22, -1.16], [x, 3.22, -0.52], 0.061, 'copper');
+      }
+    },
+    d => {
+      for (const x of [1.73, 2.28]) {
+        d.cylinder([x, 1.47, -0.92], 0.235, 0.81, 'steel');
+        d.cylinder([x, 1.79, -0.92], 0.24, 0.17, 'rail', undefined, 0.154);
+        d.cylinder([x, 1.94, -0.92], 0.1, 0.16, 'gold');
+        d.ring([x, 1.28, -0.92], 0.24, 0.032, 'copper');
+        d.ring([x, 1.6, -0.92], 0.24, 0.032, 'copper');
+        d.pipe([[x, 2.04, -0.92], [x, 2.22, -0.92], [x - 0.05, 2.35, -1.18]], 0.046, 'copper');
+      }
+      d.box([2.01, 1.35, -1.29], [1.11, 0.52, 0.19], 'dark');
+    },
+    d => {
+      d.ring([0, 1.54, 0], 0.57, 0.066, 'steel');
+      for (const [x, z] of [[0, -0.57], [-0.49, 0.285], [0.49, 0.285]]) {
+        d.cylinder([x, 1.74, z], 0.052, 0.55, 'ceramic');
+        d.cylinder([x, 1.57, z], 0.1, 0.23, 'rail');
+        d.sphere([x, 2.025, z], 0.055, 'gold', [1, 0.48, 1]);
+      }
+    },
+    d => {
+      spindle(d, -1.17, 3.13, -0.54, 0.34, 'z', 'steel', 0.8);
+      d.box([-1.17, 3.195, -0.52], [0.89, 0.54, 0.66], 'ivory');
+      display(d, -1.17, 3.24, -0.17, 0.53);
+      for (const z of [-0.82, -0.55, -0.27]) d.ring([-1.17, 3.12, z], 0.34, 0.038, 'copper', front);
+      d.pipe([[-1.17, 3.12, -0.03], [-1.16, 3.04, 0.19], [-0.73, 2.96, 0.22], [-0.39, 2.96, 0.21]], 0.093, 'steel');
+    },
+    d => {
+      d.box([1.9, 1.27, 0.89], [1.44, 0.29, 1.76], 'steel', 0.07);
+      d.box([2.27, 1.62, 0.17], [0.73, 0.56, 0.25], 'dark');
+      d.box([2.31, 1.6, 0.307], [0.55, 0.32, 0.085], 'rail');
+      d.cylinder([2.37, 1.52, 0.92], 0.28, 0.35, 'teal');
+      transferArm(d, 2.37, 1.75, 0.92);
+    },
+    d => vacuumValve(d, 0.36, 1.27, 1.44),
+  ],
+};
+
+export function makeMachine(stage, detailed = false) {
+  const builders = detailed && precision[stage] ? [...machines[stage], ...precision[stage]] : machines[stage];
+  return builders.map(build => {
     const drawing = new Drawing();
-    build(drawing);
+    build(drawing, detailed);
     return drawing.finish();
   });
 }

@@ -121,6 +121,7 @@ export const stages = [
       material('六氟化钨（WF₆）', '电子特气', '用作化学气相沉积钨源。', 'SK Specialty', 'Merck KGaA', '中船特气'),
       material('三氟化氮（NF₃）', '电子特气', '可经等离子体活化，清除沉积腔内的某些残膜。', 'SK Specialty', 'Merck KGaA', '中船特气'),
       material('臭氧（O₃）', '超纯工艺介质', '现场产生，作为部分 ALD 膜的共反应物。'),
+      component('工艺气体输送子系统', '气体流量控制', '通过气路、阀组与流量控制单元向工艺腔输送气体，控制气体隔离、剂量与纯度。', 'Ichor Systems'),
     ],
   },
   {
@@ -204,6 +205,7 @@ export const stages = [
       material('三氯化硼（BCl₃）', '电子特气', '用于部分铝及化合物半导体刻蚀。', 'Air Liquide', 'Linde', '华特气体'),
       material('溴化氢（HBr）', '电子特气', '用于部分硅刻蚀，帮助控制侧壁选择性及轮廓。', 'Air Liquide', 'Linde'),
       material('高纯氦气（He）', '电子特气', '通过卡盘与晶圆背面间隙改善传热。', 'Air Liquide', 'Linde', '金宏气体'),
+      component('工艺气体输送子系统', '气体流量控制', '通过气路、阀组与流量控制单元向工艺腔输送气体，控制气体隔离、剂量与纯度。', 'Ichor Systems'),
     ],
   },
   {

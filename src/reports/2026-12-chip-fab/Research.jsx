@@ -9,7 +9,7 @@ import {
   stageResearch,
 } from './researchData.js';
 import { financeFor } from './finance.js';
-import { stages } from './catalog.js';
+import { machines as stages } from './atlas.js';
 import './research.css';
 
 let datasetPromise;

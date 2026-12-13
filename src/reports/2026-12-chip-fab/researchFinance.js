@@ -28,6 +28,36 @@ export const companyAliases = {
 }
 
 export const verifiedFinancials = {
+  ZEISS: {
+    unit: 'EUR mn', rows: [['FY2023',10108,1257],['FY2024',10894,1031],['FY2025',11896,952]],
+    note: '蔡司集团合并口径，财年截至 9 月。包括半导体制造技术、医疗技术等业务。',
+    sources: [['ZEISS · 2024/25 年报', 'https://www.zeiss.com/annual-report/key-figures.html']],
+  },
+  TRUMPF: {
+    unit: 'EUR mn', rows: [['FY2024',5172.5],['FY2025',4329],['FY2026',4339]],
+    note: '通快集团，财年截至 6 月。未列净利润。集团 2025/26 财年息税前利润为 4.76 亿欧元，上年为 0.59 亿欧元。',
+    sources: [['TRUMPF · 2024/25 年报', 'https://www.trumpf.com/filestorage/TRUMPF_Master/Corporate/Annual_report/Current/TRUMPF-Annual-Report-2024-2025.pdf#page=2'],['TRUMPF · 2025/26 年度发布会','https://www.trumpf.com/filestorage/TRUMPF_Master/Corporate/Newsroom/Fiscal_year_figures/2026/20261015-Annual-Press-Conference-Presentation-2026.pdf#page=3']],
+  },
+  Nikon: {
+    unit:'JPY bn',rows:[['FY2024',717.2,32.5],['FY2025',715.2,6.1],['FY2026',677.163,-86.088]],
+    note:'尼康集团，财年截至 3 月，利润取归母口径。2024、2025 两期采用业绩说明会披露精度。光刻业务只是精机业务的一部分。',
+    sources:[['Nikon · FY2025','https://www.nikon.com/content/dam/web-assets/nikoncom/company/local/global/en/ir/ir_library/result/pdf/2025/25_all_e.pdf#page=5'],['Nikon · FY2026','https://www.nikon.com/content/dam/web-assets/nikoncom/company/local/global/en/ir/ir_library/result/pdf/2026/26_4qf_c_e.pdf#page=1']],
+  },
+  'MKS Instruments': {
+    unit:'USD mn',rows:[['2023',3622,-1841],['2024',3586,190,47.6],['2025',3931,295,46.7]],
+    note:'MKS Inc. 集团合并数字，覆盖半导体、电子及其他工业市场。2023 年亏损受资产减值影响。',
+    sources:[['MKS · 2025 Form 10-K','https://www.sec.gov/Archives/edgar/data/1049502/000119312526066820/mksi-20251231.htm']],
+  },
+  'Ichor Systems': {
+    unit:'USD mn',rows:[['FY2023',811.1,-42.985],['FY2024',849.04,-20.82,12.2],['FY2025',947.652,-52.781,9.3]],
+    note:'Ichor Holdings 合并数据，财年截至 12 月下旬。客户销售总额不能用于估算单一机型零部件价值。',
+    sources:[['Ichor · 2025 Form 10-K','https://www.sec.gov/Archives/edgar/data/1652535/000165253526000012/ichr-20251226.htm']],
+  },
+  'ASM International': {
+    unit:'EUR mn',rows:[['2024',2932.7,685.7,50.5],['2025',3173.2,723.7,51.8]],
+    note:'ASM International 集团合并口径，利润归属于普通股股东。与封装设备商 ASMPT 分列。',
+    sources:[['ASM · 2025 年报','https://www.asm.com/media/3skhiimk/asm-2025-annual-report.pdf#page=159']],
+  },
   ASML: {
     ticker: 'NASDAQ / AMS · ASML',
     unit: 'EUR mn',

@@ -8,7 +8,7 @@ export const reports = [
   {
     slug: '2026-12-chip-fab',
     title: '从硅到芯片 · 3D 半导体制造图谱',
-    description: '沿 20 道代表工序拆解制造设备，追踪晶圆、材料和零部件的变化，查看细分市场、国内外厂商与公司财报。',
+    description: '沿 12 个真实矿区和厂址，从石英岩走到封装芯片。查看厂际供应证据，拆解光刻、刻蚀和沉积设备，对照产业链公司的历年财报。',
     date: '2026-12-14',
     type: 'visualization',
     category: 'industry',
