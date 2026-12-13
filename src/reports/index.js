@@ -6,6 +6,16 @@
 
 export const reports = [
   {
+    slug: '2026-12-chip-fab',
+    title: '从硅到芯片 · 3D 半导体制造图谱',
+    description: '沿 20 道代表工序拆解制造设备，追踪晶圆、材料和零部件的变化，查看细分市场、国内外厂商与公司财报。',
+    date: '2026-12-14',
+    type: 'visualization',
+    category: 'industry',
+    tags: ['半导体', '3D', '光刻机', '设备', '材料', '封装测试'],
+    component: () => import('./2026-12-chip-fab/index.jsx'),
+  },
+  {
     slug: '2026-12-openrouter-state-of-ai',
     title: 'OpenRouter 2026 年度 AI 使用报告',
     description: '基于 OpenRouter 使用数据，追踪 Agent token 增长与缓存变化，对比开放权重模型的使用量和支出，并分析编程模型及供应商定价格局。',

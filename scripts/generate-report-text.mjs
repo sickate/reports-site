@@ -69,7 +69,37 @@ try {
     let body = '';
     let coverage = 'rendered-initial-view-and-existing-data';
     let failure = null;
-    if (report.slug === '2026-10-model-lab-network') {
+    if (report.slug === '2026-12-chip-fab') {
+      const load = file => vite.ssrLoadModule('/src/reports/' + report.slug + '/' + file);
+      const { stages, catalogSources } = await load('catalog.js');
+      const { stageResearch, links, publishedMarkets } = await load('researchData.js');
+      const { supplies } = await load('supply.js');
+      const { verifiedFinancials } = await load('researchFinance.js');
+      coverage = 'process-catalog-and-research';
+      const sections = ['厂商按产品领域列举，客户、供货与合作关系仅以具体披露为准。工序会循环，模型为原理示意。'];
+      for (const stage of stages) {
+        sections.push('## ' + stage.name + ' · ' + stage.machine, stage.description, '产出 · ' + stage.output);
+        sections.push(stage.parts.map(p => '- **' + p.name + '**（' + p.segment + '）' + p.role + (p.vendors.length ? ' ' + p.vendors.join('、') : '')).join('\n'));
+        sections.push(...stageResearch[stage.id]);
+        for (const r of supplies.filter(r => r.stage === stage.id)) {
+          sections.push('[' + r.part + ' · ' + r.from + ' / ' + r.to + '](' + r.url + ') ' + r.note);
+        }
+      }
+      sections.push('## 细分市场（十亿美元）');
+      for (const [name, m] of Object.entries(publishedMarkets)) {
+        sections.push(name + ' · ' + m.label + ' · ' + m.periods.map(p => p.join(' ')).join(' / ') + '。' + m.detail);
+      }
+      sections.push('## 公司实绩（报告期、营收、净利润、毛利率 %）');
+      for (const [name, f] of Object.entries(verifiedFinancials)) {
+        sections.push(name + ' · ' + f.unit + '\n' + f.rows.map(r => r.join(' | ')).join('\n'), f.note || '');
+        for (const [title, url] of f.sources || []) sections.push('[' + title + '](' + url + ')');
+      }
+      sections.push('## 来源');
+      for (const [label, url] of [...Object.values(links), ...catalogSources.map(s => [s.name, s.url])]) {
+        sections.push('[' + label + '](' + url + ')');
+      }
+      body = sections.join('\n\n');
+    } else if (report.slug === '2026-10-model-lab-network') {
       body = await readFile(path.join(publicRoot, 'research-topics/model-lab-network/research.md'), 'utf8');
       body = await readFile(path.join(publicRoot, 'research-topics/model-lab-network/openai-research.md'), 'utf8') + '\n\n' + body;
       const { labs, formatShare, kindLabels, ownershipTitle, readingNote } = await vite.ssrLoadModule(

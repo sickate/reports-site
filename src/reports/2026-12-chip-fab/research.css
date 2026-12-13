@@ -1,0 +1,68 @@
+.cfr {
+  --cfr-line: #24404b;
+  --cfr-muted: #a9bdc8;
+  --cfr-accent: #64e6cf;
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  padding: clamp(18px, 3.5vw, 36px);
+  border: 1px solid var(--cfr-line);
+  border-radius: 15px;
+  background: #0d1b25;
+  color: #edf6f8;
+}
+
+.cfr h2, .cfr h3, .cfr p, .cfr dl, .cfr dd, .cfr ul { margin: 0; }
+.cfr h2 { margin: 3px 0 6px; font-size: clamp(23px, 4vw, 34px); line-height: 1.2; }
+.cfr h3 { font-size: 16px; line-height: 1.35; }
+.cfr p { color: var(--cfr-muted); font-size: 14px; line-height: 1.65; }
+.cfr-kicker { display: inline-flex; gap: 7px; align-items: center; color: var(--cfr-accent); font-size: 13px; }
+.cfr-market { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.cfr-market-panel { display: grid; align-content: start; gap: 8px; padding: 15px; border: 1px solid var(--cfr-line); border-radius: 10px; }
+.cfr-market-single { grid-template-columns: minmax(0, 1fr); }
+.cfr-market > .cfr-sources { grid-column: 1 / -1; }
+.cfr-market-scope { font-weight: 600; }
+.cfr-numbers { display: flex; flex-wrap: wrap; gap: 8px 17px; }
+.cfr-numbers dt { color: var(--cfr-muted); font-size: 12px; }
+.cfr-numbers dd { color: var(--cfr-accent); font-size: 19px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.cfr-numbers small { font-size: 11px; font-weight: 500; }
+.cfr-findings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.cfr-findings section { display: grid; align-content: start; gap: 7px; padding: 13px 13px 13px 15px; border-left: 2px solid #368477; background: #10232f; }
+.cfr-sources, .cfr-vendors ul { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0; list-style: none; }
+.cfr-sources a, .cfr-back { display: inline-flex; gap: 4px; align-items: center; color: var(--cfr-accent); font-size: 13px; }
+.cfr-sources a:hover { text-decoration: underline; }
+.cfr-vendors { display: grid; gap: 8px; }
+.cfr-vendors h3 { display: flex; align-items: center; gap: 7px; }
+.cfr-vendors h3 svg { color: var(--cfr-accent); }
+.cfr-vendors ul { gap: 8px; }
+.cfr-vendors button, .cfr-back { border: 1px solid var(--cfr-line); border-radius: 8px; color: #e3f3f4; font: inherit; font-size: 13px; background: #132935; cursor: pointer; }
+.cfr-vendors button { display: inline-flex; align-items: center; gap: 7px; min-height: 39px; padding: 7px 10px; }
+.cfr-vendors button:hover, .cfr-back:hover { border-color: var(--cfr-accent); color: var(--cfr-accent); }
+.cfr button:focus-visible, .cfr summary:focus-visible, .cfr a:focus-visible { outline: 2px solid var(--cfr-accent); outline-offset: 3px; }
+.cfr-more { border-top: 1px solid var(--cfr-line); padding-top: 13px; }
+.cfr-more summary { width: fit-content; color: var(--cfr-accent); cursor: pointer; }
+.cfr-more section { margin: 12px 0; }
+.cfr-more section p { margin-top: 7px; }
+.cfr-company { display: grid; gap: 10px; }
+.cfr-back { justify-self: start; min-height: 36px; padding: 7px 10px; }
+.cfr-company h3 { font-size: 23px; }
+.cfr-ticker { display: inline-block; margin-left: 9px; color: var(--cfr-accent); font-size: 13px; }
+.cfr-table-wrap { overflow-x: auto; }
+.cfr-table { width: 100%; min-width: 305px; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; text-align: right; }
+.cfr-table caption { margin-bottom: 5px; color: var(--cfr-muted); text-align: left; }
+.cfr-table th, .cfr-table td { padding: 7px 9px; border-bottom: 1px solid var(--cfr-line); }
+.cfr-table th { font-weight: 600; }
+.cfr-table tr > :first-child { text-align: left; }
+.cfr-revenue { display: block; border-radius: 4px; background: linear-gradient(90deg, #146358 0%, #146358 var(--cfr-bar), transparent var(--cfr-bar)); padding-inline: 5px; }
+.cfr-status { padding-top: 8px; border-top: 1px solid var(--cfr-line); }
+
+@media (max-width: 740px) {
+  .cfr-market, .cfr-findings { grid-template-columns: minmax(0, 1fr); }
+  .cfr-table th, .cfr-table td { padding: 6px; }
+}
+.cfr-products{display:flex;gap:10px;flex-wrap:wrap}
+.cfr-products a{font-size:13px;color:var(--cfr-accent)}
+.cfr-company,.cfr-table-wrap,.cfr-vendors{min-width:0}
+.cfr-vendors small{color:var(--cfr-accent)}
+.cfr-table{white-space:nowrap}
