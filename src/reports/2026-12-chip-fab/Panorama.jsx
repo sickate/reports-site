@@ -3,6 +3,8 @@ import { ChevronLeft, ChevronRight, MapPin, Play, Pause, ArrowRight, ExternalLin
 import FactoryMap from './FactoryMap.jsx';
 import { sites, edges, route } from './factoryData.js';
 import { stages } from './catalog.js';
+import { OverviewBench, LocalBench } from './Capability.jsx';
+import { siteTopics } from './capabilityData.js';
 import './panorama.css';
 
 const lookup = new Map(sites.map((s) => [s.id, s]));
@@ -47,6 +49,7 @@ export default function Panorama({ params, update, openStage }) {
   const upstream = ['silicon', 'quartzite'].includes(site.id);
   return (
     <>
+      <OverviewBench />
       <section className="fp-wrap" aria-label="工厂与供应链全景">
         <div className="fp-stage">
           <div className="fp-key">
@@ -132,6 +135,7 @@ export default function Panorama({ params, update, openStage }) {
           <p>
             {site.company} · {site.kind}
           </p>
+          <LocalBench title="同类工艺的国内进展" ids={siteTopics[site.id]} />
           <div className="fp-io">
             <span>
               <small>投入</small>

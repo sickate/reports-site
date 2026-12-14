@@ -80,10 +80,20 @@ try {
       const { verifiedFinancials } = await load('researchFinance.js');
       coverage = 'process-catalog-and-research';
       const sections = ['厂商按产品领域列举，客户、供货与合作关系仅以具体披露为准。工序会循环，模型为原理示意。'];
+      const { topics, grades, topicById } = await load('capabilities.js');
+      const { siteTopics, stageTopics } = await load('capabilityData.js');
+      const compare = ids => ids.map(id => topicById[id].label + '（' + grades[topicById[id].grade][0] + '）').join('、');
+      sections.push('## 国产能力对照', '2026 年 11 月专题的定性判断，补充公开披露。比较同类工艺，不代表海外厂区使用国产设备，也不代表市占率。');
+      for (const t of topics) {
+        sections.push('### ' + t.group + ' · ' + t.label + ' · ' + grades[t.grade][0],
+          '国内进展：' + t.cn, '国际参照：' + t.world, '待验证：' + (t.proof?.limit || t.why), '相关企业与机构：' + t.players);
+        if (t.proof) sections.push(t.proof.fact + ' [' + t.proof.title + '](' + t.proof.url + ')');
+        sections.push(t.sources.map(([label,url]) => '[' + label + '](' + url + ')').join(' · '));
+      }
       const siteName = id => sites.find(s => s.id === id).short;
       sections.push('## 工厂全景', '工艺示例，非同一批货物的物流记录。' + route.map(siteName).join(' → '));
       for (const s of sites) {
-        sections.push('### ' + s.name + ' · ' + s.city, s.input + ' → ' + s.output, ...s.processes);
+        sections.push('### ' + s.name + ' · ' + s.city, s.input + ' → ' + s.output, ...s.processes, compare(siteTopics[s.id]));
         sections.push(s.sources.map(r => '[' + r.title + '](' + r.url + ')').join(' · '));
       }
       sections.push('## 厂际关系、公司披露与工艺示意');
@@ -92,12 +102,25 @@ try {
         sections.push('[' + siteName(e.from) + ' → ' + siteName(e.to) + '](' + e.url + ') · ' + level + ' · ' + e.label + '。' + e.note);
       }
       for (const stage of stages) {
-        sections.push('## ' + stage.name + ' · ' + stage.machine, stage.description, '产出 · ' + stage.output);
+        sections.push('## ' + stage.name + ' · ' + stage.machine, stage.description, '产出 · ' + stage.output, compare(stageTopics[stage.id]));
         sections.push(stage.parts.map(p => '- **' + p.name + '**（' + p.segment + '）' + p.role + (p.vendors.length ? ' ' + p.vendors.join('、') : '')).join('\n'));
         sections.push(...stageResearch[stage.id]);
         for (const r of supplies.filter(r => r.stage === stage.id)) {
           sections.push('[' + r.part + ' · ' + r.from + ' / ' + r.to + '](' + r.url + ') ' + r.note);
         }
+      }
+      const { categories, companies, transactions, aralTheme, asOf } = await load('domestic.js');
+      sections.push('## 国产链 · ' + asOf, '[Aral 制造与芯片产品主题](' + aralTheme + ')。同一公司可参与多个环节，分类不代表供货。');
+      for (const c of categories) {
+        sections.push('### ' + c.name, c.intro, c.symbols.map(id => companies[id].name).join('、'));
+      }
+      sections.push('## 国产公司与财务实绩', '来源为 Aral 收录的上市公司定期报告。各列为期间、营业收入（元）、归母净利润（元）、毛利率（小数）、记录日期。Q3 表示前三季度累计。');
+      for (const c of Object.values(companies)) {
+        sections.push('### [' + c.name + ' · ' + c.symbol + '](' + c.url + ')', c.product, c.description, c.watch, c.rows.map(row => row.join(' | ')).join('\n'));
+      }
+      sections.push('## 国产公司披露的历史关系');
+      for (const [from, to, kind, note, url] of transactions) {
+        sections.push('[' + companies[from].name + ' → ' + companies[to].name + '](' + url + ') · ' + kind + '。' + note);
       }
       sections.push('## 细分市场（十亿美元）');
       for (const [name, m] of Object.entries(publishedMarkets)) {

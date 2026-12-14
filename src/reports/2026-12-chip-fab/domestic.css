@@ -1,0 +1,456 @@
+.cn-panel {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  border: 1px solid var(--edge);
+  background: #0e1b29;
+  border-radius: 14px;
+  align-items: start;
+  scroll-margin-top: 74px;
+}
+.cn-index {
+  position: sticky;
+  top: 70px;
+  padding: 20px 12px;
+  max-height: calc(100svh - 74px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.cn-index h2,
+.cn-index button,
+.cn-body header,
+.cn-tags,
+.cn-title,
+.cn-panel a,
+.cn-rel button,
+.cn-table thead button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cn-index h2,
+.cn-index button,
+.cn-body header {
+  justify-content: space-between;
+}
+.cn-index h2 {
+  font-size: 18px;
+  padding: 0 8px;
+}
+.cn-index h3 {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #8ea9bb;
+  margin: 16px 8px 5px;
+}
+.cn-index button {
+  padding: 8px 10px;
+  font-size: 13px;
+  width: 100%;
+  border-radius: 6px;
+  text-align: left;
+}
+.cn-index .cn-sub {
+  padding-left: 16px;
+}
+.cn-panel small {
+  font-weight: 400;
+}
+.cn-index select {
+  display: none;
+}
+.cn-body {
+  padding: 22px 24px;
+  border-left: 1px solid var(--edge);
+  min-width: 0;
+}
+.cn-body header h2 {
+  font-size: 24px;
+}
+.cn-body header small,
+.cn-panel a,
+.cn-info b {
+  color: var(--mint);
+}
+.cn-panel select {
+  border-radius: 7px;
+  background: #142d3e;
+  border: 1px solid #355163;
+  padding: 9px 11px;
+  color: #dbedf4;
+  max-width: 100%;
+  font-size: 13px;
+}
+.cn-body p,
+.cn-rel p {
+  color: #b3c8d5;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 8px 0;
+}
+.cn-tags {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+.cn-tags button {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 9px;
+  background: #172e40;
+  font-size: 12px;
+  border-radius: 6px;
+}
+.cn-index button:hover,
+.cn-tags button:hover,
+.cn-panel button[aria-pressed='true']:not(th button) {
+  color: var(--mint);
+  background: #184148;
+}
+.cn-table {
+  overflow: auto;
+  margin-top: 18px;
+  scrollbar-width: thin;
+}
+.cn-table table {
+  width: 100%;
+  min-width: 725px;
+  border-spacing: 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.cn-table caption {
+  text-align: left;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 0 0 8px;
+}
+.cn-table td,
+.cn-table th {
+  padding: 9px;
+  border-bottom: 1px solid var(--edge);
+}
+.cn-table th:first-child,
+.cn-table th:first-child button,
+.cn-table :is(td, th):nth-child(2) {
+  text-align: left;
+}
+.cn-table th:first-child {
+  position: sticky;
+  left: 0;
+  background: #0e1b29;
+  min-width: 106px;
+}
+.cn-table :is(td, th):nth-child(2) {
+  width: 37%;
+  color: #aec3ce;
+  line-height: 1.5;
+}
+.cn-table th small {
+  display: block;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+}
+.cn-table thead button {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.cn-table thead th {
+  background: #142738 !important;
+  font-size: 12px;
+  color: #a8c0d2;
+}
+.cn-table thead th:not([aria-sort='none']) button {
+  color: var(--mint);
+}
+.cn-table tbody tr {
+  cursor: pointer;
+}
+.cn-table tbody tr:is(:hover, [data-active='true']) > * {
+  background: #173440;
+}
+.cn-table tbody tr[data-active='true'] th {
+  box-shadow: inset 3px 0 var(--mint);
+  color: var(--mint);
+}
+.cn-table td[data-loss='true'] {
+  color: #fca889;
+}
+.cn-anchor {
+  scroll-margin-top: 76px;
+}
+.cn-file {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 18px;
+  background: #122535;
+  border-radius: 12px;
+  padding: 20px;
+  gap: 18px;
+}
+.cn-title {
+  gap: 10px;
+}
+.cn-title h3 {
+  font-size: 21px;
+}
+.cn-info strong {
+  font-size: 15px;
+}
+.cn-info a,
+.cn-rel a,
+.cn-body footer a {
+  display: inline-flex;
+  font-size: 12px;
+  margin-right: 12px;
+}
+.cn-history {
+  min-width: 0;
+  border-left: 1px solid #294454;
+  padding-left: 20px;
+}
+.cn-history .cn-tags {
+  margin: 0 0 8px;
+}
+.cn-history button {
+  background: #203c4b;
+}
+.cn-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 75px;
+  align-items: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  gap: 6px;
+  padding: 6px 0;
+}
+.cn-row:nth-last-child(2) {
+  border-top: 1px dashed #405667;
+  margin-top: 4px;
+}
+.cn-row > div {
+  height: 9px;
+  background: #20394b;
+  border-radius: 2px;
+}
+.cn-row i {
+  display: block;
+  background: #55c6b8;
+  height: 100%;
+  border-radius: 2px;
+}
+.cn-row strong {
+  text-align: right;
+  font-weight: 500;
+}
+.cn-rel {
+  grid-column: 1/-1;
+  border-top: 1px solid #2a4454;
+  padding-top: 10px;
+  max-height: 280px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.cn-rel button {
+  font-weight: 600;
+  margin-top: 10px;
+  color: var(--mint);
+}
+.cn-rel p {
+  font-size: 12px;
+  margin: 2px 0;
+}
+.cn-body footer,
+.cn-body footer p {
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+@media (max-width: 1100px) {
+  .cn-panel {
+    grid-template-columns: 175px minmax(0, 1fr);
+  }
+  .cn-file {
+    grid-template-columns: 1fr;
+  }
+  .cn-history {
+    border: 0;
+    border-top: 1px solid #294454;
+    padding: 14px 0 0;
+  }
+}
+@media (max-width: 860px) {
+  .cn-panel {
+    display: block;
+  }
+  .cn-index {
+    position: static;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .cn-index section,
+  .cn-index h2 small {
+    display: none;
+  }
+  .cn-index select {
+    display: block;
+    min-width: 0;
+    max-width: 72%;
+  }
+  .cn-body {
+    padding: 12px;
+    border: 0;
+  }
+  .cn-file {
+    padding: 14px;
+  }
+  .cn-table table {
+    min-width: 645px;
+  }
+  .cn-table th:first-child {
+    min-width: 92px;
+  }
+  .cn-table th,
+  .cn-table td {
+    padding: 7px;
+  }
+  .cn-table :is(td, th):nth-child(2) {
+    width: 190px;
+  }
+  .cn-body header h2 {
+    font-size: 20px;
+  }
+  .cn-panel select {
+    font-size: 12px;
+  }
+  .cn-row {
+    grid-template-columns: 78px 1fr 65px;
+  }
+  .cn-tags button {
+    padding: 6px 7px;
+  }
+  .cn-table caption {
+    position: sticky;
+    left: 0;
+    max-width: 80vw;
+  }
+  .cn-history .cn-tags {
+    gap: 3px;
+  }
+}
+.cn-cases {
+  margin: 14px 0;
+  padding: 9px 12px;
+  border: 1px solid #27434d;
+  border-radius: 8px;
+}
+.cn-cases summary {
+  cursor: pointer;
+  color: #92e0ce;
+  font-size: 13px;
+}
+.cn-cases > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 0;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--edge);
+}
+.cn-cases span {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 100px;
+}
+.cn-cases button {
+  font-size: 13px;
+  color: #ddf1f3;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #203947;
+}
+.cn-cases button:hover {
+  color: var(--mint);
+}
+.cn-cases a {
+  font-size: 12px;
+}
+@media (max-width: 650px) {
+  .cn-table table {
+    min-width: 440px;
+  }
+  .cn-table :is(td, th):nth-child(2) {
+    display: none;
+  }
+  .cn-table td,
+  .cn-table th {
+    font-size: 12px;
+    padding: 6px 4px;
+  }
+  .cn-table th:first-child {
+    min-width: 82px;
+  }
+  .cn-table caption {
+    font-size: 11px;
+  }
+  .cn-cases span {
+    order: 4;
+    flex-basis: 100%;
+  }
+  .cn-file {
+    scroll-margin-top: 80px;
+  }
+}
+.cn-pulse {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 16px 0;
+  background: #122838;
+  padding: 12px;
+  border-radius: 9px;
+}
+.cn-pulse div {
+  padding-left: 12px;
+  border-left: 2px solid #2b5362;
+}
+.cn-pulse strong {
+  display: block;
+  color: var(--mint);
+  font-size: 21px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.cn-back {
+  font-size: 13px;
+  color: var(--mint);
+  margin-top: 14px;
+}
+.cn-anchor .cn-file {
+  margin-top: 8px;
+}
+@media (max-width: 650px) {
+  .cn-pulse {
+    padding: 9px 4px;
+    gap: 3px;
+  }
+  .cn-pulse div {
+    padding-left: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cn-pulse small {
+    font-size: 11px;
+  }
+  .cn-pulse strong {
+    font-size: 16px;
+  }
+}

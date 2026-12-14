@@ -182,7 +182,7 @@ export const stages = [
     output: '胶或硬掩模图形转移到实际膜层',
     parts: [
       component('真空腔体基座', '等离子腔体零件', '连接排气通道、腔体内衬、下电极和传送机构。', 'Ferrotec', '京鼎精密', '富创精密'),
-      component('静电卡盘（ESC）', '静电卡盘', '利用静电力夹持晶圆；背面氦气及冷却回路辅助控制片温。', 'Shinko Electric', 'Kyocera', 'NGK Insulators', 'TOTO'),
+      component('静电卡盘（ESC）', '静电卡盘', '利用静电力夹持晶圆；背面氦气及冷却回路辅助控制片温。', 'Shinko Electric', 'Kyocera', 'NGK Insulators', 'TOTO', '珂玛科技'),
       component('聚焦环', '等离子腔体零件', '在晶圆边缘调整鞘层形状，硅、石英或 SiC 环通常按寿命更换。', 'CoorsTek', 'TCK', '神工股份', 'Ferrotec'),
       component('气体喷淋板', '等离子腔体零件', '控制工艺气体的入口分布；不同腔型还使用侧壁进气。', '京鼎精密', '富创精密'),
       component('ICP 感应线圈', '射频电源', '经介质窗把射频能量耦合到腔内气体，激发等离子体。'),

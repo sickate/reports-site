@@ -329,12 +329,12 @@ body:has(.fab) {
   padding: 9px 0 4px;
   text-align: left;
 }
-.fab-detail div {
+.fab-detail > div:not(.cap-local) {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
 }
-.fab-detail div button {
+.fab-detail > div:not(.cap-local) button {
   background: #203e49;
   padding: 3px 7px;
   font-size: 12px;

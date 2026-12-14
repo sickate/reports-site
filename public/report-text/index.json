@@ -4,7 +4,7 @@
     {
       "slug": "2026-12-chip-fab",
       "title": "从硅到芯片 · 3D 半导体制造图谱",
-      "description": "沿 12 个真实矿区和厂址，从石英岩走到封装芯片。查看厂际供应证据，拆解光刻、刻蚀和沉积设备，对照产业链公司的历年财报。",
+      "description": "从石英岩到封装芯片，沿 12 个真实厂址与矿区拆解设备。对照 57 个细分领域的国内进展、国际水平与高端缺口，查看 77 家国产企业的产品和财报。",
       "date": "2026-12-14",
       "tags": [
         "半导体",
@@ -12,7 +12,9 @@
         "光刻机",
         "设备",
         "材料",
-        "封装测试"
+        "封装测试",
+        "国产链",
+        "芯片设计"
       ],
       "category": "industry",
       "url": "https://reports.instap.net/reports/2026-12-chip-fab",
@@ -23,7 +25,7 @@
         "/data/semiconductor-upstream-company-exposures.jsonl",
         "/data/semiconductor-upstream-subsegments.jsonl"
       ],
-      "textLength": 47632
+      "textLength": 118936
     },
     {
       "slug": "2026-12-openrouter-state-of-ai",

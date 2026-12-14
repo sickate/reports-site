@@ -104,3 +104,90 @@ test('三种精拆均有 11 个独立模型，标注与稳定目录编号双向�
     }
   }
 });
+
+import {
+  companies,
+  categories,
+  resultsFor,
+  transactions,
+  asOf,
+} from '../src/reports/2026-12-chip-fab/domestic.js';
+import { profiles as profilesA } from '../src/reports/2026-12-chip-fab/profiles-a.js';
+import { profiles as profilesB } from '../src/reports/2026-12-chip-fab/profiles-b.js';
+import { profiles as profilesC } from '../src/reports/2026-12-chip-fab/profiles-c.js';
+
+test('国产链覆盖 Aral 13 个主环节和中道子环节，保留交叉归属', () => {
+  assert.equal(categories.length, 14);
+  assert.equal(categories.flatMap((c) => c.symbols).length, 85);
+  assert.equal(Object.keys(companies).length, 77);
+  const allProfiles = [profilesA, profilesB, profilesC].flatMap((x) => Object.keys(x));
+  assert.deepEqual(allProfiles.sort(), Object.keys(companies).sort());
+  for (const c of categories) {
+    assert.equal(new Set(c.symbols).size, c.symbols.length);
+    assert.ok(c.steps.every((id) => stages.some((stage) => stage.id === id)));
+    for (const id of c.symbols) assert.ok(companies[id].sectors.includes(c));
+  }
+  for (const c of Object.values(companies)) {
+    assert.match(c.symbol, /^(SH|SZ)\.\d{6}$/);
+    assert.ok(c.name && c.watch && c.description && c.product);
+    assert.equal(new URL(c.url).protocol, 'https:');
+    assert.ok(
+      c.rows.every((r) => r[4] <= asOf && Number.isFinite(r[1]) && Number.isFinite(r[2]) && r[3] <= 1),
+    );
+    for (const period of ['2022', '2023', '2024', '2025', '2026Q3'])
+      assert.ok(resultsFor(c, period).sales > 0);
+  }
+  assert.equal(transactions.length, 19);
+  for (const [a, b, type, note, url] of transactions) {
+    assert.ok(companies[a] && companies[b] && a !== b && type && note);
+    assert.equal(new URL(url).protocol, 'https:');
+  }
+});
+test('年度与前三季度分别同比，缺失同期不拼接，金额单位为亿元', () => {
+  const smic = companies['SH.688981'];
+  assert.equal(resultsFor(smic, '2026Q3').sales, 606.1805);
+  assert.equal(resultsFor(smic, '2026Q3').growth.toFixed(2), '22.43');
+  assert.equal(resultsFor(smic, '2025').sales, 673.2319);
+  assert.equal(resultsFor(companies['SH.688820'], '2026Q3').growth, null);
+  assert.equal(resultsFor(smic, '2022').growth, null);
+});
+
+import { topics, grades, topicById, highlights } from '../src/reports/2026-12-chip-fab/capabilities.js';
+import {
+  stageTopics,
+  siteTopics,
+  sectorTopics,
+  partTopics,
+} from '../src/reports/2026-12-chip-fab/capabilityData.js';
+test('国内对照覆盖各厂区、工序和产品组；缺乏依据时不套用整机判断', () => {
+  const covered = new Set();
+  for (const [items, map] of [
+    [sites, siteTopics],
+    [machines, stageTopics],
+    [categories, sectorTopics],
+  ]) {
+    for (const { id } of items) {
+      assert.ok(map[id].length, id);
+      for (const key of map[id]) {
+        assert.ok(topicById[key], key);
+        covered.add(key);
+      }
+    }
+  }
+  assert.equal(covered.size, 57);
+  assert.equal(topics.length, 57);
+  for (const t of topics) {
+    assert.ok(grades[t.grade] && t.cn && t.why && t.world && t.sources.length);
+    if (t.proof)
+      assert.ok(t.proof.fact && t.proof.limit && t.proof.title && new URL(t.proof.url).protocol === 'https:');
+  }
+  assert.equal(topicById.p41.grade, 'U');
+  assert.equal(topicById.p7.grade, '4');
+  for (const [, grade, items] of highlights)
+    for (const [id] of items)
+      assert.ok(topicById[id].grade === grade || (grade === '3' && topicById[id].grade === '4'));
+  for (const machine of machines)
+    for (const part of machine.parts) for (const id of partTopics(machine, part)) assert.ok(topicById[id]);
+  assert.deepEqual(partTopics('etch', { name: '静电卡盘（ESC）' }), ['p22']);
+  assert.deepEqual(partTopics('lithography', { name: '减振基座' }), []);
+});
