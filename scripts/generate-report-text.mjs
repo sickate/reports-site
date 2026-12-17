@@ -69,7 +69,25 @@ try {
     let body = '';
     let coverage = 'rendered-initial-view-and-existing-data';
     let failure = null;
-    if (report.slug === '2026-12-chip-fab') {
+    if (report.slug === '2026-12-compute-atlas') {
+      const { projects, snapshots, included } = await vite.ssrLoadModule('/src/reports/' + report.slug + '/data.js');
+      const research = await vite.ssrLoadModule('/src/reports/' + report.slug + '/Research.jsx');
+      coverage = 'project-stages-and-research';
+      const sections = ['北京时间 2026 年 12 月 17 日公开样本。只汇总明确披露的 IT 负载。未来情景假设已投运设施持续运营，按期交付。'];
+      for (const year of snapshots) {
+        const rows = projects.filter(p => included(p, year));
+        const it = rows.filter(p => p.metric === 'IT负载' && p.unit === 'MW' && Number.isFinite(p.value));
+        sections.push((year === snapshots[0] ? '今日' : year + ' 年末') + ' · ' + rows.length + ' 条记录，' + it.length + ' 条可比，合计 ' + it.reduce((sum, p) => sum + p.value, 0) + ' MW');
+      }
+      for (const p of projects) {
+        sections.push('## ' + p.site + ' · ' + p.phase,
+          [p.location, p.status, p.metric, p.value == null ? '未披露' : p.value + ' ' + p.unit, p.window].join(' · '),
+          '业主或开发方 ' + p.owner + ' · 运营方 ' + p.operator + ' · 客户 ' + p.tenant,
+          p.funding, p.notes, p.sources.map(s => '[' + s.title + ' · ' + s.date + '](' + s.url + ')').join(' · '));
+      }
+      sections.push(textFromHtml(renderToStaticMarkup(React.createElement(research.default))));
+      body = sections.join('\n\n');
+    } else if (report.slug === '2026-12-chip-fab') {
       const load = file => vite.ssrLoadModule('/src/reports/' + report.slug + '/' + file);
       const { catalogSources } = await load('catalog.js');
       const { machines: stages } = await load('atlas.js');

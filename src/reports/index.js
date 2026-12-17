@@ -6,6 +6,16 @@
 
 export const reports = [
   {
+    slug: '2026-12-compute-atlas',
+    title: '全球 AI 算力地图',
+    description: '切换今日、2027 和 2028 年末，追踪公开披露的算力项目、IT 负载、建设进度、承租方与资金来源。',
+    date: '2026-12-17',
+    type: 'visualization',
+    category: 'viz',
+    tags: ['AI', '算力', '数据中心', '地图', '融资'],
+    component: () => import('./2026-12-compute-atlas/index.jsx'),
+  },
+  {
     slug: '2026-12-chip-fab',
     title: '从硅到芯片 · 3D 半导体制造图谱',
     description: '从石英岩到封装芯片，沿 12 个真实厂址与矿区拆解设备。对照 57 个细分领域的国内进展、国际水平与高端缺口，查看 77 家国产企业的产品和财报。',
