@@ -1,0 +1,65 @@
+{
+  "SOX": {
+    "name": "PHLX Semiconductor Sector Index",
+    "kind": "指数",
+    "unit": "点",
+    "source": "https://indexes.nasdaq.com/Index/Overview/sox",
+    "adjustment": "价格回报指数（不含成分股股息再投资）；该条目暂未载入数值。",
+    "gap": "截至 2026-12-20，未找到明确允许在公开网站再分发 SOX 每日收盘点位的许可数据源；Nasdaq 指数数据展示/再分发需单独核实许可。",
+    "data": []
+  },
+  "SMH": {
+    "name": "VanEck Semiconductor ETF",
+    "kind": "ETF",
+    "unit": "USD",
+    "source": "https://www.nasdaq.com/market-activity/etf/smh/historical",
+    "adjustment": "拟使用拆股调整后的每日收盘价，不作现金分红再投资调整；当前无已授权数据。",
+    "gap": "截至 2026-12-20，未找到明确允许公开再分发该 ETF 每日收盘价的许可数据源。",
+    "data": []
+  },
+  "MU": {
+    "name": "Micron Technology",
+    "kind": "股票",
+    "unit": "USD",
+    "source": "https://www.nasdaq.com/market-activity/stocks/mu/historical",
+    "adjustment": "拟使用拆股调整后的每日收盘价，不作现金分红再投资调整；当前无已授权数据。",
+    "gap": "截至 2026-12-20，未找到明确允许公开再分发该股票每日收盘价的许可数据源。",
+    "data": []
+  },
+  "NVDA": {
+    "name": "NVIDIA",
+    "kind": "股票",
+    "unit": "USD",
+    "source": "https://www.nasdaq.com/market-activity/stocks/nvda/historical",
+    "adjustment": "拟使用拆股调整后的每日收盘价，不作现金分红再投资调整；当前无已授权数据。",
+    "gap": "截至 2026-12-20，未找到明确允许公开再分发该股票每日收盘价的许可数据源。",
+    "data": []
+  },
+  "SNDK": {
+    "name": "Sandisk Corporation",
+    "kind": "股票",
+    "unit": "USD",
+    "source": "https://www.nasdaq.com/market-activity/stocks/sndk/historical",
+    "adjustment": "仅记录 Sandisk 独立上市后 SNDK 自身拆股调整收盘价，不拼接前身 SanDisk/WDC 历史，不作现金分红再投资调整；当前无已授权数据。",
+    "gap": "SNDK 仅自 2025-02-24 起作为独立上市证券交易；截至 2026-12-20，未找到明确允许公开再分发该期间每日收盘价的许可数据源。",
+    "data": []
+  },
+  "ASML": {
+    "name": "ASML Holding N.V. (US-listed ADR)",
+    "kind": "股票",
+    "unit": "USD",
+    "source": "https://www.nasdaq.com/market-activity/stocks/asml/historical",
+    "adjustment": "拟使用美国上市 ADR 拆股调整后的每日收盘价，不作现金分红再投资调整；当前无已授权数据。",
+    "gap": "截至 2026-12-20，未找到明确允许公开再分发该股票每日收盘价的许可数据源。",
+    "data": []
+  },
+  "LITE": {
+    "name": "Lumentum Holdings",
+    "kind": "股票",
+    "unit": "USD",
+    "source": "https://www.nasdaq.com/market-activity/stocks/lite/historical",
+    "adjustment": "拟使用拆股调整后的每日收盘价，不作现金分红再投资调整；当前无已授权数据。",
+    "gap": "截至 2026-12-20，未找到明确允许公开再分发该股票每日收盘价的许可数据源。",
+    "data": []
+  }
+}

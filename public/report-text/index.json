@@ -2,6 +2,25 @@
   "schemaVersion": 1,
   "reports": [
     {
+      "slug": "2026-12-ai-milestones",
+      "title": "AI 能力里程碑",
+      "description": "从 ChatGPT 开始，沿时间轴看中美 AI 能做什么、如何验证、何时可用。",
+      "date": "2026-12-20",
+      "tags": [
+        "AI",
+        "人工智能",
+        "中美",
+        "时间线",
+        "模型"
+      ],
+      "category": "viz",
+      "url": "https://reports.instap.net/reports/2026-12-ai-milestones",
+      "textPath": "/report-text/2026-12-ai-milestones.md",
+      "coverage": "rendered-initial-view-and-existing-data",
+      "dataPaths": [],
+      "textLength": 45735
+    },
+    {
       "slug": "2026-12-compute-atlas",
       "title": "全球 AI 算力地图",
       "description": "切换今日、2027 和 2028 年末，追踪公开披露的算力项目、IT 负载、建设进度、承租方与资金来源。",
