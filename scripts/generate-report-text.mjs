@@ -43,7 +43,7 @@ try {
       seen.add(file);
       let source;
       try { source = await readFile(file, 'utf8'); } catch { return; }
-      if (/\.(js|json|md|csv|tsv)$/.test(file) && file !== path.join(root, 'src/reports/index.js')) authoredData.add(file);
+      if (/\.(js|json|md|csv|tsv)$/.test(file) && file !== path.join(root, 'src/reports/index.js') && !(report.slug === '2026-12-ai-milestones' && path.basename(file) === 'marketMath.js')) authoredData.add(file);
       for (const m of source.matchAll(/(?:from\s*|import\s*\(|import\s*)['"](\.[^'"]+)['"]/g)) {
         const base = path.resolve(path.dirname(file), m[1]);
         for (const suffix of ['', '.js', '.jsx', '/index.js', '/index.jsx']) {
@@ -215,7 +215,8 @@ try {
     if (await readFile(path.join(publicRoot, 'data/company-financials.jsonl'), 'utf8').then(text => text.includes(report.slug))) assets.push(path.join(publicRoot, 'data/company-financials.jsonl'));
     assets = [...new Set(assets)].sort();
     const dataPaths = assets.map(file => '/' + path.relative(publicRoot, file));
-    const text = `# ${report.title}\n\nReport: https://reports.instap.net/reports/${report.slug}\nDate: ${report.date}\nCoverage: ${coverage}\n\n${report.description}\n\n${failure || ''}\n\n${body}\n\n## Existing data files\n\n${dataPaths.map(p => `- https://reports.instap.net${p}`).join('\n')}\n`;
+    const rawText = `# ${report.title}\n\nReport: https://reports.instap.net/reports/${report.slug}\nDate: ${report.date}\nCoverage: ${coverage}\n\n${report.description}\n\n${failure || ''}\n\n${body}\n\n## Existing data files\n\n${dataPaths.map(p => `- https://reports.instap.net${p}`).join('\n')}\n`;
+    const text = report.slug === '2026-12-ai-milestones' ? rawText.replace(/[ \t]+$/gm, '').replace(/\n*$/, '\n') : rawText;
     await writeFile(path.join(out, report.slug + '.md'), text);
     catalog.push({ slug: report.slug, title: report.title, description: report.description, date: report.date, tags: report.tags, category: report.category, url: `https://reports.instap.net/reports/${report.slug}`, textPath: `/report-text/${report.slug}.md`, coverage, dataPaths, textLength: text.length });
   }
