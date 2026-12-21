@@ -1,56 +1,128 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import usEvents from './us.json';
-import cnEvents from './cn.json';
-import Market from './Market.jsx';
-import './timeline.css';
+import { useEffect, useMemo, useRef, useState } from "react";
+import usEvents from "./us.json";
+import cnEvents from "./cn.json";
+import arr from "./arr.json";
+import Market from "./Market.jsx";
+import Brush from "./Brush.jsx";
+import "./timeline.css";
 
-const EVENTS = [...usEvents, ...cnEvents].sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
+const EVENTS = [...usEvents, ...cnEvents].sort(
+  (a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title),
+);
 const YEARS = [2022, 2023, 2024, 2025, 2026];
-const COLORS = { US: '#66d9ef', CN: '#ffc06d' };
-const fmtDate = (date) => date.replaceAll('-', '.');
-
-function datePct(date) {
-  const start = Date.parse('2022-11-30T00:00:00Z');
-  const end = Date.parse('2026-12-20T00:00:00Z');
-  return ((Date.parse(`${date}T00:00:00Z`) - start) / (end - start)) * 100;
-}
+const COLORS = { US: "#66d9ef", CN: "#ffc06d" };
+const MIN_DATE = "2022-11-30";
+const MAX_DATE = "2026-12-20";
+const fmtDate = (date) => date.replaceAll("-", ".");
 
 function scrollBehavior() {
-  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ? "auto"
+    : "smooth";
 }
 
-function EventScore() {
-  const lanes = [
-    { region: 'US', label: '美国', events: usEvents },
-    { region: 'CN', label: '中国', events: cnEvents },
-  ];
-  return <div className="aim-score" role="img" aria-label={`按日期排列的中美 AI 里程碑：美国 ${usEvents.length} 条，中国 ${cnEvents.length} 条；日期从 2022 年 11 月至 2026 年 12 月。`}>
-    <div className="aim-score-years" aria-hidden="true">
-      {YEARS.filter((year) => year !== 2022).map((year) => <span key={year} style={{ left: `${datePct(`${year}-01-01`)}%` }}>{year}</span>)}
-    </div>
-    {lanes.map((lane) => <div className={`aim-score-lane aim-${lane.region.toLowerCase()}`} key={lane.region}>
-      <span className="aim-score-label">{lane.label}</span><div className="aim-score-track">
-        {lane.events.map((event) => <span key={event.id} className="aim-score-tick" style={{ left: `${datePct(event.date)}%` }} />)}
+function AppDisclosure({ issuer }) {
+  const rows = arr
+    .filter((item) => item.company === issuer)
+    .sort(
+      (a, b) =>
+        a.periodStart.localeCompare(b.periodStart) ||
+        a.periodEnd.localeCompare(b.periodEnd) ||
+        a.date.localeCompare(b.date),
+    );
+  return (
+    <details className="aim-arr-details">
+      <summary>
+        {issuer} ARR 披露明细 <span>({rows.length} 条 · 单位：十亿美元)</span>
+      </summary>
+      <div className="aim-arr-table-wrap">
+        <table className="aim-arr-table">
+          <thead>
+            <tr>
+              <th>披露日期</th>
+              <th>口径日期</th>
+              <th>ARR</th>
+              <th>性质与说明</th>
+              <th>来源</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((item, index) => (
+              <tr key={`${item.date}-${item.periodStart}-${index}`}>
+                <td>{item.date}</td>
+                <td>
+                  {item.asOf}
+                  <small>
+                    {item.periodStart === item.periodEnd
+                      ? item.periodStart
+                      : `${item.periodStart} — ${item.periodEnd}`}
+                  </small>
+                </td>
+                <td className="aim-arr-number">
+                  {item.qualifier}
+                  {item.value}B
+                </td>
+                <td>
+                  <span className={`aim-arr-kind ${item.kind}`}>
+                    {item.kind === "official" ? "公司披露" : "媒体报道"}
+                  </span>
+                  <small>{item.metric}</small>
+                  <small>{item.note}</small>
+                </td>
+                <td>
+                  <a href={item.source} target="_blank" rel="noreferrer">
+                    {item.sourceTitle || "原始来源"} ↗
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-      <span className="aim-score-count">{lane.events.length}</span>
-    </div>)}
-  </div>;
+    </details>
+  );
 }
 
 export default function AiMilestones() {
   const [year, setYear] = useState(null);
-  const [region, setRegion] = useState('ALL');
-  const [company, setCompany] = useState('ALL');
-  const [kind, setKind] = useState('ALL');
+  const [range, setRange] = useState({ start: MIN_DATE, end: MAX_DATE });
+  const [issuer, setIssuer] = useState("OpenAI");
+  const [region, setRegion] = useState("ALL");
+  const [company, setCompany] = useState("ALL");
+  const [kind, setKind] = useState("ALL");
   const [focusedId, setFocusedId] = useState(null);
+  const focusDestination = useRef("row");
   const firstResult = useRef(null);
+  const marketRef = useRef(null);
   const focused = EVENTS.find((event) => event.id === focusedId) || null;
-  const start = year ? (year === 2022 ? '2022-11-30' : `${year}-01-01`) : '2022-11-30';
-  const end = year ? (year === 2026 ? '2026-12-20' : `${year}-12-31`) : '2026-12-20';
+  const { start, end } = range;
 
-  const companies = useMemo(() => [...new Set(EVENTS.map((event) => event.company))].sort((a, b) => a.localeCompare(b, 'zh-CN')), []);
-  const types = useMemo(() => [...new Set(EVENTS.map((event) => event.type))].sort((a, b) => a.localeCompare(b, 'zh-CN')), []);
-  const events = useMemo(() => EVENTS.filter((event) => event.date >= start && event.date <= end && (region === 'ALL' || event.region === region) && (company === 'ALL' || event.company === company) && (kind === 'ALL' || event.type === kind)), [start, end, region, company, kind]);
+  const companies = useMemo(
+    () =>
+      [...new Set(EVENTS.map((event) => event.company))].sort((a, b) =>
+        a.localeCompare(b, "zh-CN"),
+      ),
+    [],
+  );
+  const types = useMemo(
+    () =>
+      [...new Set(EVENTS.map((event) => event.type))].sort((a, b) =>
+        a.localeCompare(b, "zh-CN"),
+      ),
+    [],
+  );
+  const events = useMemo(
+    () =>
+      EVENTS.filter(
+        (event) =>
+          event.date >= start &&
+          event.date <= end &&
+          (region === "ALL" || event.region === region) &&
+          (company === "ALL" || event.company === company) &&
+          (kind === "ALL" || event.type === kind),
+      ),
+    [start, end, region, company, kind],
+  );
 
   useEffect(() => {
     const fromHash = window.location.hash.slice(1);
@@ -59,72 +131,316 @@ export default function AiMilestones() {
 
   useEffect(() => {
     if (!focusedId) return;
-    const event = EVENTS.find((item) => item.id === focusedId);
-    if (!event) return;
-    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${focusedId}`);
-    requestAnimationFrame(() => document.getElementById(`aim-${focusedId}`)?.scrollIntoView({ behavior: scrollBehavior(), block: 'center' }));
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}${window.location.search}#${focusedId}`,
+    );
+    const destination =
+      focusDestination.current === "chart"
+        ? marketRef.current
+        : document.getElementById(`aim-${focusedId}`);
+    requestAnimationFrame(() =>
+      destination?.scrollIntoView({
+        behavior: scrollBehavior(),
+        block: "start",
+      }),
+    );
   }, [focusedId]);
 
-  const clearHash = () => window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
-  const focus = (event) => setFocusedId((current) => {
-    if (current === event.id) { clearHash(); return null; }
-    return event.id;
-  });
-  const changeFilter = (setter, value) => { setter(value); setFocusedId(null); clearHash(); };
-  const clear = () => { setYear(null); setRegion('ALL'); setCompany('ALL'); setKind('ALL'); setFocusedId(null); clearHash(); firstResult.current?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' }); };
-  const chooseYear = (nextYear) => { changeFilter(setYear, nextYear); requestAnimationFrame(() => firstResult.current?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })); };
+  const clearHash = () =>
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}${window.location.search}`,
+    );
+  const focusEvent = (event, destination) => {
+    focusDestination.current = destination;
+    if (focusedId === event.id) {
+      const node =
+        destination === "chart"
+          ? marketRef.current
+          : document.getElementById(`aim-${event.id}`);
+      requestAnimationFrame(() =>
+        node?.scrollIntoView({ behavior: scrollBehavior(), block: "start" }),
+      );
+      return;
+    }
+    setFocusedId(event.id);
+  };
+  const focusFromChart = (event) => {
+    if (region !== "ALL" && region !== event.region) setRegion("ALL");
+    if (company !== "ALL" && company !== event.company) setCompany("ALL");
+    if (kind !== "ALL" && kind !== event.type) setKind("ALL");
+    focusEvent(event, "row");
+  };
+  const focusFromTable = (event) => focusEvent(event, "chart");
+  const changeFilter = (setter, value) => {
+    setter(value);
+    setFocusedId(null);
+    clearHash();
+  };
+  const clear = () => {
+    setYear(null);
+    setRange({ start: MIN_DATE, end: MAX_DATE });
+    setRegion("ALL");
+    setCompany("ALL");
+    setKind("ALL");
+    setFocusedId(null);
+    clearHash();
+    firstResult.current?.scrollIntoView({
+      behavior: scrollBehavior(),
+      block: "start",
+    });
+  };
+  const chooseYear = (nextYear) => {
+    setYear(nextYear);
+    const next = nextYear
+      ? {
+          start: nextYear === 2022 ? MIN_DATE : `${nextYear}-01-01`,
+          end: nextYear === 2026 ? MAX_DATE : `${nextYear}-12-31`,
+        }
+      : { start: MIN_DATE, end: MAX_DATE };
+    setRange(next);
+    if (focused && (focused.date < next.start || focused.date > next.end)) {
+      setFocusedId(null);
+      clearHash();
+    }
+  };
+  const changeRange = (nextStart, nextEnd) => {
+    setYear(null);
+    setRange({ start: nextStart, end: nextEnd });
+    if (focused && (focused.date < nextStart || focused.date > nextEnd)) {
+      setFocusedId(null);
+      clearHash();
+    }
+  };
+  const chartEvents = EVENTS.filter(
+    (event) =>
+      event.date >= start && event.date <= end && event.company === issuer,
+  );
+  const fullRange = start === MIN_DATE && end === MAX_DATE;
 
-  return <div className="aim-report" id="aim-top">
-    <header className="aim-hero">
-      <div className="aim-hero-inner">
-        <div className="aim-hero-copy">
-          <div className="aim-kicker"><span>研究档案</span><span className="aim-kicker-line"/>2022.11.30 — 2026.12.20</div>
-          <h1>AI 能力里程碑</h1>
-          <p>从 ChatGPT 开始，沿时间轴看中美 AI 能做什么、如何验证、何时可用。</p>
+  return (
+    <div className="aim-report" id="aim-top">
+      <header className="aim-masthead">
+        <div className="aim-kicker">
+          研究档案 <span aria-hidden="true">/</span> 2022.11.30 — 2026.12.20
         </div>
-        <EventScore/>
-      </div>
-    </header>
+        <div className="aim-masthead-line">
+          <h1>AI 能力里程碑</h1>
+          <p>
+            按日期追踪中美 AI 能力与证据，并对照 OpenAI / Anthropic ARR 披露。
+          </p>
+        </div>
+      </header>
 
-    <section className="aim-workspace" aria-label="AI 能力里程碑与市场数据">
-      <aside className="aim-market"><Market start={start} end={end} focused={focused}/></aside>
-      <section className="aim-timeline-area" aria-label="时间线">
-        <nav className="aim-yearbar" aria-label="按年份筛选">
-          <span className="aim-year-label">年份</span>
-          <button aria-pressed={!year} className={!year ? 'active' : ''} onClick={() => chooseYear(null)}>全部</button>
-          {YEARS.map((value) => <button aria-pressed={year === value} key={value} className={year === value ? 'active' : ''} onClick={() => chooseYear(value)}>{value}</button>)}
-        </nav>
+      <section className="aim-dashboard" aria-label="AI 公司 ARR 与市场行情">
+        <div className="aim-dashboard-controls">
+          <div className="aim-issuers" role="group" aria-label="选择 ARR 公司">
+            {["OpenAI", "Anthropic"].map((value) => (
+              <button
+                key={value}
+                type="button"
+                className={issuer === value ? "active" : ""}
+                aria-pressed={issuer === value}
+                onClick={() => setIssuer(value)}
+              >
+                {value}
+              </button>
+            ))}
+          </div>
+          <nav className="aim-yearbar" aria-label="按年份选择区间">
+            <button
+              aria-pressed={fullRange}
+              className={fullRange ? "active" : ""}
+              onClick={() => chooseYear(null)}
+            >
+              全部
+            </button>
+            {YEARS.map((value) => (
+              <button
+                aria-pressed={year === value}
+                key={value}
+                className={year === value ? "active" : ""}
+                onClick={() => chooseYear(value)}
+              >
+                {value}
+              </button>
+            ))}
+          </nav>
+          <output
+            className="aim-window-range"
+            data-testid="window-range"
+            aria-live="polite"
+          >
+            {start} — {end}
+          </output>
+        </div>
+        <div className="aim-market" ref={marketRef}>
+          <Market
+            start={start}
+            end={end}
+            issuer={issuer}
+            events={chartEvents}
+            focused={focused}
+            onFocus={focusFromChart}
+          >
+            <Brush
+              start={start}
+              end={end}
+              onChange={changeRange}
+              events={EVENTS}
+            />
+            <p className="aim-brush-help">
+              主图叠加公司 ARR
+              披露点、日期范围内的中美事件标记与可选行情；拖动把手或选区可调整日期，按方向键微调。
+            </p>
+            <AppDisclosure issuer={issuer} />
+          </Market>
+        </div>
+        <p className="aim-market-note">
+          市场数据用于同期对照，不表示因果关系。2025.01.20
+          为美国市场休市日；当日 DeepSeek-R1 的发布标在事件表，股票行情不补造。
+        </p>
+      </section>
+
+      <section className="aim-timeline-area" aria-label="AI 能力里程碑事件">
+        <div className="aim-timeline-heading" ref={firstResult}>
+          <div>
+            <span className="aim-section-kicker">
+              事件档案 · {events.length} / {EVENTS.length}
+            </span>
+            <h2>能力与证据</h2>
+          </div>
+          <p>选择图表标记可定位记录；选择记录可返回图表查看日期位置。</p>
+        </div>
         <div className="aim-controls">
           <div className="aim-regions" role="group" aria-label="地区">
-            {[['ALL', '全部地区'], ['US', '美国'], ['CN', '中国']].map(([value, label]) => <button aria-pressed={region === value} key={value} className={region === value ? 'active' : ''} onClick={() => changeFilter(setRegion, value)}>{label}</button>)}
+            {[
+              ["ALL", "全部地区"],
+              ["US", "美国"],
+              ["CN", "中国"],
+            ].map(([value, label]) => (
+              <button
+                aria-pressed={region === value}
+                key={value}
+                className={region === value ? "active" : ""}
+                onClick={() => changeFilter(setRegion, value)}
+              >
+                {label}
+              </button>
+            ))}
           </div>
-          <label>公司<select value={company} onChange={(event) => changeFilter(setCompany, event.target.value)}><option value="ALL">全部公司</option>{companies.map((value) => <option key={value}>{value}</option>)}</select></label>
-          <label>类型<select value={kind} onChange={(event) => changeFilter(setKind, event.target.value)}><option value="ALL">全部类型</option>{types.map((value) => <option key={value}>{value}</option>)}</select></label>
-          <div className="aim-result-count" aria-live="polite">{events.length} / {EVENTS.length} 条</div>
-          <button className="aim-reset" onClick={clear}>重置</button>
+          <label>
+            公司
+            <select
+              value={company}
+              onChange={(event) => changeFilter(setCompany, event.target.value)}
+            >
+              <option value="ALL">全部公司</option>
+              {companies.map((value) => (
+                <option key={value}>{value}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            类型
+            <select
+              value={kind}
+              onChange={(event) => changeFilter(setKind, event.target.value)}
+            >
+              <option value="ALL">全部类型</option>
+              {types.map((value) => (
+                <option key={value}>{value}</option>
+              ))}
+            </select>
+          </label>
+          <span className="aim-result-count" aria-live="polite">
+            {events.length} 条记录
+          </span>
+          <button className="aim-reset" onClick={clear}>
+            重置
+          </button>
         </div>
-        <div className="aim-list-head" ref={firstResult}><span>日期</span><span>里程碑 / 证据</span></div>
-        {events.length ? <ol className="aim-list">
-          {events.map((event, index) => {
-            const yearDivider = index === 0 || events[index - 1].date.slice(0, 4) !== event.date.slice(0, 4);
-            return <li key={event.id}>
-              {yearDivider && <div className="aim-year-divider"><span>{event.date.slice(0, 4)}</span></div>}
-              <article id={`aim-${event.id}`} className={`aim-event ${focusedId === event.id ? 'is-focused' : ''}`} style={{ '--aim-region': COLORS[event.region] }}>
-                <div className="aim-date"><a href={`#${event.id}`} onClick={(e) => { e.preventDefault(); focus(event); }}>{fmtDate(event.date)}</a><span className="aim-node" aria-hidden="true"/></div>
-                <div className="aim-event-body">
-                  <div className="aim-event-meta"><span className="aim-region-name">{event.region === 'US' ? '美国' : '中国'}</span><span>{event.company}</span><span className="aim-tag">{event.type}</span></div>
-                  <h2><a href={`#${event.id}`} onClick={(e) => { e.preventDefault(); focus(event); }}>{event.title}</a></h2>
-                  <p className="aim-change">{event.change}</p>
-                  <p className="aim-status"><b>可用状态</b>{event.status}</p>
-                  <p className="aim-evidence"><b>证据与边界</b>{event.evidence}</p>
-                  <a className="aim-source" href={event.source} target="_blank" rel="noreferrer">{event.sourceTitle || '原始来源'} <span aria-hidden="true">↗</span></a>
-                </div>
-              </article>
-            </li>;
-          })}
-        </ol> : <div className="aim-empty"><span>没有符合条件的记录</span><button onClick={clear}>清除筛选条件 →</button></div>}
-        <footer className="aim-footnote">共整理 {EVENTS.length} 条里程碑。日期采用公开发布或产品开放日期；研究预览、演示与普遍可用分别标注。请查看每条记录的原始来源及证据边界。</footer>
+        {events.length ? (
+          <div className="aim-table-wrap">
+            <table className="aim-event-table">
+              <thead>
+                <tr>
+                  <th>日期</th>
+                  <th>地区 / 公司 / 类型</th>
+                  <th>里程碑与能力变化</th>
+                  <th>证据与状态</th>
+                </tr>
+              </thead>
+              <tbody>
+                {events.map((event) => (
+                  <tr
+                    id={`aim-${event.id}`}
+                    key={event.id}
+                    className={`aim-event ${focusedId === event.id ? "is-focused" : ""}`}
+                    style={{ "--aim-region": COLORS[event.region] }}
+                  >
+                    <td className="aim-date">
+                      <button
+                        type="button"
+                        onClick={() => focusFromTable(event)}
+                      >
+                        {fmtDate(event.date)}
+                      </button>
+                    </td>
+                    <td className="aim-event-meta">
+                      <span className="aim-region-name">
+                        {event.region === "US" ? "美国" : "中国"}
+                      </span>
+                      <span>{event.company}</span>
+                      <span className="aim-tag">{event.type}</span>
+                    </td>
+                    <td className="aim-event-main">
+                      <button
+                        className="aim-event-title"
+                        type="button"
+                        onClick={() => focusFromTable(event)}
+                      >
+                        {event.title}
+                      </button>
+                      <p className="aim-change">{event.change}</p>
+                    </td>
+                    <td className="aim-event-evidence">
+                      <p>
+                        <b>可用状态</b>
+                        {event.status}
+                      </p>
+                      <p>
+                        <b>证据与边界</b>
+                        {event.evidence}
+                      </p>
+                      <a
+                        className="aim-source"
+                        href={event.source}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {event.sourceTitle || "原始来源"} ↗
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className="aim-empty">
+            <span>没有符合条件的记录</span>
+            <button onClick={clear}>清除筛选条件 →</button>
+          </div>
+        )}
+        <footer className="aim-footnote">
+          共整理 {EVENTS.length}{" "}
+          条里程碑。日期采用公开发布或产品开放日期；研究预览、演示与普遍可用分别标注。请查看每条记录的原始来源及证据边界。
+        </footer>
       </section>
-    </section>
-  </div>;
+    </div>
+  );
 }

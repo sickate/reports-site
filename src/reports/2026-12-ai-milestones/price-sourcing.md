@@ -2,7 +2,8 @@
 
 As checked on 2026-12-20, this folder contains no close prices. An empty `data`
 array is deliberate: I did not find a dataset with both the requested coverage
-and terms explicitly permitting public redistribution of these prices.
+and terms explicitly permitting public redistribution of these prices. BUG and
+IGV are included as additional comparison instruments, also with empty data.
 
 ## What was checked
 
@@ -40,15 +41,29 @@ not evidence that the underlying series can be copied into this public site.
 | ASML | <https://www.nasdaq.com/market-activity/stocks/asml/historical> | U.S.-listed ASML ADR, USD quotation. |
 | LITE | <https://www.nasdaq.com/market-activity/stocks/lite/historical> | Lumentum Holdings. |
 
-TradingView offers free branded, embeddable chart widgets; its Advanced Chart
-widget supports adding comparison symbols. This may be a useful view-only
-fallback for individual securities if the requested symbols are available in
-its supported markets. The widget runs on TradingView's service, preserves its
-branding/attribution, and does not provide an API or permission to extract its
-price history into this report's JSON. The platform terms describe market data
-as display-only and restrict copying/redistribution; so this is not a source
-for the custom local comparison dataset. SOX coverage should be checked in the
-symbol selector before relying on it.
+TradingView advertises free widgets that can be embedded on websites; its
+Advanced Chart supports comparison symbols. The symbols checked in TradingView's
+public symbol pages on 2026-12-20 were `NASDAQ:SOX`, `NASDAQ:SMH`, `NASDAQ:MU`,
+`NASDAQ:NVDA`, `NASDAQ:SNDK`, `NASDAQ:ASML`, `NASDAQ:LITE`, `NASDAQ:BUG`, and
+`CBOE:IGV`. They are candidates for an online, view-only widget, not a local
+history source. TradingView's terms state that platform content and market data
+are licensed for display-only use, restrict data redistribution, and prohibit
+automated extraction. The widget documentation's embed feature does not grant
+permission to copy chart values into `prices.json`; retain TradingView
+attribution and review the current widget and applicable data-provider terms
+before embedding on a public site. These statements describe TradingView's
+terms, not a determination that every third-party data entitlement is covered.
+
+## Yahoo Finance local preview
+
+A separate private local preview was fetched from Yahoo Finance historical data
+using `yfinance`; it is not included in this repository or intended for the
+public site. Yahoo Finance Help says its information must not be redistributed.
+The `yfinance` project says the Yahoo Finance API is intended for personal use
+only and directs users to Yahoo's terms for rights to downloaded data. This
+does not provide public display or redistribution permission, so Yahoo-derived
+values must remain out of the public `prices.json` unless Yahoo and any
+underlying data providers grant the necessary rights in writing.
 
 ## Import a licensed local export
 
@@ -102,4 +117,27 @@ without labeling and applying it consistently.
 - Alpha Vantage terms:
   <https://www.alphavantage.co/terms_of_service/>
 - TradingView official widgets and platform terms:
-  <https://www.tradingview.com/widget/> and <https://www.tradingview.com/policies/>
+  <https://www.tradingview.com/widget/>,
+  <https://www.tradingview.com/widget-docs/widgets/charts/advanced-chart/>,
+  and <https://www.tradingview.com/policies/>
+- TradingView symbol pages checked for widget availability / identity:
+  <https://www.tradingview.com/symbols/NASDAQ-SOX/>,
+  <https://www.tradingview.com/symbols/NASDAQ-SMH/>,
+  <https://www.tradingview.com/symbols/NASDAQ-MU/>,
+  <https://www.tradingview.com/symbols/NASDAQ-NVDA/>,
+  <https://www.tradingview.com/symbols/NASDAQ-SNDK/>,
+  <https://www.tradingview.com/symbols/NASDAQ-ASML/>,
+  <https://www.tradingview.com/symbols/NASDAQ-LITE/>,
+  <https://www.tradingview.com/symbols/NASDAQ-BUG/>, and
+  <https://www.tradingview.com/symbols/CBOE-IGV/>.
+- ETF identity references: Global X BUG <https://www.globalxetfs.com/funds/bug>
+  and iShares IGV
+  <https://www.ishares.com/us/products/239771/ishares-expanded-tech-software-sector-etf>.
+- Yahoo Finance Help, data sources and redistribution notice:
+  <https://help.yahoo.com/kb/SLN2310.html>.
+- Yahoo Terms of Service:
+  <https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html>.
+- Yahoo Developer Network API Terms:
+  <https://legal.yahoo.com/us/en/yahoo/terms/product-atos/apiforydn/index.html>.
+- yfinance project notice on personal use and downloaded-data rights:
+  <https://github.com/ranaroussi/yfinance/blob/main/README.md>.

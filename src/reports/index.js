@@ -8,7 +8,7 @@ export const reports = [
   {
     slug: '2026-12-ai-milestones',
     title: 'AI 能力里程碑',
-    description: '从 ChatGPT 开始，沿时间轴看中美 AI 能做什么、如何验证、何时可用。',
+    description: '以交互时间轴追踪中美 AI 能力、证据与可用状态，并对照 OpenAI 和 Anthropic ARR 披露。',
     date: '2026-12-20',
     type: 'visualization',
     category: 'viz',

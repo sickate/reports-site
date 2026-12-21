@@ -1,5 +1,7 @@
 # Claude Code Guide
 
+For historical and real-time market data in reports, follow the [Icarus source policy in AGENTS.md](AGENTS.md#market-data-source-policy).
+
 AI collaboration guide for the Instap Research Reports project.
 
 ## Project Overview
