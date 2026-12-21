@@ -1,0 +1,262 @@
+.aim-capability-axis {
+  --event-muted: #99aec4;
+  margin: 12px 0 16px;
+  padding: 11px 0 0;
+  border-top: 1px solid #253b50;
+}
+
+.aim-capability-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+}
+
+.aim-capability-head h3 {
+  margin: 0;
+  color: #eaf3fb;
+  font-size: 15px;
+}
+
+.aim-capability-head h3 span,
+.aim-capability-head p,
+.aim-capability-empty {
+  color: var(--event-muted);
+  font-size: 11px;
+  font-weight: normal;
+}
+
+.aim-capability-head h3 span {
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+.aim-capability-head p {
+  margin: 0;
+}
+
+.aim-capability-track {
+  max-width: 100%;
+  margin-top: 9px;
+}
+
+.aim-capability-dates {
+  position: relative;
+  height: 15px;
+  color: var(--event-muted);
+  font: 10px/1.2 ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.aim-capability-dates span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.aim-capability-us {
+  --event-color: var(--aim-us, #66d9ef);
+}
+
+.aim-capability-cn {
+  --event-color: var(--aim-cn, #ffc06d);
+}
+
+.aim-capability-lane {
+  position: relative;
+  height: 49px;
+}
+
+.aim-capability-lane::before {
+  position: absolute;
+  top: 3px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: #394e63;
+  content: "";
+}
+
+.aim-capability-region {
+  position: absolute;
+  top: 14px;
+  right: calc(100% + 8px);
+  color: var(--event-color);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.aim-capability-date-dot {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  transform: translateX(-50%);
+  border: 1px solid #0a1626;
+  border-radius: 50%;
+  background: var(--event-color);
+  pointer-events: none;
+}
+
+.aim-capability-date-dot.is-active {
+  z-index: 2;
+  outline: 1px solid #e8f4ff;
+  outline-offset: 1px;
+}
+
+.aim-capability-marker {
+  display: flex;
+  position: absolute;
+  top: 5px;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: var(--aim-capability-marker-width);
+  height: 44px;
+  padding: 0 5px;
+  transform: translateX(-50%);
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--event-color);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.aim-capability-marker::before {
+  position: absolute;
+  top: 1px;
+  left: 50%;
+  width: 1px;
+  height: 8px;
+  background: var(--event-color);
+  opacity: .8;
+  content: "";
+}
+
+.aim-capability-marker span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aim-capability-marker b {
+  flex-shrink: 0;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: #253748;
+  color: #f0f7ff;
+  font: 10px/1.5 ui-monospace, monospace;
+}
+
+.aim-capability-marker:hover,
+.aim-capability-marker.is-active {
+  border-color: var(--event-color);
+  background: #162a3d;
+}
+
+.aim-capability-marker:focus-visible,
+.aim-capability-options button:focus-visible {
+  z-index: 3;
+  outline: 2px solid #e8f4ff;
+  outline-offset: -2px;
+}
+
+.aim-capability-details {
+  margin-top: 7px;
+}
+
+.aim-capability-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 7px;
+}
+
+.aim-capability-options button {
+  min-height: 44px;
+  padding: 5px 8px;
+  border: 1px solid #324a60;
+  border-radius: 4px;
+  background: #112132;
+  color: #c9daeb;
+  cursor: pointer;
+  font-size: 11px;
+  text-align: left;
+}
+
+.aim-capability-options button[aria-pressed="true"] {
+  border-color: #b7d2ef;
+  background: #223b52;
+  color: #fff;
+}
+
+.aim-capability-options time {
+  display: inline-block;
+  margin-right: 7px;
+  color: #afc5d8;
+  font-variant-numeric: tabular-nums;
+}
+
+.aim-capability-card {
+  padding: 11px 13px;
+  border: 1px solid #2b435a;
+  border-left: 3px solid var(--event-color);
+  border-radius: 5px;
+  background: #102135;
+  overflow-wrap: anywhere;
+}
+
+.aim-capability-card .aim-capability-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 11px;
+  margin: 0 0 4px;
+  color: var(--event-color);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.aim-capability-card h4 {
+  margin: 0 0 5px;
+  color: #f4f8fc;
+  font-size: 15px;
+}
+
+.aim-capability-card p {
+  margin: 0 0 6px;
+  color: #dfebf6;
+  font-size: 13px;
+}
+
+.aim-capability-card .aim-capability-evidence,
+.aim-capability-card a {
+  font-size: 12px;
+}
+
+.aim-capability-card .aim-capability-evidence {
+  color: #a9bed1;
+}
+
+.aim-capability-card a {
+  color: #96dcf3;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .aim-capability-marker {
+    font-size: 10px;
+  }
+
+  .aim-capability-marker:has(b) span {
+    display: none;
+  }
+
+  .aim-capability-region {
+    right: calc(100% + 9px);
+  }
+}

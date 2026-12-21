@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import arr from "./arr.json";
+import EventAxis from "./EventAxis.jsx";
 import "./chart.css";
 
 const DAY = 86400000;
@@ -36,6 +37,8 @@ export default function Chart({
   end,
   issuer,
   events = [],
+  axisEvents = [],
+  onAxisFocus = () => {},
   focused = null,
   onFocus = () => {},
   series = [],
@@ -783,32 +786,18 @@ export default function Chart({
           年化收入披露。
         </p>
       )}
-      {!!eventRows.length && (
-        <div className="aim-event-rail" aria-label="图表区间内里程碑">
-          <span className="aim-rail-label">里程碑</span>
-          {lanes.map(({ event }, i) => (
-            <button
-              key={event.id || `${event.date}-${i}`}
-              type="button"
-              className={focused?.id === event.id ? "is-focused" : ""}
-              onClick={() => onFocus(event)}
-              onMouseEnter={() => setTip("event", event)}
-              onMouseLeave={clearTip}
-              onFocus={() => setTip("event", event)}
-              onBlur={clearTip}
-            >
-              <b>{i + 1}</b>
-              <span>
-                {fmtDate(event.date)} ·{" "}
-                {event.title ||
-                  event.name ||
-                  event.company ||
-                  event.type ||
-                  "事件"}
-              </span>
-            </button>
-          ))}
-        </div>
+      {width > 0 && validRange && (
+        <EventAxis
+          events={axisEvents}
+          focused={inRangeFocused}
+          onFocus={onAxisFocus}
+          left={margin.left}
+          width={plotW}
+          markerWidth={isMobile ? 44 : 96}
+          x={(date) => x(date) - margin.left}
+          ticks={tickYears.map((date) => ({ date, label: tickLabel(date) }))}
+          compact={isMobile}
+        />
       )}
     </section>
   );
