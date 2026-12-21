@@ -74,6 +74,8 @@ export default function Market({
   end,
   issuer,
   events,
+  axisEvents,
+  onAxisFocus,
   focused,
   onFocus,
   children,
@@ -258,6 +260,8 @@ export default function Market({
         end={end}
         issuer={issuer}
         events={events}
+        axisEvents={axisEvents}
+        onAxisFocus={onAxisFocus}
         focused={focused}
         onFocus={onFocus}
         series={market.series}

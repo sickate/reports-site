@@ -136,6 +136,7 @@ export default function AiMilestones() {
       "",
       `${window.location.pathname}${window.location.search}#${focusedId}`,
     );
+    if (focusDestination.current === "axis") return;
     const destination =
       focusDestination.current === "chart"
         ? marketRef.current
@@ -157,6 +158,7 @@ export default function AiMilestones() {
   const focusEvent = (event, destination) => {
     focusDestination.current = destination;
     if (focusedId === event.id) {
+      if (destination === "axis") return;
       const node =
         destination === "chart"
           ? marketRef.current
@@ -283,6 +285,8 @@ export default function AiMilestones() {
             end={end}
             issuer={issuer}
             events={chartEvents}
+            axisEvents={events}
+            onAxisFocus={(event) => focusEvent(event, "axis")}
             focused={focused}
             onFocus={focusFromChart}
           >
@@ -293,15 +297,14 @@ export default function AiMilestones() {
               events={EVENTS}
             />
             <p className="aim-brush-help">
-              主图叠加公司 ARR
-              披露点、日期范围内的中美事件标记与可选行情；拖动把手或选区可调整日期，按方向键微调。
+              拖动下方滑窗的把手或选区可同步调整主图和能力事件轴，按方向键微调。
             </p>
             <AppDisclosure issuer={issuer} />
           </Market>
         </div>
         <p className="aim-market-note">
           市场数据用于同期对照，不表示因果关系。2025.01.20
-          为美国市场休市日；当日 DeepSeek-R1 的发布标在事件表，股票行情不补造。
+          为美国市场休市日；当天仍可查看 DeepSeek-R1 的发布，股票行情不补造。
         </p>
       </section>
 
