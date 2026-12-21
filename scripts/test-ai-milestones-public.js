@@ -23,13 +23,12 @@ async (page) => {
 
   const symbols = page.locator('.market-symbol');
   assert(await symbols.count() === 9, `Expected 9 market symbols, got ${await symbols.count()}`);
-  assert((await page.locator('.market-source-status').innerText()).includes('公开 CSV · 本地无可再分发行情'), 'Public bundle should disclose that no reusable market quotes are packaged');
+  assert((await page.locator('.market-source-status').innerText()).includes('历史行情截至 2026-12-18'), 'Public bundle should disclose the historical snapshot cutoff');
   assert(await count('.aim-chart-svg .aim-stock-candle') === 0, 'Unselected public chart should not render market records');
   assert(await count('.aim-chart-svg .aim-zero-line') === 0, 'Unselected public chart should not render a synthetic zero guide');
   for (const symbol of await symbols.all()) {
     await symbol.click();
-    assert(await count('.aim-chart-svg .aim-stock-candle') === 0, 'Public bundled data unexpectedly rendered market records');
-    assert((await page.locator('.market-chart-note').allInnerTexts()).some((text) => text.includes('暂无行情数据')), 'Empty public series should state that no market data is available');
+    assert(await count('.aim-chart-svg .aim-stock-candle') > 0, 'Public historical series should render without importing CSV');
     await page.locator('.market-reset-selection').click();
   }
 
@@ -100,7 +99,7 @@ async (page) => {
   return {
     origin,
     publicRequestsChecked: publicRequests.length,
-    bundledPublicMarketData: 'none detected across all 9 symbols',
+    bundledPublicMarketData: 'normalized historical OHLC across all 9 symbols',
     csv: { closeOnly: { records: 3, renderedAs: 'line + points', syntheticCandles: false, sourceLabel: true }, ohlc: { records: 2, renderedAs: 'real OHLC candles', tooltip: true } },
     rejectedCsv: ['2025-01-20 US market holiday', 'SNDK before 2025-02-24'],
     mobile: { ...dimensions, yearTicks: xTicks.map((tick) => tick.text), noTickOverlap: true },

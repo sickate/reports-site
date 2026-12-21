@@ -171,3 +171,20 @@ if (privateMarketPath) {
     });
   }
 }
+
+test('all nine public OHLC series are normalized to 100 and end on the same session', async () => {
+  const data = JSON.parse(await readFile(new URL('historical-returns.json', root), 'utf8'));
+  assert.deepEqual(Object.keys(data).sort(), [...symbols].sort());
+  for (const [symbol, item] of Object.entries(data)) {
+    const rows = item.data;
+    assert.equal(rows.length, symbol === 'SNDK' ? 459 : 1017);
+    assert.equal(rows[0][0], symbol === 'SNDK' ? '2025-02-24' : firstDate);
+    assert.equal(rows[0][4], 100);
+    assert.equal(rows.at(-1)[0], '2026-12-18');
+    rows.forEach(([date, open, high, low, close], index) => {
+      assert.ok(isDate(date) && (!index || date > rows[index - 1][0]));
+      assert.ok([open, high, low, close].every((v) => Number.isFinite(v) && v > 0));
+      assert.ok(high >= Math.max(open, close) && low <= Math.min(open, close));
+    });
+  }
+});

@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState, useEffect } from "react";
 import prices from "./prices.json";
+import historicalReturns from "./historical-returns.json";
 import { buildMarket } from "./marketMath.js";
 import Chart from "./Chart.jsx";
 import "./market.css";
@@ -58,11 +59,13 @@ function parseCsv(text) {
   return rows;
 }
 
-function packagedQuote(item) {
+function packagedQuote(symbol) {
+  const snapshot = historicalReturns[symbol];
   return {
-    source: item.source,
-    adjustment: item.adjustment,
-    data: item.data ?? [],
+    unit: "（基准=100）",
+    source: snapshot.source,
+    adjustment: "历史价格归一化（首日收盘=100），不含分红，不是实时报价。",
+    data: snapshot.data,
   };
 }
 
@@ -118,7 +121,7 @@ export default function Market({
             kind: prices[symbol].kind,
             ...(imports[symbol] ??
               localQuotes?.[symbol] ??
-              packagedQuote(prices[symbol])),
+              packagedQuote(symbol)),
           },
         ]),
       ),
@@ -146,7 +149,7 @@ export default function Market({
     : localQuotes &&
         Object.values(localQuotes).some((quote) => quote?.data?.length)
       ? `本机 · ${localSource || "Yahoo Finance"} · 拆股调整，不含分红`
-      : "公开 CSV · 本地无可再分发行情；可导入自有数据";
+      : "历史行情截至 2026-12-18 · 拆股调整，不含分红 · 不含实时价格";
 
   const setSymbol = (symbol) => {
     setError("");
@@ -265,7 +268,7 @@ export default function Market({
       {!selected.length ? (
         <p className="market-empty">
           选择 1–2
-          个标的查看报告区间行情。缺少本地授权数据时，可在下方导入自己的 CSV。
+          个标的查看区间涨跌幅，或在下方导入自己的 CSV。
         </p>
       ) : (
         <>
@@ -279,12 +282,12 @@ export default function Market({
                 ? market.series.every((line) =>
                     line.bars.every((bar) => bar.open != null),
                   )
-                  ? "按周聚合真实 OHLC。"
+                  ? "按周聚合开高低收。"
                   : "按周显示收盘价序列；缺少 OHLC 的周不画开高低。"
                 : market.series.every((line) =>
                       line.bars.every((bar) => bar.open != null),
                     )
-                  ? "按日显示真实 OHLC。"
+                  ? "按日显示开高低收。"
                   : "按日显示收盘价序列；缺少 OHLC 的记录显示为折线。"}{" "}
             基准收盘日：{market.baseDate || "无"}
             ；缺失日期不补齐。行情与事件仅作时间对照，不表示因果关系。
