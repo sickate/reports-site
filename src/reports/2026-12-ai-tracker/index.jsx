@@ -61,7 +61,11 @@ function Explorer({ source, id, end }) {
   const [trends, showTrends] = useState(true)
   const [range, setRange] = useState(null)
   const [picked, pick] = useState(null)
-  const all = source.rows
+  const [bestOnly, setBestOnly] = useState(false)
+  const all = source.rows.map(r => {
+    if (!/^open[ -]?ai(?:$|[ (.-])/i.test(r.vendor) && !/^(?:gpt(?:-|$)|o-series)$/i.test(r.vendor)) return r
+    return {...r, vendor:'OpenAI', family: /^(?:gpt|o[- ]?series|o[1345]|chatgpt)/i.test(r.family) || /^(?:gpt|o[1345])/i.test(r.model) ? 'GPT' : r.family}
+  })
   const options = unique(all.map(protocol))
   const current =
     scope ||
@@ -115,6 +119,7 @@ function Explorer({ source, id, end }) {
     (record && inWindow(record) ? record : visible[0]) ||
     (!range || (start === min && until === max) ? rows[0] : null)
   const reset = () => {
+    setBestOnly(false)
     select([])
     search('')
     setKind('')
@@ -213,11 +218,13 @@ function Explorer({ source, id, end }) {
               <button onClick={reset}>重置</button>
             </div>
             <div className="track-switches">
+              <label><input type="checkbox" disabled={!comparable} checked={bestOnly && comparable}
+                onChange={e=>{setBestOnly(e.target.checked);pick(null)}} /> 每家只看最强</label>
               <label>
                 <input
                   type="checkbox"
-                  disabled={!comparable}
-                  checked={trends && comparable}
+                  disabled={!comparable || bestOnly}
+                  checked={trends && comparable && !bestOnly}
                   onChange={() => showTrends(!trends)}
                 />{' '}
                 平滑趋势
@@ -225,8 +232,8 @@ function Explorer({ source, id, end }) {
               <label>
                 <input
                   type="checkbox"
-                  disabled={!comparable}
-                  checked={line && comparable}
+                  disabled={!comparable || bestOnly}
+                  checked={line && comparable && !bestOnly}
                   onChange={() => toggle(!line)}
                 />{' '}
                 <span style={{ color: '#f8d281' }}>━ 前沿纪录</span>
@@ -271,11 +278,12 @@ function Explorer({ source, id, end }) {
             start={domain.length ? start : null}
             end={domain.length ? until : null}
             group={group}
-            showTrends={trends && comparable}
+            bestOnly={bestOnly && comparable}
+            showTrends={trends && comparable && !bestOnly}
             rows={dated}
             steps={steps}
             color={color}
-            showLine={line && comparable}
+            showLine={line && comparable && !bestOnly}
             onPick={pick}
           />
           {domain.length > 0 && (
@@ -296,7 +304,7 @@ function Explorer({ source, id, end }) {
           <p className="track-caption">
             {pool[0].protocol} · {env[pool[0].environment]} · 按{dates[time]}日绘制，窗口内 {visible.length}{' '}
             条，筛选后共 {rows.length} 条。
-            {comparable && trends && '曲线连接各组同日最高实测值，只有圆点代表实测。'}
+            {comparable && trends && !bestOnly && '曲线连接各组同日最高实测值，只有圆点代表实测。'}
             点击圆点查看出处。
           </p>
           {focus && (
