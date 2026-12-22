@@ -1,0 +1,224 @@
+.track-window {
+  background: #111f32;
+  border: 1px solid #293d54;
+  border-radius: 12px;
+  margin: 0 0 14px;
+  padding: 10px 12px 8px;
+}
+
+.track-window-heading,
+.track-window-title,
+.track-window-presets,
+.track-window-foot,
+.track-window-dates {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.track-window-heading {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.track-window-title {
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 3px;
+}
+
+.track-window-title strong {
+  font-size: 13px;
+  color: #e4ebf6;
+}
+
+.track-window-dates {
+  color: var(--mint, #65e4cc);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.track-window-presets {
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.track-window .track-window-presets button {
+  min-height: 36px;
+  padding: 5px 8px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.track-window-track {
+  position: relative;
+  isolation: isolate;
+  margin: 0 13px;
+  height: 38px;
+  border-radius: 5px;
+  background: #203249;
+  box-shadow: inset 0 0 0 1px #365069;
+}
+
+.track-window-overview,
+.track-window-shade,
+.track-window-selection,
+.track-window-handle {
+  position: absolute;
+  inset-block: 0;
+}
+
+.track-window-overview {
+  pointer-events: none;
+  inset-inline: 0;
+  background: linear-gradient(transparent 48%, #42618050 50%, transparent 52%);
+}
+
+.track-window-overview span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+  opacity: 0.85;
+}
+
+.track-window-shade {
+  pointer-events: none;
+  inset-inline: 0;
+  background: #0e1929a6;
+}
+
+.track-window-shade-start {
+  border-radius: 5px 0 0 5px;
+}
+
+.track-window-shade-end {
+  border-radius: 0 5px 5px 0;
+}
+
+.track-window-selection {
+  background: #65e4cc18;
+  border-block: 1px solid #65e4cc96;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.track-window-selection[aria-disabled='true'] {
+  cursor: default;
+}
+
+.track-window-grip {
+  position: absolute;
+  bottom: -38px;
+  left: 50%;
+  width: 44px;
+  height: 37px;
+  padding-bottom: 19px;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+}
+
+.track-window-grip::after {
+  content: '';
+  width: 17px;
+  height: 4px;
+  border-radius: 3px;
+  background: #6daea8;
+}
+
+.track-window-selection[aria-disabled='true'] .track-window-grip {
+  display: none;
+}
+
+.track-window-selection:hover .track-window-grip::after,
+.track-window-selection:focus-visible .track-window-grip::after {
+  background: var(--mint, #65e4cc);
+}
+
+.track-window-handle {
+  top: -3px;
+  bottom: -3px;
+  z-index: 1;
+  width: 44px;
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+
+.track-window-handle-start {
+  transform: translateX(-100%);
+}
+
+.track-window-handle::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  width: 11px;
+  border: 1px solid #7ae9d4;
+  border-radius: 4px;
+  background: repeating-linear-gradient(90deg, #133d44 0 1px, transparent 1px 3px) center / 5px 12px no-repeat,
+    #68dccc;
+}
+
+.track-window-handle-start::after {
+  right: 0;
+}
+
+.track-window-handle-end::after {
+  left: 0;
+}
+
+.track-window-handle:hover::after,
+.track-window-handle:focus-visible::after {
+  background-color: #b7faed;
+}
+
+.track-window-handle:focus-visible {
+  outline: none;
+}
+
+.track-window-handle:focus-visible::after {
+  outline: 2px solid #e6fff9;
+  outline-offset: 2px;
+}
+
+.track-window-selection:focus-visible {
+  outline: 2px solid #e6fff9;
+  outline-offset: 2px;
+}
+
+.track-window-selection:focus-visible .track-window-grip::after {
+  outline: 1px solid #e6fff9;
+  outline-offset: 2px;
+}
+
+.track-window-selection:active {
+  cursor: grabbing;
+}
+
+.track-window-foot {
+  justify-content: space-between;
+  margin: 11px 1px 0;
+  color: #a0b2ca;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+@media (pointer: coarse) {
+  .track-window .track-window-presets button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .track-window {
+    padding-inline: 8px;
+  }
+
+  .track-window-heading {
+    gap: 4px;
+  }
+}

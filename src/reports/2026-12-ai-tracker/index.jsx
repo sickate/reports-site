@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react'
 import Chart from './Chart'
+import DateWindow from './DateWindow.jsx'
+import { brandColor } from './brands'
 import { change, frontier, number, protocol, unique } from './stats'
 import './tracker.css'
 
@@ -9,8 +11,12 @@ const groups = [
   ['机器人', 'behavior', 'table30', 'libero'],
 ]
 const refreshMode = {
-  aa: '指定模型卡', metr: '归档复查', erdos: '标准预算榜',
-  libero: 'Plus 榜单', behavior: '赛事榜单', table30: '真机榜单',
+  aa: '指定模型卡',
+  metr: '归档复查',
+  erdos: '标准预算榜',
+  libero: 'Plus 榜单',
+  behavior: '赛事榜单',
+  table30: '真机榜单',
 }
 const titles = {
   aa: 'Artificial Analysis Intelligence Index',
@@ -25,17 +31,6 @@ const titles = {
 }
 const env = { digital: '数字任务', real: '真机', sim: '仿真' }
 const kinds = { self: '自报', independent: '独立评测', unknown: '未披露' }
-const palette = [
-  '#52dbbf',
-  '#91aaff',
-  '#ffac82',
-  '#e398e8',
-  '#aad575',
-  '#68c9ff',
-  '#eb859b',
-  '#c4b8ff',
-  '#a3c6c6',
-]
 const local = (t) =>
   t ? new Date(t).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false }) : '暂无'
 const dates = { release: '模型发布', evaluated: '测评', published: '成绩公布', submitted: '提交' }
@@ -51,7 +46,8 @@ const guidance = {
   rsi: '指数越高，模型在限定时间内改进研究代码的表现越好。部分模型使用备用结果，详见设置。',
   behavior: '仿真家庭任务。Q 分数衡量部分进度，完整任务成功率另列。未公开模型名时显示参赛团队。',
   table30: '真机桌面操作。成功率与进度分分列，完整测试和部分任务分开统计。',
-  libero: '仿真操作成功率。原版四套任务与 Plus 扰动测试分别统计，七维平均与按样本汇总分列，汇总方式未核实的记录只展示散点。',
+  libero:
+    '仿真操作成功率。原版四套任务与 Plus 扰动测试分别统计，七维平均与按样本汇总分列，汇总方式未核实的记录只展示散点。',
 }
 
 function Explorer({ source, id, end }) {
@@ -62,6 +58,8 @@ function Explorer({ source, id, end }) {
   const [kind, setKind] = useState('')
   const [query, search] = useState('')
   const [line, toggle] = useState(true)
+  const [trends, showTrends] = useState(true)
+  const [range, setRange] = useState(null)
   const [picked, pick] = useState(null)
   const all = source.rows
   const options = unique(all.map(protocol))
@@ -83,8 +81,13 @@ function Explorer({ source, id, end }) {
       return coverage(b) - coverage(a) || countDates(pool, b) - countDates(pool, a)
     })[0]
   const names = unique(pool.map((r) => r[group]))
-  const swatch = (i) => palette[i] || `hsl(${(i * 137.508) % 360} 65% 72%)`
-  const color = (r) => swatch(names.indexOf(r[group]))
+  const color = (row) => brandColor(row, group)
+  // Keep the overview domain stable while selecting particular series.
+  const domain = pool.map((r) => Date.parse(r[time])).filter((t) => t <= end)
+  const min = domain.length ? Math.min(...domain) : 0
+  const max = domain.length ? Math.max(...domain) : 0
+  const [start, until] = range || [min, max]
+  const inWindow = (r) => Date.parse(r.date) >= start && Date.parse(r.date) <= until
   const rows = pool
     .filter(
       (r) =>
@@ -95,9 +98,10 @@ function Explorer({ source, id, end }) {
     .map((r) => ({ ...r, date: r[time] }))
     .sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.score - a.score)
   const dated = rows.filter((r) => r.date && Date.parse(r.date) <= end)
+  const visible = dated.filter(inWindow)
   const steps = frontier(dated)
   const comparable = !/partial coverage|aggregation unverified/.test(current)
-  const record = comparable ? steps.at(-1) : null
+  const record = comparable ? steps.filter((r) => Date.parse(r.date) <= until).at(-1) : null
   const focus =
     rows.find(
       (r) =>
@@ -108,13 +112,14 @@ function Explorer({ source, id, end }) {
         r.date === picked.date &&
         r.score === picked.score,
     ) ||
-    record ||
-    rows[0]
+    (record && inWindow(record) ? record : visible[0]) ||
+    (!range || (start === min && until === max) ? rows[0] : null)
   const reset = () => {
     select([])
     search('')
     setKind('')
     pick(null)
+    setRange(null)
   }
   return (
     <section className="track-panel">
@@ -155,7 +160,14 @@ function Explorer({ source, id, end }) {
             </label>
             <label>
               时间轴
-              <select value={time} onChange={(e) => setAxis(e.target.value)}>
+              <select
+                value={time}
+                onChange={(e) => {
+                  setAxis(e.target.value)
+                  setRange(null)
+                  pick(null)
+                }}
+              >
                 {Object.entries(dates).map(([k, v]) => (
                   <option key={k} value={k}>
                     {v} ({countDates(pool, k)})
@@ -200,27 +212,38 @@ function Explorer({ source, id, end }) {
               ))}
               <button onClick={reset}>重置</button>
             </div>
-            <label>
-              <input
-                type="checkbox"
-                disabled={!comparable}
-                checked={line && comparable}
-                onChange={() => toggle(!line)}
-              />{' '}
-              <span style={{ color: '#f8d281' }}>━ 前沿纪录</span>
-            </label>
+            <div className="track-switches">
+              <label>
+                <input
+                  type="checkbox"
+                  disabled={!comparable}
+                  checked={trends && comparable}
+                  onChange={() => showTrends(!trends)}
+                />{' '}
+                平滑趋势
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  disabled={!comparable}
+                  checked={line && comparable}
+                  onChange={() => toggle(!line)}
+                />{' '}
+                <span style={{ color: '#f8d281' }}>━ 前沿纪录</span>
+              </label>
+            </div>
           </div>
           <div className="track-keys">
-            {names.map((name, i) => (
+            {names.map((name) => (
               <button
                 key={name}
-                style={{ opacity: !selected.length || selected.includes(name) ? 1 : 0.5 }}
+                style={{ opacity: !selected.length || selected.includes(name) ? 1 : 0.8 }}
                 aria-pressed={selected.includes(name)}
                 onClick={() =>
                   select(selected.includes(name) ? selected.filter((v) => v !== name) : [...selected, name])
                 }
               >
-                <span style={{ color: swatch(i) }}>● </span>
+                <span style={{ color: color(pool.find((r) => r[group] === name)) }}>● </span>
                 {name}
               </button>
             ))}
@@ -232,7 +255,7 @@ function Explorer({ source, id, end }) {
               <small>{record?.model || (comparable ? '缺少日期' : '口径不可比')}</small>
             </div>
             {[90, 180].map((d) => {
-              const delta = comparable && change(steps, end, d)
+              const delta = comparable && change(steps, until, d)
               return (
                 <div key={d}>
                   {d} 日变化<strong>{delta ? '+' + number(delta.diff) : '—'}</strong>
@@ -244,16 +267,37 @@ function Explorer({ source, id, end }) {
             })}
           </div>
           <Chart
-            key={current}
+            key={current + time}
+            start={domain.length ? start : null}
+            end={domain.length ? until : null}
+            group={group}
+            showTrends={trends && comparable}
             rows={dated}
             steps={steps}
             color={color}
             showLine={line && comparable}
             onPick={pick}
           />
-          <p>
-            {pool[0].protocol} · {env[pool[0].environment]} · 按{dates[time]}日绘制 {dated.length} /{' '}
-            {rows.length} 条。点击圆点查看出处。
+          {domain.length > 0 && (
+            <DateWindow
+              key={'window-' + current + time}
+              min={min}
+              max={max}
+              start={start}
+              end={until}
+              rows={dated}
+              color={color}
+              onChange={(value) => {
+                setRange(value)
+                pick(null)
+              }}
+            />
+          )}
+          <p className="track-caption">
+            {pool[0].protocol} · {env[pool[0].environment]} · 按{dates[time]}日绘制，窗口内 {visible.length}{' '}
+            条，筛选后共 {rows.length} 条。
+            {comparable && trends && '曲线连接各组同日最高实测值，只有圆点代表实测。'}
+            点击圆点查看出处。
           </p>
           {focus && (
             <article>
@@ -275,7 +319,7 @@ function Explorer({ source, id, end }) {
             </article>
           )}
           <details>
-            <summary>实测明细与出处 · {rows.length} 条</summary>
+            <summary>全部筛选结果与出处 · {rows.length} 条</summary>
             <div className="track-scroll">
               <table>
                 <thead>
@@ -382,7 +426,12 @@ export default function Tracker() {
           ))}
         </aside>
         {data ? (
-          <Explorer key={id} id={id} source={data.sources[id]} end={Date.parse(data.sources[id].success || data.updated)} />
+          <Explorer
+            key={id}
+            id={id}
+            source={data.sources[id]}
+            end={Date.parse(data.sources[id].success || data.updated)}
+          />
         ) : (
           <p>{data === null ? '读取失败，请刷新重试。' : '正在读取历史成绩…'}</p>
         )}
@@ -390,8 +439,8 @@ export default function Tracker() {
       <section className="track-panel" id="tracker-health">
         <h2>数据与口径</h2>
         <p>
-          每个点代表一次公开成绩。同一协议按所选日期逐日取历史最高值，横线表示纪录保持。变化为截至该源最近成功日与 90
-          或 180 天前的纪录之差，速度按每 30 日折算，百分比以百分点计。缺少基线显示
+          快捷范围以当前协议在所选时间轴上的最新数据日为终点。平滑线只辅助观察，按组连接窗口内相邻日期的最高实测值，不参与统计。金色阶梯沿用窗口前已创下的纪录，横线表示纪录保持。变化为窗口结束日与
+          90 或 180 天前的纪录之差，速度按每 30 日折算，百分比以百分点计。缺少基线显示
           —。模型发布时间轴会把后续评测归到模型发布日。
         </p>
         <p>
@@ -418,7 +467,12 @@ export default function Tracker() {
                       <td>{name}</td>
                       <td>{local(s.success)}</td>
                       <td>{s.rows.length}</td>
-                      <td className={s.error ? 'track-alert' : ''}>{s.error || (Date.now() - Date.parse(s.success) > 36 * 3600000 ? '超过 36 小时未更新' : (refreshMode[k] || '公开数据') + ' · 成功')}</td>
+                      <td className={s.error ? 'track-alert' : ''}>
+                        {s.error ||
+                          (Date.now() - Date.parse(s.success) > 36 * 3600000
+                            ? '超过 36 小时未更新'
+                            : (refreshMode[k] || '公开数据') + ' · 成功')}
+                      </td>
                     </tr>
                   )
                 })}
