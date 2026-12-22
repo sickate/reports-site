@@ -24,7 +24,7 @@ npm run preview
 
 ## Paw 运维
 
-在已登录、时区为 Asia/Shanghai 的 Paw 上运行 bash scripts/tracker/install.sh。脚本将运行环境、数据、日志和 plist 独立保存在用户的 Library/Application Support/InstapReports/ai-tracker 下，向当前 GUI 域注册 08:00 日历任务。系统休眠可能延迟执行。手工注册的服务在退出登录后需要重新载入。远程使用项目已有的 tzhu@maru SSH 授权，单独原子发布 /var/www/reports/scripts/ai-tracker.json。两种站点部署都排除 scripts 目录。每日调用完成后比对线上文件和本地快照。页面在实时文件不可用时退回随站快照。
+在已登录、时区为 Asia/Shanghai 的 Paw 上运行 bash scripts/tracker/install.sh。脚本将运行环境、数据、日志和 plist 独立保存在用户的 Library/Application Support/InstapReports/ai-tracker 下，向当前 GUI 域注册 08:00 日历任务。系统休眠可能延迟执行。通过签名应用的 SMAppService 注册，成功后系统在用户登录时重新加载。若系统提示需要许可，请在登录项设置中核对 Instap Tracker。远程使用项目已有的 tzhu@maru SSH 授权，单独原子发布 /var/www/reports/scripts/ai-tracker.json。两种站点部署都排除 scripts 目录。每日调用完成后比对线上文件和本地快照。页面在实时文件不可用时退回随站快照。
 
 ```sh
 job="gui/$(id -u)/net.instap.reports-ai-tracker"
@@ -33,4 +33,12 @@ launchctl kickstart "$job"
 tail -30 "$HOME/Library/Application Support/InstapReports/ai-tracker/daily.log"
 ```
 
-回退时用 launchctl bootout "$job" 停止任务，核对 previous.json 后用 daily.sh 中的发布步骤单独恢复该快照，站点代码经 revert PR 回退。不要将本机日志、SSH 配置或虚拟环境提交到仓库。
+如果在非桌面会话无法连接 Service Management，可在独立运行目录内使用以下备用调度。它按北京时间触发，休眠后补跑，通过文件锁防止重复启动。它不能在系统重启后自行恢复。只选一种调度模式，切换前先核对 scheduler.pid 对应的进程命令并终止该备用进程。
+
+```sh
+cd "$HOME/Library/Application Support/InstapReports/ai-tracker"
+nohup .venv/bin/python -u scheduler.py --run-now >>scheduler.log 2>&1 </dev/null &
+tail scheduler.log
+```
+
+回退时用 "$HOME/Library/Application Support/InstapReports/ai-tracker/Instap Tracker.app/Contents/MacOS/Tracker" unregister 注销服务，或停止已核实的备用调度进程，核对 previous.json 后用 daily.sh 中的发布步骤单独恢复该快照，站点代码经 revert PR 回退。不要将本机日志、SSH 配置或虚拟环境提交到仓库。

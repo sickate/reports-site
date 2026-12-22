@@ -8,6 +8,10 @@ const groups = [
   ['科研', 'erdos', 'physics', 'rsi'],
   ['机器人', 'behavior', 'table30', 'libero'],
 ]
+const refreshMode = {
+  aa: '指定模型卡', metr: '归档复查', erdos: '标准预算榜',
+  libero: 'Plus 榜单', behavior: '赛事榜单', table30: '真机榜单',
+}
 const titles = {
   aa: 'Artificial Analysis Intelligence Index',
   eci: 'Epoch Capabilities Index',
@@ -41,13 +45,13 @@ const unitName = (u) =>
 const guidance = {
   aa: '模型卡与公开文章中的选录值。不同版本不可直接比较，未接入完整商业榜单。',
   eci: '回溯评分随官方模型重新拟合而变化。各模型的置信区间可在 Epoch 原始数据中查阅。',
-  metr: '50% 与 80% 表示任务成功概率，纵轴为人类完成相应任务所需的分钟数。超过 16 小时的估计可靠性较低。',
+  metr: '官方图表已于 2026 年 9 月停止更新，现每日复查归档。50% 与 80% 表示任务成功概率，纵轴为人类完成相应任务所需的分钟数。超过 16 小时的估计可靠性较低。',
   erdos: '纵轴为 68 题中解出的题数。每题预算、尝试次数及多智能体策略分开统计。',
   physics: '原论文、审计榜与复现实验的任务集合和评分规则可能不同，请先选择协议。',
   rsi: '指数越高，模型在限定时间内改进研究代码的表现越好。部分模型使用备用结果，详见设置。',
   behavior: '仿真家庭任务。Q 分数衡量部分进度，完整任务成功率另列。未公开模型名时显示参赛团队。',
   table30: '真机桌面操作。成功率与进度分分列，完整测试和部分任务分开统计。',
-  libero: '仿真操作成功率。原版四套任务与 Plus 扰动测试分别统计，训练设置见明细。',
+  libero: '仿真操作成功率。原版四套任务与 Plus 扰动测试分别统计，七维平均与按样本汇总分列，汇总方式未核实的记录只展示散点。',
 }
 
 function Explorer({ source, id, end }) {
@@ -92,7 +96,7 @@ function Explorer({ source, id, end }) {
     .sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.score - a.score)
   const dated = rows.filter((r) => r.date && Date.parse(r.date) <= end)
   const steps = frontier(dated)
-  const comparable = !current?.includes('partial coverage')
+  const comparable = !/partial coverage|aggregation unverified/.test(current)
   const record = comparable ? steps.at(-1) : null
   const focus =
     rows.find(
@@ -225,7 +229,7 @@ function Explorer({ source, id, end }) {
             <div>
               前沿纪录 · {unitName(pool[0].unit)}
               <strong>{record ? number(record.score) : '—'}</strong>
-              <small>{record?.model || (comparable ? '缺少日期' : '任务集合不同')}</small>
+              <small>{record?.model || (comparable ? '缺少日期' : '口径不可比')}</small>
             </div>
             {[90, 180].map((d) => {
               const delta = comparable && change(steps, end, d)
@@ -378,7 +382,7 @@ export default function Tracker() {
           ))}
         </aside>
         {data ? (
-          <Explorer key={id} id={id} source={data.sources[id]} end={Date.parse(data.updated)} />
+          <Explorer key={id} id={id} source={data.sources[id]} end={Date.parse(data.sources[id].success || data.updated)} />
         ) : (
           <p>{data === null ? '读取失败，请刷新重试。' : '正在读取历史成绩…'}</p>
         )}
@@ -386,7 +390,7 @@ export default function Tracker() {
       <section className="track-panel" id="tracker-health">
         <h2>数据与口径</h2>
         <p>
-          每个点代表一次公开成绩。同一协议按所选日期逐日取历史最高值，横线表示纪录保持。变化为截至快照日与 90
+          每个点代表一次公开成绩。同一协议按所选日期逐日取历史最高值，横线表示纪录保持。变化为截至该源最近成功日与 90
           或 180 天前的纪录之差，速度按每 30 日折算，百分比以百分点计。缺少基线显示
           —。模型发布时间轴会把后续评测归到模型发布日。
         </p>
@@ -414,7 +418,7 @@ export default function Tracker() {
                       <td>{name}</td>
                       <td>{local(s.success)}</td>
                       <td>{s.rows.length}</td>
-                      <td className={s.error ? 'track-alert' : ''}>{s.error || '成功'}</td>
+                      <td className={s.error ? 'track-alert' : ''}>{s.error || (Date.now() - Date.parse(s.success) > 36 * 3600000 ? '超过 36 小时未更新' : (refreshMode[k] || '公开数据') + ' · 成功')}</td>
                     </tr>
                   )
                 })}

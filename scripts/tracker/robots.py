@@ -375,7 +375,22 @@ def _libero_original_rows():
                              settings='Table 2. ResNet-T, three random seeds.')
 
 
+def _plus_papers():
+    for row in _paper_rows(LIBERO_PLUS_REPORTS, LIBERO_PLUS_PROTOCOL, 'Plus v1'):
+        model = row['model']
+        if model == 'MergeVLA':
+            row['protocol'] = 'LIBERO-Plus · seven-axis macro average · mixed task'
+        elif model == 'SRPO':
+            row['protocol'] = 'LIBERO-Plus · seven-axis macro average · augmented data'
+            row['settings'] = 'Table 2, with augmented data.'
+        elif model == 'AVA-VLA':
+            row['settings'] = 'Table 4, one policy per suite.'
+        elif not ('2611.31126' in row['url'] or '2612.14879' in row['url']):
+            row['protocol'] = 'LIBERO-Plus · aggregation unverified'
+        yield row
+
+
 def libero():
     return [*_paper_rows(LIBERO_REPORTS, LIBERO_CORE_PROTOCOL, 'original'),
-            *_libero_plus_rows(), *_paper_rows(LIBERO_PLUS_REPORTS, LIBERO_PLUS_PROTOCOL, 'Plus v1'),
+            *_libero_plus_rows(), *_plus_papers(),
             *_libero_original_rows()]

@@ -91,5 +91,7 @@ if __name__ == '__main__':
             result = refresh(previous, fetch, None)
             snapshot['sources'][source] = result
             print(now(), source, result['received'], len(result['rows']), result['error'] or 'OK', flush=True)
+        if all(s['error'] for s in snapshot['sources'].values()):
+            sys.exit('All adapters failed. Keeping the last successful snapshot.')
         snapshot['updated'] = now()
         save(args.output, snapshot)

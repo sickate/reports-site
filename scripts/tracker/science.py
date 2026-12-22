@@ -111,6 +111,11 @@ def erdos():
 
 
 def _benchflow_rows(page, release_dates, original_scores):
+    # Only the configurations present in the dated 2 December audit inherit that date.
+    audited = {('Claude Fable 5.2', 'Claude Code'): 33.3, ('Claude Sonnet 5.5', 'Claude Code'): 27.4,
+               ('GPT-6.2 Astra', 'Codex'): 26.8, ('Gemini 4 Neon', 'Antigravity'): 23.2,
+               ('GPT-6.2 Sol', 'Codex'): 21.4, ('Gemini 4 Carbon', 'Antigravity'): 19,
+               ('Muse Wonder Full', 'Muse Code'): 10.1, ('Inkling 2 Small', 'Claude Code'): 3}
     leaderboard = page.select_one('#leaderboard')
     protocol = 'FrontierPhysics v0.1 · BenchFlow audited Pass@1 · 56 tasks × 3 attempts · 10 h'
     rows = []
@@ -129,7 +134,8 @@ def _benchflow_rows(page, release_dates, original_scores):
         source = f'{PHYSICS_PAPER}#A6.T8' if in_paper else f'{PHYSICS_PAGE}#leaderboard'
         rows.append(_score(model, vendor, number, '%', protocol, source,
                            release=release_dates.get(_model_key(model)),
-                           published='2026-11-04' if in_paper else None,
+                           published='2026-11-04' if in_paper else (
+                               '2026-12-02' if audited.get((model, settings)) == number else None),
                            settings=settings, version='0.1'))
     if not rows:
         raise ValueError('BenchFlow did not publish any leaderboard rows')
