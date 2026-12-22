@@ -50,7 +50,7 @@ const guidance = {
     '仿真操作成功率。原版四套任务与 Plus 扰动测试分别统计，七维平均与按样本汇总分列，汇总方式未核实的记录只展示散点。',
 }
 
-function Explorer({ source, id, end }) {
+function Explorer({ source, id, end, choose }) {
   const [scope, setScope] = useState('')
   const [axis, setAxis] = useState('')
   const [group, setGroup] = useState('vendor')
@@ -63,6 +63,7 @@ function Explorer({ source, id, end }) {
   const [picked, pick] = useState(null)
   const [bestOnly, setBestOnly] = useState(false)
   const all = source.rows.map(r => {
+    if (r.vendor.startsWith('DeepSeek,')) return {...r,vendor:'DeepSeek'}
     if (!/^open[ -]?ai(?:$|[ (.-])/i.test(r.vendor) && !/^(?:gpt(?:-|$)|o-series)$/i.test(r.vendor)) return r
     return {...r, vendor:'OpenAI', family: /^(?:gpt|o[- ]?series|o[1345]|chatgpt)/i.test(r.family) || /^(?:gpt|o[1345])/i.test(r.model) ? 'GPT' : r.family}
   })
@@ -135,6 +136,8 @@ function Explorer({ source, id, end }) {
         </small>
       </div>
       <p>{guidance[id]}</p>
+      {id==='eci' && (!all.some(r=>r.model==='MiniMax-M4') || !all.some(r=>r.model.includes('Flash 1214'))) &&
+        <p>ECI 尚未覆盖全部新版本。<button onClick={()=>choose('aa')}>查看 MiniMax M4 与 DeepSeek V4.1 Flash 1214 的 AA 成绩 ↗</button></p>}
       {source.error && (
         <p className="track-alert">
           采集异常（{source.error}） · 上次成功 {local(source.success)}，保留已有记录。
@@ -394,6 +397,21 @@ export default function Tracker() {
       if (!response.ok) throw Error()
       const doc = await response.json()
       if (!Object.keys(titles).every((k) => Array.isArray(doc.sources[k]?.rows))) throw Error()
+      // Dated AA observations are separate from ECI and the full BenchFlow suite.
+      for (const [vendor,model,slug,release,index,physics] of [
+        ['MiniMax','MiniMax-M4','minimax-m4','2026-12-03',43,4.6],
+        ['DeepSeek','DeepSeek V4.1 Flash 1214','deepseek-v4-1-flash','2026-12-14',38,3.1],
+      ]) {
+        for(const target of ['aa','physics']){
+          const aa=target==='aa'
+          const protocol=aa?'Intelligence Index v5.1':'FrontierPhysics · Artificial Analysis v5.1 · 54 tasks'
+          const rows=doc.sources[target].rows
+          if(!rows.some(r=>r.model===model && r.protocol===protocol && r.settings?.toLowerCase()==='max'))
+            rows.push({vendor,model,release,family:vendor,protocol,version:'5.1',score:aa?index:physics,
+              unit:aa?'index points':'%',environment:'digital',kind:'independent',settings:'max',
+              url:'https://artificialanalysis.ai/models/'+slug,attribution:'Artificial Analysis · 2026-12-22'})
+        }
+      }
       return doc
     }
     read('/scripts/ai-tracker.json')
@@ -435,6 +453,7 @@ export default function Tracker() {
         </aside>
         {data ? (
           <Explorer
+            choose={choose}
             key={id}
             id={id}
             source={data.sources[id]}
