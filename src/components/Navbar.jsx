@@ -30,6 +30,9 @@ function Navbar() {
           <Link to="/" className={isHome ? 'active' : ''}>
             Home
           </Link>
+          <Link to="/reports/2026-12-ai-tracker" className={location.pathname === '/reports/2026-12-ai-tracker' ? 'active' : ''}>
+            AI 能力追踪
+          </Link>
           <Link
             to="/#books"
             onClick={handleBooksClick}

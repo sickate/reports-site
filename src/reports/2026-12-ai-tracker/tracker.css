@@ -1,0 +1,230 @@
+.tracker {
+  --mint: #65e4cc;
+  color: #e4ebf6;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.tracker header {
+  margin: 0 0 25px;
+}
+.tracker h1 {
+  font-size: clamp(30px, 4vw, 48px);
+  letter-spacing: -0.04em;
+  line-height: 1.28;
+}
+.tracker h2 {
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.25;
+}
+.tracker header small,
+.tracker h3 {
+  color: var(--mint);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+}
+.tracker small,
+.tracker p,
+.tracker label,
+.tracker th {
+  font-size: 13px;
+  color: #a0b2ca;
+}
+.tracker p {
+  margin: 8px 0;
+}
+.tracker a {
+  color: var(--mint);
+}
+.track-between {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.track-layout {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.track-panel {
+  background: #101c30;
+  border: 1px solid #293951;
+  border-radius: 16px;
+  padding: 24px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tracker button {
+  color: #b6c7dc;
+  padding: 7px 10px;
+  text-align: left;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.tracker button:hover {
+  background: #213752;
+}
+.tracker button[aria-pressed='true'] {
+  color: var(--mint);
+  background: #193b42;
+}
+.tracker aside section {
+  margin-bottom: 22px;
+}
+.tracker h3 {
+  padding: 8px 10px;
+}
+.tracker aside button {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 15px;
+}
+.track-controls {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.2fr;
+  gap: 12px;
+  margin: 22px 0 14px;
+}
+.track-controls label {
+  min-width: 0;
+}
+.track-controls select,
+.track-controls input {
+  display: block;
+  width: 100%;
+  background: #17263d;
+  border: 1px solid #354760;
+  border-radius: 7px;
+  color: #e3edf8;
+  padding: 8px;
+  height: 40px;
+  margin-top: 5px;
+}
+.tracker input {
+  accent-color: var(--mint);
+}
+.track-keys {
+  max-height: 96px;
+  overflow: auto;
+  margin: 8px 0 18px;
+}
+.track-stats {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  border-block: 1px solid #293951;
+  padding: 16px 0;
+  gap: 10px;
+  color: #a0b2ca;
+  font-size: 13px;
+}
+.track-stats strong {
+  display: block;
+  color: #f1f7ff;
+  font-size: clamp(21px, 3vw, 32px);
+  line-height: 1.45;
+}
+.track-stats div:first-child strong {
+  color: var(--mint);
+}
+.track-plot {
+  position: relative;
+  margin-top: 10px;
+}
+.track-plot text {
+  font-size: 11px;
+  fill: #9eb0ca;
+}
+.track-plot circle {
+  cursor: pointer;
+}
+.track-tip {
+  position: absolute;
+  pointer-events: none;
+  padding: 10px;
+  width: min(224px, 100%);
+  background: #243856;
+  border-radius: 8px;
+  font-size: 12px;
+  box-shadow: 0 8px 25px #0005;
+}
+.tracker article {
+  background: #18273e;
+  border-radius: 8px;
+  padding: 14px;
+  margin: 14px 0;
+}
+.tracker article p:last-child {
+  margin-bottom: 0;
+}
+.tracker summary {
+  cursor: pointer;
+  color: var(--mint);
+}
+.track-scroll {
+  overflow: auto;
+  max-height: 450px;
+  margin-top: 14px;
+}
+.tracker table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.tracker td,
+.tracker th {
+  padding: 9px;
+  border-bottom: 1px solid #273851;
+}
+.tracker th {
+  position: sticky;
+  top: 0;
+  background: #17263d;
+}
+#tracker-health {
+  margin-top: 20px;
+  scroll-margin-top: 78px;
+}
+.tracker .track-alert {
+  color: #ffbb83;
+}
+@media (max-width: 950px) {
+  .track-layout {
+    display: block;
+  }
+  .tracker aside section {
+    display: grid;
+    grid-template-columns: 50px repeat(3, minmax(0, 1fr));
+    margin-bottom: 5px;
+    align-items: stretch;
+  }
+  .tracker aside button {
+    font-size: 12px;
+    padding: 6px;
+    overflow-wrap: anywhere;
+  }
+  .tracker h3 {
+    padding: 6px 3px;
+    align-self: center;
+    font-size: 11px;
+  }
+  .tracker aside {
+    margin-bottom: 14px;
+  }
+  .track-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .track-panel {
+    padding: 14px;
+  }
+  .track-stats,
+  .track-stats small {
+    font-size: 11px;
+  }
+}
