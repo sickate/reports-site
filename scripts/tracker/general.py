@@ -381,4 +381,17 @@ def aa():
         for observation in observations
     ]
     records.extend(_aa_model_cards())
+    # Keep a versioned historical observation even if the public card rolls over.
+    from bs4 import BeautifulSoup
+    url = AA_URL + '/models/minimax-m4'
+    score = 43
+    try:
+        page = BeautifulSoup(get(url).content, 'html.parser').get_text(' ', strip=True)
+        match = re.search(r'MiniMax-M4 \(Max\) scores (\d{1,2}) on the Artificial Analysis Intelligence Index', page, re.I)
+        if match and 'Intelligence Index v5.1 incorporates' in page:
+            score = int(match[1])
+    except Exception as exc:
+        import sys
+        print('M4 snapshot fallback:', type(exc).__name__, file=sys.stderr)
+    records.append(_aa_record('5.1', None, url, ('MiniMax-M4', 'MiniMax', '2026-12-03', 'max', score)))
     return records
