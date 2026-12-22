@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useId, useRef, useEffect } from 'react'
 import { number } from './stats'
 import {
   dateTicks,
@@ -35,8 +35,17 @@ export default function Chart({ bestOnly, rows, steps, color, onPick, showLine, 
   const rail = side ? Math.min(256,Math.floor(width*.31)) : 0
   const [highlight,setHighlight] = useState(null)
   const frontier = validRange && showLine ? windowFrontier(steps, start, end) : []
-  const trends = showTrends ? groupDailyMax(points, group) : []
-  const values = [...points.map(({ row }) => row.score), ...frontier.map(({ score }) => score)]
+  const clip = useId().replace(/:/g,'')
+  // Compute tangents on the full series. Only the viewport changes during panning.
+  const trends = validRange && start < end && showTrends
+    ? groupDailyMax(windowPoints(rows,-Infinity,Infinity),group)
+      .filter(s=>s.points[0].time < end && s.points.at(-1).time > start)
+    : []
+  const edges = trends.flatMap(({points:p})=>{
+    const a=p.findLast(q=>q.time<=start), b=p.find(q=>q.time>=end)
+    return [a,b].filter(Boolean).map(q=>q.row.score)
+  })
+  const values = [...edges,...points.map(({ row }) => row.score), ...frontier.map(({ score }) => score)]
   const low = values.length ? Math.min(...values) : 0
   const high = values.length ? Math.max(...values) : 1
   const pad = (high - low) * 0.06 || Math.max(0.01, Math.abs(low) * 0.05)
@@ -116,6 +125,8 @@ export default function Chart({ bestOnly, rows, steps, color, onPick, showLine, 
               {dateLabel(time)}
             </text>
           ))}
+          <defs><clipPath id={clip}><rect x={left} y={0} width={plotWidth} height={260}/></clipPath></defs>
+          <g clipPath={`url(#${clip})`}>
           {trends.map(({ name, points }) => (
             <path
               key={name}
@@ -129,6 +140,7 @@ export default function Chart({ bestOnly, rows, steps, color, onPick, showLine, 
               pointerEvents="none"
             />
           ))}
+          </g>
           {line && (
             <path
               data-series="frontier"
@@ -215,7 +227,7 @@ export default function Chart({ bestOnly, rows, steps, color, onPick, showLine, 
           )}
         </div>
       )}
-      {!points.length && !leaders.length && <p>所选日期范围内暂无实测记录。</p>}
+      {!points.length && !leaders.length && !trends.length && <p>所选日期范围内暂无实测记录。</p>}
     </div>
   )
 }
