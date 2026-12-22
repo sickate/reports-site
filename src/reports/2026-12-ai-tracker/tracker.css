@@ -228,3 +228,41 @@
     font-size: 11px;
   }
 }
+.track-switches {
+  display: flex;
+  gap: 18px;
+}
+.track-switches label {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+}
+.track-switches input {
+  width: 16px;
+  height: 16px;
+}
+.tracker .track-caption {
+  margin: 14px 0;
+  line-height: 1.8;
+}
+@media (max-width: 420px) {
+  .track-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .track-stats > :first-child {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+  }
+  .track-stats strong {
+    white-space: nowrap;
+    font-size: 19px;
+  }
+  .track-window .track-window-presets button {
+    padding-inline: 5px;
+  }
+}

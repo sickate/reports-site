@@ -14,8 +14,8 @@ async (page) => {
     await page.locator('.track-tip').waitFor({ timeout: 3000 })
     await page.locator('.track-keys button').first().click()
     await page.getByRole('button', { name: '按模型族' }).click()
-    await page.locator('.track-panel input[type=checkbox]').click()
-    if (await page.locator('.track-plot path').count()) throw Error('record toggle')
+    await page.getByRole('checkbox', { name: /前沿纪录/ }).click()
+    if (await page.locator('.track-plot [data-series="frontier"]').count()) throw Error('record toggle')
     for (const button of await buttons.all()) {
       await button.click()
       await page.locator('.track-controls').waitFor({ timeout: 3000 })
