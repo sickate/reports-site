@@ -719,3 +719,8 @@
 .model-lab-diagram-caption button { padding: .45rem .6rem; min-height: 44px; border: 1px solid var(--color-border); border-radius: 6px; background: #17253a; color: var(--color-text-primary, #e2e8f0); font: inherit; cursor: pointer; }
 .model-lab-diagram-caption button[aria-pressed="true"] { background: #263d56; border-color: #7fa5c6; }
 .model-lab-provenance { padding: 16px 20px; border-left: 3px solid #60a5fa; background: #1e293b; font-size: 14px; color: #cbd5e1; }
+
+@media (max-width: 550px) {
+  .navbar-brand .brand-text { display: none; }
+  .navbar-links { gap: 14px; font-size: 14px; }
+}

@@ -6,6 +6,16 @@
 
 export const reports = [
   {
+    slug: '2026-12-ai-tracker',
+    title: 'AI 能力追踪',
+    description: '对比综合能力、科学研究与机器人九项基准的历史实测成绩，查看前沿纪录和原始来源。',
+    date: '2026-12-22',
+    type: 'visualization',
+    category: 'viz',
+    tags: ['AI', '基准测试', '机器人', '科研'],
+    component: () => import('./2026-12-ai-tracker/index.jsx'),
+  },
+  {
     slug: '2026-12-ai-milestones',
     title: 'AI 能力里程碑',
     description: '以交互时间轴追踪中美 AI 能力、证据与可用状态，并对照 OpenAI 和 Anthropic ARR 披露。',

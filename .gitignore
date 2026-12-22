@@ -33,3 +33,6 @@ npm-debug.log*
 .playwright-mcp/
 
 tmp/
+
+.venv/
+__pycache__/
