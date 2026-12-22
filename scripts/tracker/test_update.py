@@ -33,6 +33,8 @@ class UpdateTest(unittest.TestCase):
         self.assertNotEqual(groups['SRPO'], groups['MergeVLA'])
         self.assertEqual(groups['DAGR-WAM (FLUX.2 9B)'], LIBERO_PLUS_PROTOCOL)
         self.assertIn('unverified', groups['GO-2'])
+        self.assertEqual(groups['CogACT2'], LIBERO_PLUS_PROTOCOL)
+        self.assertEqual(groups['Qwen-RobotManip-Context'], LIBERO_PLUS_PROTOCOL)
 
     def test_all_failed_preserves_file(self):
         import json

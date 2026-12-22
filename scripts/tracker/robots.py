@@ -385,6 +385,14 @@ def _plus_papers():
             row['settings'] = 'Table 2, with augmented data.'
         elif model == 'AVA-VLA':
             row['settings'] = 'Table 4, one policy per suite.'
+        elif model in ('GO-2', 'RLDX-1'):
+            row['protocol'] = 'LIBERO-Plus · aggregation unverified'
+        elif model == 'Qwen-RobotManip-Context':
+            row['aggregation_url'] = 'https://arxiv.org/html/2612.14879v1#S5.SS2'
+        elif model in ('π0.5', 'Cosmos Policy', 'ABot-M0', 'Qwen-RobotManip', 'CogACT2'):
+            # The seven axis rates reproduce the published overall to one decimal
+            # with weights 1599, 1550, 1537, 1142, 1076, 1601 and 1525.
+            row['aggregation_url'] = 'https://arxiv.org/html/2611.37948v1#A3.T2'
         elif not ('2611.31126' in row['url'] or '2612.14879' in row['url']):
             row['protocol'] = 'LIBERO-Plus · aggregation unverified'
         yield row
