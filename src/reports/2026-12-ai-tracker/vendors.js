@@ -2,12 +2,12 @@
 // "Org, Partner" credit lists, old brand names); every grouping, color and legend uses this.
 const aliases = new Map(
   [
-    ['Google DeepMind', 'google', 'google deepmind', 'google deepmind,google', 'google research'],
+    ['Google DeepMind', 'google', 'google deepmind', 'google deepmind,google', 'google,google deepmind', 'google research'],
     ['Mistral AI', 'mistral', 'mistral ai', 'mistral ai,nvidia'],
     ['Microsoft', 'microsoft', 'microsoft research', 'microsoft research / partners'],
     ['Meta', 'meta', 'meta ai', 'meta fair'],
     ['Moonshot AI', 'moonshot', 'moonshot ai'],
-    ['Z.ai', 'z.ai', 'z.ai (zhipu ai)', 'zhipu ai', 'zhipu'],
+    ['Z.ai', 'z.ai', 'z.ai (zhipu ai)', 'zhipu ai', 'zhipu', 'z.ai (zhipu ai),tsinghua university'],
     ['NVIDIA', 'nvidia', 'nvidia research'],
     ['Alibaba', 'alibaba', 'alibaba qwen', 'alibaba damo academy', 'alibaba cloud', 'qwen'],
     ['Huawei', 'huawei', 'huawei cri eai team', 'huawei noah eai team', 'huawei technologies co.,ltd.'],
