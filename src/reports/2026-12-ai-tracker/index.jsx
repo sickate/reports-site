@@ -4,7 +4,7 @@ import DateWindow from './DateWindow.jsx'
 import { brandColor } from './brands'
 import { canonicalRow } from './vendors.js'
 import { change, frontier, number, protocol, unique } from './stats'
-import Findings from './Findings.jsx'
+import Findings, { findings } from './Findings.jsx'
 import Ladder from './Ladder.jsx'
 import Relay from './Relay.jsx'
 import Horizon from './Horizon.jsx'
@@ -451,9 +451,9 @@ export default function Tracker() {
       </header>
       {found && (
         <>
-          <p className="insight-lead">
+          {findings(found).length > 0 && <p className="insight-lead">
             以下结论均由页面数据在打开时实时计算（截至 {asOf}）：前沿上升多快、中国落后多久、模型能独立完成多长的任务，以及旧基准如何被新基准接替。
-          </p>
+          </p>}
           <Findings insights={found} />
           <Ladder insights={found} asOf={asOf} />
           <Relay insights={found} asOf={asOf} />
