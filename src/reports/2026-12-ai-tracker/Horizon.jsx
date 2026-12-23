@@ -44,6 +44,13 @@ export default function Horizon({ insights, metrRows, asOf }) {
   const fitFrom = Math.max(t0, ms(hz.windowStart || START))
   const fitY = (t) => h(2 ** (fit.intercept + fit.slope * (t / DAY)))
   const lastTh2 = hz.th2.at(-1)
+  const shownTicks = TICKS.filter(([v]) => v <= yMax)
+  const ratios = shownTicks.slice(1).map(([v], k) => Math.round(v / shownTicks[k][0]))
+  const ratioText = ratios.length
+    ? Math.min(...ratios) === Math.max(...ratios)
+      ? `${ratios[0]} 倍`
+      : `${Math.min(...ratios)}–${Math.max(...ratios)} 倍`
+    : null
     const near = hover && pts.reduce((a, r) => (!a || Math.hypot(x(ms(r.release)) - hover.px, y(h(r.score)) - hover.py) < Math.hypot(x(ms(a.release)) - hover.px, y(h(a.score)) - hover.py) ? r : a), null)
   const move = (e) => {
     const box = e.currentTarget.getBoundingClientRect()
@@ -56,7 +63,7 @@ export default function Horizon({ insights, metrRows, asOf }) {
       <h2>自主任务时长</h2>
       <p>
         纵轴（对数）是人类专家完成某项任务所需的时间；模型在这类任务上有 50% 成功率，就记为它的「时长」。
-        每上一格约是 4–8 倍。
+        {ratioText && `刻度按常用时长取值，相邻两条刻度线相差 ${ratioText}。`}
       </p>
       <div className="insight-legend">
         <span><LineKey color={COLOR.th2} />Time Horizon 2（含 95% 区间）</span>

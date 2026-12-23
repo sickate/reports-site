@@ -48,18 +48,33 @@ export function findings(i) {
   const l = i.ladder
   const status = Object.fromEntries((i.benchMeta || []).map((b) => [b.protocol, b.status]))
   const newer = l.uncalibrated.filter((p) => status[p] !== 'historical')
-  if (l.rungs.length)
+  if (l.rungs.length && l.frontier != null) {
+    const rung = (r) => `${r.protocol}（难度 ${fmt(r.edi)}，实测最高 ${fmt(r.best)}%）`
+    const head = l.passed
+      ? `美国前沿 ECI ${fmt(l.frontier)}；实测已过半的最难基准是 ${rung(l.passed)}`
+      : `美国前沿 ECI ${fmt(l.frontier)}；尚无已标定基准实测过半`
+    const predicted = l.predicted.length
+      ? `。按 ECI 推算已越过、但实测尚未过半：${l.predicted.map(rung).join('、')}`
+      : ''
+    const tail = l.next
+      ? `。下一级是 ${l.next.protocol}（${fmt(l.next.edi)}），还差 ${fmt(l.next.edi - l.frontier)} 点。`
+      : l.predicted.length
+        ? `${newer.length ? `；在用的 ${newer.map(short).join('、')} 尚无难度标定` : ''}。`
+        : `，全部 ${l.rungs.length} 个已标定基准都已实测过半${newer.length ? `；在用的 ${newer.map(short).join('、')} 尚无难度标定，是下一批衡量前沿的基准` : '，需要更难的新基准'}。`
     cards.push({
       key: 'ladder',
       label: '难度阶梯',
       value: `${l.passedCount}/${l.rungs.length}`,
-      unit: '已越过',
-      delta: l.next ? `下一级 ${short(l.next.protocol)}` : '已越过全部',
-      text: l.next
-        ? `前沿已越过的最难基准是 ${l.passed ? l.passed.protocol : '—'}（难度 ${l.passed ? fmt(l.passed.edi) : '—'}），下一级是 ${l.next.protocol}（${fmt(l.next.edi)}），还差 ${fmt(l.next.edi - l.frontier)} 点。`
-        : `美国前沿 ECI ${fmt(l.frontier)} 已越过全部 ${l.rungs.length} 个已标定基准，最难的 ${l.passed.protocol}（${fmt(l.passed.edi)}）也已越过${newer.length ? `；在用的 ${newer.map(short).join('、')} 尚无难度标定，是下一批衡量前沿的基准` : '，需要更难的新基准'}。`,
-      source: '难度 = 模型约有 50% 得分时对应的 ECI（Epoch 拟合）',
+      unit: '实测越过',
+      delta: l.predicted.length
+        ? `另 ${l.predicted.length} 个仅按 ECI 推算越过`
+        : l.next
+          ? `下一级 ${short(l.next.protocol)}`
+          : '已越过全部',
+      text: head + predicted + tail,
+      source: '难度 = 模型约有 50% 得分时对应的 ECI（Epoch 拟合）；越过 = 某模型实测最高分 ≥ 50%',
     })
+  }
   return cards
 }
 

@@ -96,7 +96,7 @@ export default function Ladder({ insights, asOf }) {
           {labels.map((l) => (
             <g key={l.protocol}>
               <line x1={width - m.right} x2={width - m.right + 6} y1={y(l.edi)} y2={l.ly} stroke={INK.axis} />
-              <text x={width - m.right + 9} y={l.ly + 4} fontSize={fontSize} fill={l.edi <= insights.ladder.frontier ? INK.secondary : INK.primary}>
+              <text x={width - m.right + 9} y={l.ly + 4} fontSize={fontSize} fill={l.state === 'passed' ? INK.secondary : INK.primary}>
                 {narrow ? short(l.protocol) : `${l.protocol} · ${fmt(l.edi, 0)}`}
               </text>
             </g>
@@ -168,12 +168,13 @@ export default function Ladder({ insights, asOf }) {
             </tbody>
           </table>
           <table>
-            <thead><tr><th>基准</th><th>难度（ECI）</th><th>状态</th><th>美国前沿已越过</th></tr></thead>
+            <thead><tr><th>基准</th><th>难度（ECI）</th><th>状态</th><th>实测最高</th><th>是否越过</th></tr></thead>
             <tbody>
               {[...rungs].reverse().map((r) => (
                 <tr key={r.protocol}>
                   <td>{r.protocol}</td><td>{fmt(r.edi)}</td><td>{r.status === 'historical' ? '历史' : '在用'}</td>
-                  <td>{r.edi <= insights.ladder.frontier ? '是' : '否'}</td>
+                  <td>{r.best == null ? '—' : `${fmt(r.best)}%`}</td>
+                  <td>{{ passed: '是', predicted: 'ECI 已越过，实测未过半', ahead: '否' }[r.state]}</td>
                 </tr>
               ))}
             </tbody>

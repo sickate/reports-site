@@ -135,18 +135,32 @@ export function horizon(metrRows, asOf) {
   }
 }
 
-export function ladder(benchMeta, eciFrontierNow) {
+export const PASS_SCORE = 50
+
+/**
+ * Rungs sorted by difficulty (EDI). A rung is `passed` only when the US frontier ECI is at or
+ * above its EDI *and* some model has actually scored ≥ 50% on it by `asOf`; ECI above EDI
+ * without that observation is `predicted` (the fit says it should be passed, the data does not).
+ */
+export function ladder(benchMeta, eciFrontierNow, benchRows = [], asOf = '9999-12-31') {
+  const frontierNow = Number.isFinite(eciFrontierNow) ? eciFrontierNow : null
   const rungs = benchMeta
     .filter((b) => Number.isFinite(b.edi))
     .sort((a, b) => a.edi - b.edi)
-    .map((b) => ({ protocol: b.protocol, edi: b.edi, chain: b.chain, status: b.status }))
-  const passed = rungs.filter((b) => b.edi <= eciFrontierNow)
+    .map((b) => {
+      const best = frontier(benchRows.filter((r) => r.protocol === b.protocol), asOf).at(-1)?.score ?? null
+      const above = frontierNow != null && b.edi <= frontierNow
+      const state = !above ? 'ahead' : best != null && best >= PASS_SCORE ? 'passed' : 'predicted'
+      return { protocol: b.protocol, edi: b.edi, chain: b.chain, status: b.status, best, state }
+    })
+  const passed = rungs.filter((b) => b.state === 'passed')
   return {
     rungs,
-    frontier: eciFrontierNow,
+    frontier: frontierNow,
     passed: passed.at(-1) || null,
     passedCount: passed.length,
-    next: rungs.find((b) => b.edi > eciFrontierNow) || null,
+    predicted: rungs.filter((b) => b.state === 'predicted'),
+    next: frontierNow == null ? null : rungs.find((b) => b.state === 'ahead') || null,
     uncalibrated: benchMeta.filter((b) => !Number.isFinite(b.edi)).map((b) => b.protocol),
   }
 }
@@ -191,12 +205,22 @@ export const PHYSICS_MAIN = /BenchFlow audited/
 export const LIBERO_SIM = 'LIBERO original · 4-suite success rate'
 export const TABLE30_REAL = 'Table30 V2 · partial coverage · success rate'
 
+/** Problem count stated in a protocol string, e.g. "68 problems" → 68. */
+export const problemCount = (protocol) => {
+  const m = /(\d+)\s*problems/i.exec(protocol || '')
+  return m ? Number(m[1]) : null
+}
+export const SIM_NEAR_FULL = 95 // % success at which a sim benchmark counts as near-saturated
+export const SIM_REAL_GAP = 30 // points between sim and real worth calling out
+
 export function domains(sources, asOf) {
   const gain = frontierGain(sources.eci?.rows || [], asOf)
+  const erdos = best(sources.erdos?.rows || [], asOf, (r) => ERDOS_STANDARD.test(r.protocol))
   return {
     general: gain && { score: gain.now.score, model: gain.now.model, gain: gain.gain, since: gain.since },
     science: {
-      erdos: best(sources.erdos?.rows || [], asOf, (r) => ERDOS_STANDARD.test(r.protocol)),
+      erdos,
+      erdosTotal: problemCount(erdos?.protocol),
       erdosAny: best(sources.erdos?.rows || [], asOf),
       physics: best(sources.physics?.rows || [], asOf, (r) => PHYSICS_MAIN.test(r.protocol)),
     },
@@ -219,7 +243,7 @@ export function insights(data, asOf) {
     gap,
     gain,
     horizon: horizon(s.metr.rows, asOf),
-    ladder: ladder(meta, gain?.now.score ?? -Infinity),
+    ladder: ladder(meta, gain?.now.score ?? null, s.bench?.rows || [], asOf),
     relay: relay(s.bench?.rows || [], meta, asOf),
     domains: domains(s, asOf),
   }

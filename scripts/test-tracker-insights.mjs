@@ -100,7 +100,8 @@ test('ladder picks the hardest benchmark the frontier has passed and the next ru
     { protocol: 'C', edi: 160 },
     { protocol: 'X', edi: null },
   ]
-  const l = ladder(meta, 150)
+  const solved = ['A', 'B', 'C'].map((protocol) => ({ protocol, release: '2025-01-01', score: 80 }))
+  const l = ladder(meta, 150, solved, '2025-12-31')
   assert.deepEqual(
     l.rungs.map((r) => r.protocol),
     ['A', 'B', 'C'],
@@ -108,8 +109,8 @@ test('ladder picks the hardest benchmark the frontier has passed and the next ru
   assert.equal(l.passed.protocol, 'B')
   assert.equal(l.next.protocol, 'C')
   assert.deepEqual(l.uncalibrated, ['X'])
-  assert.equal(ladder(meta, 100).passed, null)
-  assert.equal(ladder(meta, 200).next, null)
+  assert.equal(ladder(meta, 100, solved, '2025-12-31').passed, null)
+  assert.equal(ladder(meta, 200, solved, '2025-12-31').next, null)
 })
 
 test('relay records threshold crossings and the 50→90 interval per chain', () => {
@@ -147,6 +148,7 @@ test('domains summarise science and sim-vs-real robotics', () => {
     '2025-12-31',
   )
   assert.equal(d.science.erdos.score, 9)
+  assert.equal(d.science.erdosTotal, 68) // parsed from the protocol string, not hard-coded
   assert.equal(d.robotics.sim.score, 98)
   assert.equal(d.robotics.real.score, 40)
 })
@@ -164,4 +166,50 @@ test('real snapshot produces sane findings', () => {
   assert.ok(i.ladder.rungs.length >= 5 && i.ladder.passed)
   for (const chain of ['knowledge', 'math', 'abstract_reasoning', 'computer_use', 'coding']) assert.ok(i.relay[chain]?.length)
   assert.ok(i.domains.robotics.sim.score > i.domains.robotics.real.score)
+})
+
+test('ladder: ECI above EDI only counts as passed once the best observed score reaches 50%', () => {
+  const meta = [
+    { protocol: 'Easy', edi: 120 },
+    { protocol: 'Hard', edi: 140 },
+    { protocol: 'Next', edi: 160 },
+  ]
+  const rows = [
+    { protocol: 'Easy', release: '2025-01-01', score: 72 },
+    { protocol: 'Hard', release: '2025-01-01', score: 31 },
+    { protocol: 'Hard', release: '2026-01-01', score: 64 }, // after asOf: ignored
+  ]
+  const l = ladder(meta, 150, rows, '2025-12-31')
+  assert.equal(l.passedCount, 1)
+  assert.equal(l.passed.protocol, 'Easy')
+  assert.deepEqual(
+    l.predicted.map((r) => [r.protocol, r.best]),
+    [['Hard', 31]],
+  )
+  assert.equal(l.next.protocol, 'Next')
+  assert.deepEqual(
+    l.rungs.map((r) => r.state),
+    ['passed', 'predicted', 'ahead'],
+  )
+  // Once a model scores ≥ 50% the rung counts as passed.
+  assert.equal(ladder(meta, 150, rows, '2026-06-01').passed.protocol, 'Hard')
+})
+
+test('ladder has no frontier (so the card is hidden) before any ECI data', () => {
+  const data = JSON.parse(readFileSync(new URL('../public/data/ai-tracker.json', import.meta.url)))
+  const early = insights(data, '1990-01-01')
+  assert.equal(early.ladder.frontier, null)
+  assert.equal(early.ladder.passed, null)
+  assert.equal(early.ladder.passedCount, 0)
+  assert.deepEqual(early.ladder.predicted, [])
+})
+
+test('real snapshot: no rung below 50% observed is reported as passed', () => {
+  const data = JSON.parse(readFileSync(new URL('../public/data/ai-tracker.json', import.meta.url)))
+  const asOf = data.updated.slice(0, 10)
+  const i = insights(data, asOf)
+  const chains = Object.values(i.relay).flat()
+  const crossed = Object.fromEntries(chains.map((c) => [c.protocol, c.cross[50]]))
+  for (const r of i.ladder.rungs.filter((r) => r.state === 'passed')) assert.ok(crossed[r.protocol], `${r.protocol} counted passed but relay has no 50% crossing`)
+  for (const r of i.ladder.predicted) assert.equal(crossed[r.protocol], null, r.protocol)
 })
