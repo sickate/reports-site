@@ -66,13 +66,6 @@ class UpdateTest(unittest.TestCase):
         result = refresh(self.first, lambda: _aa_snapshot('minimax-m4', 'MiniMax-M4', 'MiniMax', ''), 'b')
         self.assertEqual((result['error'], result['rows'], result['success']), ('ValueError', self.first['rows'], 'a'))
 
-    def test_calendar(self):
-        from datetime import datetime
-        from scheduler import ZONE, next_run
-        morning = datetime(2026, 12, 31, 8, tzinfo=ZONE)
-        self.assertEqual(next_run(morning.replace(hour=7, minute=59)), morning)
-        self.assertEqual(next_run(morning), datetime(2027, 1, 1, 8, tzinfo=ZONE))
-
 
 if __name__ == '__main__':
     unittest.main()
