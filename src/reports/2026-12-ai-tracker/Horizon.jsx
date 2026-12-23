@@ -109,8 +109,8 @@ export default function Horizon({ insights, metrRows, asOf }) {
             </text>
           )}
           {fit && (
-            <text x={width - m.right} y={narrow ? height - m.bottom - 8 : y(fitY(t1)) + 18} textAnchor="end" fontSize={fs} fill={INK.primary} stroke="#101c30" strokeWidth="4" paintOrder="stroke">
-              {narrow ? '趋势：' : ''}每 {fmt(hz.doublingMonths)} 个月翻倍
+            <text x={width - m.right} y={height - m.bottom - 8} textAnchor="end" fontSize={fs} fill={INK.primary} stroke="#101c30" strokeWidth="4" paintOrder="stroke">
+              趋势：每 {fmt(hz.doublingMonths)} 个月翻倍
             </text>
           )}
           {close && <circle cx={x(ms(close.release))} cy={y(h(close.score))} r="8" fill="none" stroke={INK.primary} strokeWidth="1.5" />}
