@@ -5,6 +5,10 @@ import "./chart.css";
 
 const DAY = 86400000;
 const COLORS = { OpenAI: "#61ded2", Anthropic: "#f1a86b" };
+// A disclosure covering more than about a month (e.g. a full-year figure) is not a reading
+// at any one date: draw it as a span over its period, never as a midpoint on the line.
+const isPeriodSpan = (item) =>
+  parseDate(item.periodEnd) - parseDate(item.periodStart) > 45 * DAY;
 const fmtDate = (date) =>
   date ? `${date.slice(0, 4)}-${date.slice(5, 7)}-${date.slice(8, 10)}` : "—";
 const parseDate = (date) => Date.parse(`${date}T00:00:00Z`);
@@ -249,7 +253,7 @@ export default function Chart({
         <div>
           <h2>年化收入运行率与市场行情</h2>
           <p className="aim-chart-caveat">
-            年化口径含用量收入，并非全年营收；横线标示观测期，虚线仅连接同类数据。
+            年化口径含用量收入，并非全年营收；横线标示观测期，实线横条为整年等长期披露（不落在单一日期，不参与连线），虚线仅连接同类时点数据。
           </p>
           <div className="aim-chart-axis-labels">
             <span>左轴：年化收入（十亿美元）</span>
@@ -540,7 +544,10 @@ export default function Chart({
               ["official", "reported"].map((kind) => {
                 const points = chartArr
                   .filter(
-                    (item) => item.company === company && item.kind === kind,
+                    (item) =>
+                      item.company === company &&
+                      item.kind === kind &&
+                      !isPeriodSpan(item),
                   )
                   .map((item) => ({
                     ...item,
@@ -589,29 +596,42 @@ export default function Chart({
               const xx = margin.left + ((mid - from) / (to - from)) * plotW;
               const yy = yArr(item.value);
               const official = item.kind === "official";
-              const midpointVisible = mid >= from && mid <= to;
+              const span = isPeriodSpan(item);
+              // Spans are interactive wherever they are on screen; points only at their date.
+              const interactive = span ? right >= left : mid >= from && mid <= to;
+              const pointVisible = !span && interactive;
               return (
                 <g
                   key={`${item.company}-${item.date}-${item.periodStart}-${item.value}`}
-                  className={`aim-arr-mark ${official ? "is-official" : "is-reported"}`}
-                  tabIndex={midpointVisible ? 0 : -1}
+                  className={`aim-arr-mark ${official ? "is-official" : "is-reported"}${span ? " is-span" : ""}`}
+                  tabIndex={interactive ? 0 : -1}
                   role="img"
                   aria-label={`${item.company}, ${fmtDate(item.periodStart)} to ${fmtDate(item.periodEnd)}, ${item.qualifier || ""} ${item.value} 十亿美元年化收入`}
-                  onMouseEnter={() => midpointVisible && setTip("arr", item)}
+                  onMouseEnter={() => interactive && setTip("arr", item)}
                   onMouseLeave={clearTip}
-                  onFocus={() => midpointVisible && setTip("arr", item)}
+                  onFocus={() => interactive && setTip("arr", item)}
                   onBlur={clearTip}
                 >
-                  {x2 - x1 > 1 && (
+                  {(span ? interactive : x2 - x1 > 1) && (
                     <line
                       x1={x1}
                       x2={Math.max(x1 + 3, x2)}
                       y1={yy}
                       y2={yy}
-                      className="aim-arr-period"
+                      className={`aim-arr-period${span ? " is-span" : ""}`}
                     />
                   )}
-                  {midpointVisible &&
+                  {span && interactive && (
+                    <line
+                      x1={x1}
+                      x2={Math.max(x1 + 3, x2)}
+                      y1={yy}
+                      y2={yy}
+                      className="aim-hit aim-arr-span-hit"
+                      onClick={() => setTip("arr", item)}
+                    />
+                  )}
+                  {pointVisible &&
                     (official ? (
                       <circle cx={xx} cy={yy} r="4.2" className="aim-arr-dot" />
                     ) : (
@@ -620,7 +640,7 @@ export default function Chart({
                         className="aim-arr-diamond"
                       />
                     ))}
-                  {midpointVisible && (
+                  {pointVisible && (
                     <circle
                       cx={xx}
                       cy={yy}
