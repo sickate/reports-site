@@ -27,9 +27,9 @@ npm run preview
 
 ## Paw 每日更新
 
-采集在 Paw（`Paw-2.local`，用户 `paw`）上由 launchd 用户级 LaunchAgent `net.instap.reports-ai-tracker` 执行，按本机时间（Asia/Shanghai）每天 08:00 运行 `daily.sh`。机器在 08:00 处于休眠时，launchd 会在唤醒后补跑一次；它属于用户登录会话，Paw 重启后需要登录用户。不使用 OpenClaw 或其他调度器，只保留这一种方式。
+采集在 Paw 上由 launchd 用户级 LaunchAgent `net.instap.reports-ai-tracker` 执行，按本机时间（Asia/Shanghai）每天 08:00 运行 `daily.sh`。机器在 08:00 处于休眠时，launchd 会在唤醒后补跑一次；它属于用户登录会话，Paw 重启后需要登录用户。不使用 OpenClaw 或其他调度器，只保留这一种方式。
 
-安装与更新是同一个命令。每次合并 `scripts/tracker` 的改动后，在 Paw 上用该提交的副本重新运行一次，把脚本同步到运行目录：
+安装与更新是同一个命令。每次合并 `scripts/tracker` 的改动后，在 Paw 上用该提交的副本重新运行一次，把脚本同步到运行目录。重装会中断正在运行的采集，避开 08:00 前后：
 
 ```sh
 bash scripts/tracker/install.sh

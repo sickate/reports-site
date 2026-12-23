@@ -16,7 +16,8 @@ mkdir -p "$target" "$(dirname "$plist")"
 uv pip install --quiet --python "$target/.venv/bin/python" -r requirements.txt
 cp ./*.py daily.sh requirements.txt "$target/"
 # Earlier scheduling modes; their files must not linger next to the launchd job.
-rm -rf "$target/scheduler.py" "$target/Instap Tracker.app" "$target/daily.plist" "$target/register.plist"
+rm -rf "$target/scheduler.py" "$target/Instap Tracker.app" "$target/daily.plist" "$target/register.plist" \
+  "$target/scheduler.log" "$target/scheduler.pid"
 if [[ ! -s "$target/snapshot.json" ]]; then
   cp ../../public/data/ai-tracker.json "$target/snapshot.json"
 fi
@@ -39,6 +40,11 @@ with open(plist, 'wb') as out:
 PY
 plutil -lint "$plist"
 launchctl bootout "$domain/$label" 2>/dev/null || true
-launchctl bootstrap "$domain" "$plist"
+# bootout returns before launchd has released the job; bootstrap can fail with EIO until it has.
+for try in 1 2 3 4 5; do
+  launchctl bootstrap "$domain" "$plist" && break
+  [[ $try == 5 ]] && exit 1
+  sleep 1
+done
 launchctl print "$domain/$label" | grep -E '^\s*(state|path|program) ='
 echo "Installed $label; run once now with: launchctl kickstart $domain/$label"
