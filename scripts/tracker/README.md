@@ -19,42 +19,31 @@ npm run preview
 
 ## 来源与边界
 
-- AA 每天重读 MiniMax、Meta、InclusionAI 的指定模型卡。其余为历史文章和报告选录，新增模型卡及公告需人工登记。没有调用商业榜单 API。
-- Epoch General ECI 下载当前拟合的历史序列，METR 分别读取 1.0、1.1 公开 YAML。模型发布时间轴会反映事后补测与重新拟合的结果。
+- AA 每天重读 MiniMax、Meta、InclusionAI 的指定模型卡，并解析 MiniMax-M4 模型页的 v5.1 成绩；页面读取或解析失败时 AA 源报错并保留既有记录，不补写默认分数。其余为历史文章和报告选录，新增模型卡及公告需人工登记。没有调用商业榜单 API。
+- Epoch General ECI 下载当前拟合的历史序列，METR 分别读取 1.0、1.1 公开 YAML。模型发布时间轴会反映事后补测与重新拟合的结果。METR 2026-11-20 季度更新把 TH1.1 与新的 TH2 任务集合并估计，尚无 YAML，general.py 登记了头图 50% 曲线的逐图 JSON（文件名含内容哈希，METR 重新发布后需重新登记），协议为「Time Horizon 2 (pooled, 50% success)」，置信区间取 95%。METR 未公布合并口径的 80% 曲线。该 JSON 未注明许可，仅取模型名、发布日期、估计值和区间并注明出处。
+- bench（前沿基准）每天下载 Epoch 原始 ZIP，按 bench.py 中 BENCHMARKS 的选定口径读取 15 项基准：MMLU、GPQA Diamond、HLE、OTIS Mock AIME、FrontierMath 三个版本、ARC-AGI-1/2、OSWorld、OSWorld 2.0、Remote Labor Index、SWE-bench Verified、FrontierSWE、Terminal-Bench 2.0。每项只保留一种评测框架或设置，可识别的厂商自报一律剔除，同一模型只留最高分，分数按元数据换算为百分比。sources.bench.benchmarks 给出 EDI 难度、斜率、随机基线、上限、接替关系、所属链条和 active/historical 状态。Epoch 数据按 CC BY 4.0 署名使用；外部汇编行保留原始来源，原榜单的许可另行适用。
+- ARC-AGI-3 读取 arcprize.org 排行榜页面所用的公开 JSON（media/data/evaluations.json 与 models.json），只取半私有集上的标准框架成绩，排除 Provider Adapter 和自定义系统。ARC Prize 未注明数据许可，仅引用分数并注明出处。该 JSON 读取失败时 Epoch 部分照常更新，sources.bench.warnings 记录失败类型，既有 ARC-AGI-3 记录保留。
+- 顶层 protocol_status 按数据源列出每个协议的 active/historical 状态，供页面区分现行和历史口径。规则在 update.py 的 HISTORICAL 和 bench.py 中。
 - Erdős 读取 Epoch 原始 ZIP，另外录入按预算和方法区分的扩展研究。FrontierPhysics 读取 BenchFlow 审计榜、论文与 Feynman 报告。RSI 读取 Vals 公开页面的数据资产，另存旧版五任务记录。
 - BEHAVIOR 读取 2025 归档及 2026 公开榜和验证成绩。Table30 读取 V1 和 V2，部分任务不计算纪录。LIBERO-Plus 读取维护者排行榜，原版 LIBERO 及补充论文以人工核对为主。榜单和补录共用各自指标的状态，成功时间表示该指标自动部分最后通过采集校验的时间。
 - 各记录的 url 指向成绩来源。release、evaluated、submitted、published 依次表示模型发布、测评、提交、成绩公布。原始日期缺失时留空。每源隔离运行并超时退出，网络错误与限流退避重试，异常类型公开，详细原因留在本地。
 
 ## Paw 每日更新
 
-Paw 使用已配置的 OpenClaw Gateway 命令任务 `instap-reports-ai-tracker`。调度按 `Asia/Shanghai` 每天 08:00 整点运行，关闭错峰和消息投递。Gateway 随用户登录启动，重启后需要登录。它在采集前以非阻塞方式获取 `scheduler.pid` 文件锁，并把锁传给 `daily.sh`。如果原有的 `scheduler.py` 仍在运行，它持有同一把锁，Gateway 记录跳过。原进程退出后由 Gateway 接手。不要同时启用下文的独立原生服务或直接运行发布脚本，二者都不会检查这把锁。
+采集在 Paw 上由 launchd 用户级 LaunchAgent `net.instap.reports-ai-tracker` 执行，按本机时间（Asia/Shanghai）每天 08:00 运行 `daily.sh`。机器在 08:00 处于休眠时，launchd 会在唤醒后补跑一次；它属于用户登录会话，Paw 重启后需要登录用户。不使用 OpenClaw 或其他调度器，只保留这一种方式。
+
+安装与更新是同一个命令。每次合并 `scripts/tracker` 的改动后，在 Paw 上用该提交的副本重新运行一次，把脚本同步到运行目录。重装会中断正在运行的采集，避开 08:00 前后：
 
 ```sh
-cd "$HOME/Library/Application Support/InstapReports/ai-tracker"
-openclaw cron list --all --json | jq '.jobs[] | select(.name=="instap-reports-ai-tracker") | {id,enabled,schedule,state}'
-tail -10 scheduler.log
-tail -15 daily.log
+bash scripts/tracker/install.sh
+launchctl kickstart gui/$(id -u)/net.instap.reports-ai-tracker   # 立即跑一次
 ```
 
-回退前用 `openclaw cron disable` 加上核对过的任务 ID 停用持久任务，并核实原调度进程是否仍持有锁。只撤回图表改动时无需调整采集任务。
-
-## 其他安装方式
-
-在已登录、时区为 Asia/Shanghai 的 Paw 上运行 bash scripts/tracker/install.sh。脚本将运行环境、数据、日志和 plist 独立保存在用户的 Library/Application Support/InstapReports/ai-tracker 下，向当前 GUI 域注册 08:00 日历任务。系统休眠可能延迟执行。通过签名应用的 SMAppService 注册，成功后系统在用户登录时重新加载。若系统提示需要许可，请在登录项设置中核对 Instap Tracker。远程使用项目已有的 tzhu@maru SSH 授权，单独原子发布 /var/www/reports/scripts/ai-tracker.json。两种站点部署都排除 scripts 目录。每日调用完成后比对线上文件和本地快照。页面在实时文件不可用时退回随站快照。
+运行目录是 `~/Library/Application Support/InstapReports/ai-tracker`，其中包括虚拟环境、`snapshot.json`、`previous.json`、`daily.log` 和 `launchd.log`。`daily.sh` 采集完成后，通过项目已有的 `tzhu@maru` SSH 授权，原子发布 `/var/www/reports/scripts/ai-tracker.json`，并比对线上文件与本地快照。两种站点部署都排除 `scripts` 目录。页面在实时文件不可用时，退回随站快照。
 
 ```sh
-job="gui/$(id -u)/net.instap.reports-ai-tracker"
-launchctl print "$job"
-launchctl kickstart "$job"
-tail -30 "$HOME/Library/Application Support/InstapReports/ai-tracker/daily.log"
+launchctl print gui/$(id -u)/net.instap.reports-ai-tracker | grep -E 'state|last exit'
+tail -15 "$HOME/Library/Application Support/InstapReports/ai-tracker/daily.log"
 ```
 
-如果在非桌面会话无法连接 Service Management，可在独立运行目录内使用以下备用调度。它按北京时间触发，休眠后补跑，通过文件锁防止重复启动。它不能在系统重启后自行恢复。只选一种调度模式，切换前先核对 scheduler.pid 对应的进程命令并终止该备用进程。
-
-```sh
-cd "$HOME/Library/Application Support/InstapReports/ai-tracker"
-nohup .venv/bin/python -u scheduler.py --run-now >>scheduler.log 2>&1 </dev/null &
-tail scheduler.log
-```
-
-回退时用 "$HOME/Library/Application Support/InstapReports/ai-tracker/Instap Tracker.app/Contents/MacOS/Tracker" unregister 注销服务，或停止已核实的备用调度进程，核对 previous.json 后用 daily.sh 中的发布步骤单独恢复该快照，站点代码经 revert PR 回退。不要将本机日志、SSH 配置或虚拟环境提交到仓库。
+回退：先执行 `launchctl bootout gui/$(id -u)/net.instap.reports-ai-tracker` 停用任务，然后核对 `previous.json`，再用 `daily.sh` 中的发布步骤单独恢复该快照。站点代码通过 revert PR 回退。不要将本机日志、SSH 配置或虚拟环境提交到仓库。

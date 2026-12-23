@@ -1,14 +1,23 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import Chart from './Chart'
 import DateWindow from './DateWindow.jsx'
 import { brandColor } from './brands'
+import { canonicalRow } from './vendors.js'
 import { change, frontier, number, protocol, unique } from './stats'
+import Findings, { findings } from './Findings.jsx'
+import Ladder from './Ladder.jsx'
+import Relay from './Relay.jsx'
+import Horizon from './Horizon.jsx'
+import Domains from './Domains.jsx'
+import { insights as computeInsights } from './insights.js'
 import './tracker.css'
+import './insights.css'
 
 const groups = [
   ['综合', 'aa', 'eci', 'metr'],
   ['科研', 'erdos', 'physics', 'rsi'],
   ['机器人', 'behavior', 'table30', 'libero'],
+  ['基准', 'bench'],
 ]
 const refreshMode = {
   aa: '指定模型卡',
@@ -17,6 +26,7 @@ const refreshMode = {
   libero: 'Plus 榜单',
   behavior: '赛事榜单',
   table30: '真机榜单',
+  bench: '基准汇编',
 }
 const titles = {
   aa: 'Artificial Analysis Intelligence Index',
@@ -28,6 +38,7 @@ const titles = {
   behavior: 'BEHAVIOR-1K',
   table30: 'RoboChallenge Table30 V2',
   libero: 'LIBERO / Plus',
+  bench: '前沿基准汇编',
 }
 const env = { digital: '数字任务', real: '真机', sim: '仿真' }
 const kinds = { self: '自报', independent: '独立评测', unknown: '未披露' }
@@ -48,9 +59,11 @@ const guidance = {
   table30: '真机桌面操作。成功率与进度分分列，完整测试和部分任务分开统计。',
   libero:
     '仿真操作成功率。原版四套任务与 Plus 扰动测试分别统计，七维平均与按样本汇总分列，汇总方式未核实的记录只展示散点。',
+  bench:
+    '多个公开基准的逐模型成绩汇编，每个基准一种协议，纵轴为得分百分比。标为「历史」的基准已饱和、停更或被新版取代，仍保留用于观察接力。',
 }
 
-function Explorer({ source, id, end, choose }) {
+function Explorer({ source, id, end, status = {} }) {
   const [scope, setScope] = useState('')
   const [axis, setAxis] = useState('')
   const [group, setGroup] = useState('vendor')
@@ -62,21 +75,21 @@ function Explorer({ source, id, end, choose }) {
   const [range, setRange] = useState(null)
   const [picked, pick] = useState(null)
   const [bestOnly, setBestOnly] = useState(false)
-  const all = source.rows.map(r => {
-    if (r.vendor.startsWith('DeepSeek,')) return {...r,vendor:'DeepSeek'}
-    if (!/^open[ -]?ai(?:$|[ (.-])/i.test(r.vendor) && !/^(?:gpt(?:-|$)|o-series)$/i.test(r.vendor)) return r
-    return {...r, vendor:'OpenAI', family: /^(?:gpt|o[- ]?series|o[1345]|chatgpt)/i.test(r.family) || /^(?:gpt|o[1345])/i.test(r.model) ? 'GPT' : r.family}
-  })
+  const all = source.rows.map((r) => ({ ...canonicalRow(r), rawVendor: r.vendor }))
   const options = unique(all.map(protocol))
+  const historical = (k) => status[k.split('|')[0]] === 'historical'
+  const active = options.filter((k) => !historical(k))
   const current =
     scope ||
-    options.find(
+    active.find(
       (k) =>
         (id === 'aa' && k.includes('v5.1|')) ||
         (id === 'table30' && /V2 · 30 tasks · success/.test(k)) ||
         (id === 'behavior' && /2026.*public.*Q-score/.test(k)) ||
-        (id === 'metr' && /v1.1 .50%/.test(k)),
+        (id === 'metr' && /^Time Horizon 2 .*50%/.test(k)) ||
+        (id === 'bench' && k.startsWith('GPQA Diamond|')),
     ) ||
+    active[0] ||
     options[0]
   const pool = all.filter((r) => protocol(r) === current)
   const time =
@@ -98,7 +111,7 @@ function Explorer({ source, id, end, choose }) {
       (r) =>
         (!selected.length || selected.includes(r[group])) &&
         (!kind || kind === r.kind) &&
-        [r.model, r.vendor, r.family].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
+        [r.model, r.vendor, r.rawVendor, r.family].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
     )
     .map((r) => ({ ...r, date: r[time] }))
     .sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.score - a.score)
@@ -130,14 +143,15 @@ function Explorer({ source, id, end, choose }) {
   return (
     <section className="track-panel">
       <div className="track-between">
-        <h2>{titles[id]}</h2>
+        <h2>
+          {titles[id]}
+          {historical(current) && <span className="track-badge">历史</span>}
+        </h2>
         <small>
           {all.length} 条实测 · {options.length} 种口径
         </small>
       </div>
       <p>{guidance[id]}</p>
-      {id==='eci' && (!all.some(r=>r.model==='MiniMax-M4') || !all.some(r=>r.model.includes('Flash 1214'))) &&
-        <p>ECI 尚未覆盖全部新版本。<button onClick={()=>choose('aa')}>查看 MiniMax M4 与 DeepSeek V4.1 Flash 1214 的 AA 成绩 ↗</button></p>}
       {source.error && (
         <p className="track-alert">
           采集异常（{source.error}） · 上次成功 {local(source.success)}，保留已有记录。
@@ -160,7 +174,7 @@ function Explorer({ source, id, end, choose }) {
                   const r = all.find((r) => protocol(r) === o)
                   return (
                     <option key={o} value={o}>
-                      {r.protocol} · {unitName(r.unit)} · {env[r.environment]}
+                      {historical(o) ? '［历史］' : ''}{r.protocol} · {unitName(r.unit)} · {env[r.environment]}
                     </option>
                   )
                 })}
@@ -397,21 +411,6 @@ export default function Tracker() {
       if (!response.ok) throw Error()
       const doc = await response.json()
       if (!Object.keys(titles).every((k) => Array.isArray(doc.sources[k]?.rows))) throw Error()
-      // Dated AA observations are separate from ECI and the full BenchFlow suite.
-      for (const [vendor,model,slug,release,index,physics] of [
-        ['MiniMax','MiniMax-M4','minimax-m4','2026-12-03',43,4.6],
-        ['DeepSeek','DeepSeek V4.1 Flash 1214','deepseek-v4-1-flash','2026-12-14',38,3.1],
-      ]) {
-        for(const target of ['aa','physics']){
-          const aa=target==='aa'
-          const protocol=aa?'Intelligence Index v5.1':'FrontierPhysics · Artificial Analysis v5.1 · 54 tasks'
-          const rows=doc.sources[target].rows
-          if(!rows.some(r=>r.model===model && r.protocol===protocol && r.settings?.toLowerCase()==='max'))
-            rows.push({vendor,model,release,family:vendor,protocol,version:'5.1',score:aa?index:physics,
-              unit:aa?'index points':'%',environment:'digital',kind:'independent',settings:'max',
-              url:'https://artificialanalysis.ai/models/'+slug,attribution:'Artificial Analysis · 2026-12-22'})
-        }
-      }
       return doc
     }
     read('/scripts/ai-tracker.json')
@@ -419,6 +418,21 @@ export default function Tracker() {
       .then(setData)
       .catch(() => setData(null))
   }, [])
+  // ?asOf=YYYY-MM-DD replays the insight charts as of an earlier date (video frames).
+  const asOf = useMemo(() => {
+    const wanted = new URLSearchParams(window.location.search).get('asOf')
+    const latest = data?.updated?.slice(0, 10)
+    return /^\d{4}-\d{2}-\d{2}$/.test(wanted || '') && (!latest || wanted <= latest) ? wanted : latest
+  }, [data])
+  const found = useMemo(() => {
+    if (!data || !asOf) return null
+    try {
+      return computeInsights(data, asOf)
+    } catch (error) {
+      console.warn('insights unavailable', error)
+      return null
+    }
+  }, [data, asOf])
   return (
     <div className="tracker" lang="zh-CN">
       <header className="track-between">
@@ -435,6 +449,19 @@ export default function Tracker() {
           </p>
         )}
       </header>
+      {found && (
+        <>
+          {findings(found).length > 0 && <p className="insight-lead">
+            以下结论均由页面数据在打开时实时计算（截至 {asOf}）：前沿上升多快、中国落后多久、模型能独立完成多长的任务，以及旧基准如何被新基准接替。
+          </p>}
+          <Findings insights={found} />
+          <Ladder insights={found} asOf={asOf} />
+          <Relay insights={found} asOf={asOf} />
+          <Horizon insights={found} metrRows={data.sources.metr.rows} asOf={asOf} />
+          <Domains insights={found} />
+        </>
+      )}
+      <h2 className="insight-section-title" id="tracker-explorer">数据浏览</h2>
       <div className="track-layout">
         <aside>
           {groups.map(([name, ...ids], i) => (
@@ -453,10 +480,10 @@ export default function Tracker() {
         </aside>
         {data ? (
           <Explorer
-            choose={choose}
             key={id}
             id={id}
             source={data.sources[id]}
+            status={data.protocol_status?.[id]}
             end={Date.parse(data.sources[id].success || data.updated)}
           />
         ) : (
@@ -494,9 +521,11 @@ export default function Tracker() {
                       <td>{name}</td>
                       <td>{local(s.success)}</td>
                       <td>{s.rows.length}</td>
-                      <td className={s.error ? 'track-alert' : ''}>
+                      <td className={s.error || !s.success ? 'track-alert' : ''}>
                         {s.error ||
-                          (Date.now() - Date.parse(s.success) > 36 * 3600000
+                          (!s.success
+                            ? '尚未成功采集'
+                            : Date.now() - Date.parse(s.success) > 36 * 3600000
                             ? '超过 36 小时未更新'
                             : (refreshMode[k] || '公开数据') + ' · 成功')}
                       </td>

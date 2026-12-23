@@ -115,6 +115,19 @@
   stroke-dasharray: 2 3;
   opacity: 0.8;
 }
+.aim-arr-period.is-span {
+  stroke-width: 3.5;
+  stroke-dasharray: none;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+.aim-arr-mark:focus-visible .aim-arr-period.is-span {
+  stroke: #fff;
+}
+.aim-arr-span-hit {
+  stroke-width: 16;
+  cursor: pointer;
+}
 .aim-arr-link {
   fill: none;
   stroke: #61ded2;

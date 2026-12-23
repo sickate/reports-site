@@ -150,8 +150,52 @@ METR_PUBLICATIONS = {
 }
 
 
-def metr():
+# METR's 2026-11-20 update pools TH1.1 with the new TH2 suite. There is no YAML export
+# yet; this is the per-figure JSON behind the headline 50% chart (content-hashed name,
+# so re-register it if METR republishes). METR published no pooled 80% series.
+METR_TH2_POST = 'https://metr.org/blog/2026-11-20-q4-2026-capability-update/'
+METR_TH2_JSON = 'https://metr.org/assets/images/q4-2026-capability-update/cad6b5d98261f80c.json'
+METR_TH2_PROTOCOL = 'Time Horizon 2 (pooled, 50% success)'
+METR_VENDORS = (('GPT', 'OpenAI'), ('o1', 'OpenAI'), ('o3', 'OpenAI'), ('o4', 'OpenAI'),
+                ('Claude', 'Anthropic'), ('Gemini', 'Google'), ('Grok', 'xAI'),
+                ('DeepSeek', 'DeepSeek'), ('Kimi', 'Moonshot AI'), ('Qwen', 'Alibaba'))
+
+
+def parse_metr_th2(doc):
+    if doc.get('chart') != 'headline/panel2':
+        raise ValueError('Unexpected METR TH2 figure')
+    table = next((t for t in doc['panels'][0]['tables'] if t['name'] == 'models'), None)
+    rows = [r for r in (table or {}).get('rows', []) if r.get('series') == 'TH1.1 and TH2']
+    if not rows:
+        raise ValueError('Empty METR TH2 figure')
     records = []
+    for row in rows:
+        model = row['model']
+        vendor = next((v for prefix, v in METR_VENDORS if model.startswith(prefix)), 'Unknown')
+        score = float(row['horizon_minutes'])
+        if not math.isfinite(score) or score <= 0:
+            raise ValueError(f'Invalid METR TH2 estimate for {model}')
+        records.append(_record(
+            model, vendor, _family(model, vendor), score, 'minutes', METR_TH2_PROTOCOL,
+            '2 (pooled TH1.1 + TH2)', METR_TH2_POST, row['released'],
+            settings='Pooled TH1.1 + TH2 task suites · 95% CI', published='2026-11-20',
+            attribution='METR, Q4 2026 capability update', data_url=METR_TH2_JSON,
+            confidence_low=row.get('horizon_minutes_low_95'),
+            confidence_high=row.get('horizon_minutes_high_95'),
+            frontier=bool(row.get('frontier')),
+        ))
+    return records
+
+
+def metr():
+    # TH2 sits behind a hashed asset URL that changes when METR republishes. A TH2
+    # failure must not stop the 1.0/1.1 series; earlier TH2 rows stay merged in.
+    warnings = []
+    try:
+        records = parse_metr_th2(get(METR_TH2_JSON).json())
+    except Exception as exc:
+        records = []
+        warnings.append(f'METR TH2: {type(exc).__name__}')
     for version in ('1.0', '1.1'):
         data_url = f"https://metr.org/assets/benchmark_results_{version.replace('.', '_')}.yaml"
         data = yaml.safe_load(get(data_url).text)
@@ -189,7 +233,7 @@ def metr():
                     data_url=data_url, confidence_low=metric.get('ci_low'),
                     confidence_high=metric.get('ci_high'),
                 ))
-    return records
+    return {'rows': records, 'warnings': warnings}
 
 
 AA_REPORTS = 'https://artificialanalysiscdn.com/public-reports'
@@ -373,6 +417,32 @@ def _aa_model_cards():
     ), kind='unknown')
 
 
+# DeepSeek V4.1 Flash 1214 is already cited from the v5.1 launch article above.
+AA_SNAPSHOTS = (
+    ('minimax-m4', 'MiniMax-M4', 'MiniMax'),
+)
+_MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+           'September', 'October', 'November', 'December')
+
+
+def _aa_snapshot(slug, model, vendor, page=None):
+    """Parse one v5.1 Intelligence Index score from a public model page."""
+    url = f'{AA_URL}/models/{slug}'
+    if page is None:
+        from bs4 import BeautifulSoup
+        page = BeautifulSoup(get(url).content, 'html.parser').get_text(' ', strip=True)
+    if 'Intelligence Index v5.1 incorporates' not in page:
+        raise ValueError(f'{slug}: page is not on Intelligence Index v5.1')
+    name = re.escape(model)
+    score = re.search(rf'{name} \((\w+)\) scores (\d{{1,3}}) on the Artificial Analysis Intelligence Index', page)
+    if not score:
+        raise ValueError(f'{slug}: Intelligence Index score not found')
+    released = re.search(rf'{name} was released on ({"|".join(_MONTHS)}) (\d{{1,2}}), (\d{{4}})', page)
+    release = (date(int(released[3]), _MONTHS.index(released[1]) + 1, int(released[2])).isoformat()
+               if released else None)
+    return _aa_record('5.1', None, url, (model, vendor, release, score[1].lower(), int(score[2])))
+
+
 def aa():
     """Refresh public model-card results alongside cited historical observations."""
     records = [
@@ -381,17 +451,8 @@ def aa():
         for observation in observations
     ]
     records.extend(_aa_model_cards())
-    # Keep a versioned historical observation even if the public card rolls over.
-    from bs4 import BeautifulSoup
-    url = AA_URL + '/models/minimax-m4'
-    score = 43
-    try:
-        page = BeautifulSoup(get(url).content, 'html.parser').get_text(' ', strip=True)
-        match = re.search(r'MiniMax-M4 \(Max\) scores (\d{1,2}) on the Artificial Analysis Intelligence Index', page, re.I)
-        if match and 'Intelligence Index v5.1 incorporates' in page:
-            score = int(match[1])
-    except Exception as exc:
-        import sys
-        print('M4 snapshot fallback:', type(exc).__name__, file=sys.stderr)
-    records.append(_aa_record('5.1', None, url, ('MiniMax-M4', 'MiniMax', '2026-12-03', 'max', score)))
+    # Versioned v5.1 snapshots read from live model pages. A failed or unrecognised page
+    # raises, so the source reports an error and no row is invented.
+    for slug, model, vendor in AA_SNAPSHOTS:
+        records.append(_aa_snapshot(slug, model, vendor))
     return records
