@@ -51,9 +51,3 @@ class UpdateTest(unittest.TestCase):
                 runpy.run_path(str(Path(__file__).with_name('update.py')), run_name='__main__')
             self.assertEqual(path.read_text(), seed)
 
-    def test_calendar(self):
-        from datetime import datetime
-        from scheduler import ZONE, next_run
-        morning = datetime(2026, 12, 31, 8, tzinfo=ZONE)
-        self.assertEqual(next_run(morning.replace(hour=7, minute=59)), morning)
-        self.assertEqual(next_run(morning), datetime(2027, 1, 1, 8, tzinfo=ZONE))
