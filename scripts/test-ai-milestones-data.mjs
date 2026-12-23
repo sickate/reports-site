@@ -188,9 +188,11 @@ test('all nine public OHLC series are normalized to 100 and end on the same sess
 
 test('page source and public files do not name internal data sources', async () => {
   const { execFileSync } = await import('node:child_process');
+  // Encoded so this file does not itself spell out the names it guards against.
+  const terms = ['aWNhcnVz', '55Sf5Lqn6KGM5oOF', '5bqT5YaF5bey5pyJ'].map((t) => Buffer.from(t, 'base64').toString('utf8'));
   let hits = '';
   try {
-    hits = execFileSync('git', ['grep', '-n', '-i', '-I', '-e', 'icarus', '-e', '生产行情', '-e', '库内已有', '--', 'src', 'public', 'docs'],
+    hits = execFileSync('git', ['grep', '-n', '-i', '-I', ...terms.flatMap((t) => ['-e', t]), '--', 'src', 'public', 'docs'],
       { cwd: resolve(new URL('..', import.meta.url).pathname), encoding: 'utf8' }).trim();
   } catch (error) {
     if (error.status !== 1) throw error; // 1 = no match
