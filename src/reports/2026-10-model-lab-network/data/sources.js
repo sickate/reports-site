@@ -12,7 +12,6 @@ export const CAVEATS = [
   'xAI has no standalone cap table since the 2026-02-02 SpaceX merger; SpaceX holders are shown as a parent layer. Unknown holders are folded into “Other / undisclosed”, never drawn as guesses.',
   'Mistral reports in EUR; USD equivalents use the derived rate 1 EUR ≈ 1.14 USD implied by “€21B ≈ $24B”.',
   'Stargate LLC ownership (OpenAI ~40%, SoftBank ~40%, Oracle/MGX ~$7B each) is from Jan-2025 reporting; 2026 reports describe disputes but no confirmed restructuring.',
-  'Rows citing “Icarus research library” come from the owner’s research library; where no public URL is given, the date and underlying publication are named instead.',
   'Low-confidence items (aggregator-only or talks): Reflection AI 2026 Series C, OpenAI Aug-2026 tender, Thinking Machines round in talks, Meta–Oracle $20B.',
 ];
 

@@ -116,7 +116,7 @@ import { profiles as profilesA } from '../src/reports/2026-12-chip-fab/profiles-
 import { profiles as profilesB } from '../src/reports/2026-12-chip-fab/profiles-b.js';
 import { profiles as profilesC } from '../src/reports/2026-12-chip-fab/profiles-c.js';
 
-test('国产链覆盖 Aral 13 个主环节和中道子环节，保留交叉归属', () => {
+test('国产链覆盖 13 个主环节和中道子环节，保留交叉归属', () => {
   assert.equal(categories.length, 14);
   assert.equal(categories.flatMap((c) => c.symbols).length, 85);
   assert.equal(Object.keys(companies).length, 77);

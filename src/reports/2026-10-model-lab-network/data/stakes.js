@@ -37,7 +37,7 @@ export const STAKES = [
     basis: '2026 NPA: $15B more in $5B increments on compute-capacity milestones, settled in Class N at 30-day VWAP, subject to cap.' },
   { id: 'amzn-openai', investor: 'amazon', investee: 'openai', direction: 'downstream', instrument: 'equity', date: '2026-07-31',
     amountB: 50, amountKind: 'invested', pct: 5, grade: 'reported', sourceUrl: 'https://www.citybiz.co/article/882621/amazon-completes-50b-openai-investment-finalizing-35b-funding-tranche/',
-    basis: 'Part of the $122B round at $852B post: $15B upfront + $35B contingent tranche, fully funded by Jul-2026; ~5% stake (The Information summary, 2026-08-01, via Icarus research library). Our own bounds: 1.8–5.9%.' },
+    basis: 'Part of the $122B round at $852B post: $15B upfront + $35B contingent tranche, fully funded by Jul-2026; ~5% stake (The Information summary, 2026-08-01). Our own bounds: 1.8–5.9%.' },
 
   // ── Google ──
   { id: 'goog-anthropic-early', investor: 'google', investee: 'anthropic', direction: 'downstream', instrument: 'equity', date: '2026-11-19',
@@ -108,7 +108,7 @@ export const STAKES = [
     grade: 'reported', sourceUrl: SRC.mistralC, basis: 'Participated in Series A, B and C; amounts undisclosed.' },
 
   { id: 'nvda-sbenergy', investor: 'nvidia', investee: 'sb-energy', direction: 'upstream', instrument: 'equity', date: '2026-10-08',
-    amountB: 3, amountKind: 'invested', grade: 'reported', sourceLabel: 'Icarus research library (2026-10-08)',
+    amountB: 3, amountKind: 'invested', grade: 'reported', sourceLabel: 'Research library (2026-10-08)',
     basis: '~$3B investment in SB Energy (reported). Separately NVIDIA provides up to ~$105B of credit support for the OpenAI/SoftBank Ohio campus lease (WSJ) — a guarantee, not equity; not drawn.' },
 
   // ── SoftBank ──
@@ -171,7 +171,7 @@ export const STAKES = [
     pct: 4.22, grade: 'reported', sourceUrl: 'https://implicator.ai/openai-paid-100-for-a-4-2-cerebras-stake-weeks-before-ultrafast-launch',
     basis: 'Exercised vested warrants for ~$100: 10,033,508 sh = 4.22% (Cerebras 10-Q). Unvested warrants on ~23.4M more; potential ~10–11%.' },
   { id: 'tsmc-openai', investor: 'tsmc', investee: 'openai', direction: 'downstream', instrument: 'preferred (approved)', date: '2026-11-10',
-    amountB: 0.5, amountKind: 'conditional', grade: 'official', sourceLabel: 'Icarus research library — TSMC board resolution (2026-11-10)',
+    amountB: 0.5, amountKind: 'conditional', grade: 'official', sourceLabel: 'TSMC board resolution (2026-11-10)',
     basis: 'TSMC board approved up to $500M of OpenAI Group PBC preferred stock. Also approved up to $500M of Anthropic IPO stock (= the $0.5B placement).' },
 
   // ── Anthropic ──
@@ -199,7 +199,7 @@ export const POWER_NOTES = {
   nvidia: [
     { text: 'Q3-2026 13F: 8 public positions worth $48.33B; SpaceX 40.7% and Intel 40.1% of that book (market value).', grade: 'official', date: '2026-09-30', sourceUrl: SRC.nvda13fQ3 },
     { text: 'Private stakes totalled $65.5B at Q3 FY27 (reported, 2026-11-17).', grade: 'reported', date: '2026-11-17', sourceUrl: null },
-    { text: 'Up to ~$105B credit support for the OpenAI/SoftBank Ohio lease (WSJ) — a guarantee, not equity or a purchase.', grade: 'reported', date: '2026-11-17', sourceLabel: 'Icarus research library — WSJ' },
+    { text: 'Up to ~$105B credit support for the OpenAI/SoftBank Ohio lease (WSJ) — a guarantee, not equity or a purchase.', grade: 'reported', date: '2026-11-17', sourceLabel: 'WSJ' },
   ],
   amazon: [
     { text: 'Anthropic convertible notes: $6.2B still outstanding, convertible only within a 12% ownership cap.', grade: 'official', date: '2026-11-19', sourceUrl: SRC.anthropic424b4 },

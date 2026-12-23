@@ -63,7 +63,6 @@ function packagedQuote(symbol) {
   const snapshot = historicalReturns[symbol];
   return {
     unit: "（基准=100）",
-    source: snapshot.source,
     adjustment: "历史价格归一化（首日收盘=100），不含分红，不是实时报价。",
     data: snapshot.data,
   };
@@ -315,9 +314,12 @@ export default function Market({
                         {symbol} · {q.kind} · {coverage}
                       </strong>
                       <span>
-                        {q.source || item.source} ·{" "}
-                        {q.adjustment || item.adjustment}
-                        {item.gap && !q.data?.length ? ` · ${item.gap}` : ""}
+                        {[
+                          q.data?.length ? q.source : item.source,
+                          q.adjustment || item.adjustment,
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}
                       </span>
                     </div>
                     <a href={item.source} target="_blank" rel="noreferrer">

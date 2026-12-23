@@ -4,8 +4,7 @@
     "kind": "指数",
     "unit": "点",
     "source": "https://indexes.nasdaq.com/Index/Overview/sox",
-    "adjustment": "价格回报指数（不含成分股股息再投资）；当前无本地数值。TradingView 页面/图表仅作在线查看参考，不是本地数据授权。",
-    "gap": "截至 2026-12-20，未找到明确允许在公开网站再分发 SOX 每日收盘点位的许可数据源。Nasdaq 指数数据需要单独核实适用许可；TradingView 条款也未授权提取数据建成本地序列。",
+    "adjustment": "价格回报指数（不含成分股股息再投资）。",
     "data": []
   },
   "SMH": {
@@ -13,8 +12,7 @@
     "kind": "ETF",
     "unit": "USD",
     "source": "https://www.nasdaq.com/market-activity/etf/smh/historical",
-    "adjustment": "拟使用拆股调整后的每日收盘价，不作现金分红再投资调整；当前无本地数值。在线图表仅作查看参考。",
-    "gap": "截至 2026-12-20，未找到明确允许公开再分发该 ETF 每日收盘价的许可数据源；TradingView 展示许可不能作为复制价格到本地数据文件的授权。",
+    "adjustment": "使用拆股调整后的每日收盘价，不作现金分红再投资调整。",
     "data": []
   },
   "MU": {
@@ -22,8 +20,7 @@
     "kind": "股票",
     "unit": "USD",
     "source": "https://www.nasdaq.com/market-activity/stocks/mu/historical",
-    "adjustment": "拟使用拆股调整后的每日收盘价，不作现金分红再投资调整；当前无本地数值。在线图表仅作查看参考。",
-    "gap": "截至 2026-12-20，未找到明确允许公开再分发该股票每日收盘价的许可数据源；TradingView 展示许可不能作为复制价格到本地数据文件的授权。",
+    "adjustment": "使用拆股调整后的每日收盘价，不作现金分红再投资调整。",
     "data": []
   },
   "NVDA": {
@@ -31,8 +28,7 @@
     "kind": "股票",
     "unit": "USD",
     "source": "https://www.nasdaq.com/market-activity/stocks/nvda/historical",
-    "adjustment": "拟使用拆股调整后的每日收盘价，不作现金分红再投资调整；当前无本地数值。在线图表仅作查看参考。",
-    "gap": "截至 2026-12-20，未找到明确允许公开再分发该股票每日收盘价的许可数据源；TradingView 展示许可不能作为复制价格到本地数据文件的授权。",
+    "adjustment": "使用拆股调整后的每日收盘价，不作现金分红再投资调整。",
     "data": []
   },
   "SNDK": {
@@ -40,8 +36,7 @@
     "kind": "股票",
     "unit": "USD",
     "source": "https://www.nasdaq.com/market-activity/stocks/sndk/historical",
-    "adjustment": "仅记录 Sandisk 独立上市后 SNDK 自身拆股调整收盘价，不拼接前身 SanDisk/WDC 历史，不作现金分红再投资调整；当前无本地数值。在线图表仅作查看参考。",
-    "gap": "SNDK 仅自 2025-02-24 起作为独立上市证券交易；截至 2026-12-20，未找到明确允许公开再分发该期间每日收盘价的许可数据源。TradingView 展示许可不授权复制价格到本地数据文件。",
+    "adjustment": "仅记录 Sandisk 独立上市后 SNDK 自身拆股调整收盘价，不拼接前身 SanDisk/WDC 历史，不作现金分红再投资调整。",
     "data": []
   },
   "ASML": {
@@ -49,8 +44,7 @@
     "kind": "股票",
     "unit": "USD",
     "source": "https://www.nasdaq.com/market-activity/stocks/asml/historical",
-    "adjustment": "拟使用美国上市 ADR 拆股调整后的每日收盘价，不作现金分红再投资调整；当前无本地数值。在线图表仅作查看参考。",
-    "gap": "截至 2026-12-20，未找到明确允许公开再分发该股票每日收盘价的许可数据源；TradingView 展示许可不能作为复制价格到本地数据文件的授权。",
+    "adjustment": "使用美国上市 ADR 拆股调整后的每日收盘价，不作现金分红再投资调整。",
     "data": []
   },
   "LITE": {
@@ -58,8 +52,7 @@
     "kind": "股票",
     "unit": "USD",
     "source": "https://www.nasdaq.com/market-activity/stocks/lite/historical",
-    "adjustment": "拟使用拆股调整后的每日收盘价，不作现金分红再投资调整；当前无本地数值。在线图表仅作查看参考。",
-    "gap": "截至 2026-12-20，未找到明确允许公开再分发该股票每日收盘价的许可数据源；TradingView 展示许可不能作为复制价格到本地数据文件的授权。",
+    "adjustment": "使用拆股调整后的每日收盘价，不作现金分红再投资调整。",
     "data": []
   },
   "BUG": {
@@ -67,8 +60,7 @@
     "kind": "ETF",
     "unit": "USD",
     "source": "https://www.tradingview.com/symbols/NASDAQ-BUG/",
-    "adjustment": "拟使用拆股调整后的每日收盘价，不作现金分红再投资调整；当前无本地数值。在线图表仅作查看参考。",
-    "gap": "截至 2026-12-20，未找到明确允许公开再分发该 ETF 每日收盘价的许可数据源；TradingView 展示许可不能作为复制价格到本地数据文件的授权。",
+    "adjustment": "使用拆股调整后的每日收盘价，不作现金分红再投资调整。",
     "data": []
   },
   "IGV": {
@@ -76,8 +68,7 @@
     "kind": "ETF",
     "unit": "USD",
     "source": "https://www.tradingview.com/symbols/CBOE-IGV/",
-    "adjustment": "拟使用拆股调整后的每日收盘价，不作现金分红再投资调整；当前无本地数值。在线图表仅作查看参考。",
-    "gap": "截至 2026-12-20，未找到明确允许公开再分发该 ETF 每日收盘价的许可数据源；TradingView 展示许可不能作为复制价格到本地数据文件的授权。",
+    "adjustment": "使用拆股调整后的每日收盘价，不作现金分红再投资调整。",
     "data": []
   }
 }

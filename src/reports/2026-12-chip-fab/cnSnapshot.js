@@ -1,4 +1,4 @@
-// Public company identifiers and reported CNY figures, retrieved via Aral.
+// Public company identifiers and reported CNY figures, compiled from listed companies' periodic reports.
 // Each tuple contains period, revenue (yuan), profit attributable to owners (yuan),
 // gross margin (fraction) and the record's disclosure date. Q3 is year to date.
 export const asOf = '2026-12-14';

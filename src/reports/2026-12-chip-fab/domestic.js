@@ -4,7 +4,6 @@ import { profiles as c } from './profiles-c.js';
 import { issuers, membership, asOf } from './cnSnapshot.js';
 
 export { asOf };
-export const aralTheme = 'https://aral.instap.net/themes?code=cn-semi-manufacturing';
 export const categories = [
   [
     'foundry',
