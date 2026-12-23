@@ -38,7 +38,7 @@
       "textPath": "/report-text/2026-12-ai-milestones.md",
       "coverage": "rendered-initial-view-and-existing-data",
       "dataPaths": [],
-      "textLength": 61751
+      "textLength": 461321
     },
     {
       "slug": "2026-12-compute-atlas",
@@ -213,7 +213,7 @@
         "/research-topics/model-lab-network/openai-research.md",
         "/research-topics/model-lab-network/research.md"
       ],
-      "textLength": 430955
+      "textLength": 430444
     },
     {
       "slug": "2026-07-nvidia-memory-profit-pool",

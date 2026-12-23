@@ -22,7 +22,6 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
 - xAI has no standalone cap table since the 2026-02-02 SpaceX merger; SpaceX holders are shown as a parent layer. Unknown holders are folded into “Other / undisclosed”, never drawn as guesses.
 - Mistral reports in EUR; USD equivalents use the derived rate 1 EUR ≈ 1.14 USD implied by “€21B ≈ $24B”.
 - Stargate LLC ownership (OpenAI ~40%, SoftBank ~40%, Oracle/MGX ~$7B each) is from Jan-2025 reporting; 2026 reports describe disputes but no confirmed restructuring.
-- Rows citing “Icarus research library” come from the owner’s research library; where no public URL is given, the date and underlying publication are named instead.
 - Low-confidence items (aggregator-only or talks): Reflection AI 2026 Series C, OpenAI Aug-2026 tender, Thinking Machines round in talks, Meta–Oracle $20B.
 
 ## Labs: valuations, cap tables, funding rounds, governance
@@ -102,7 +101,7 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
     "pct": 5,
     "grade": "reported",
     "date": "2026-08-01",
-    "sourceLabel": "Icarus research library — The Information summary (2026-08-01)",
+    "sourceLabel": "The Information summary (2026-08-01)",
     "basis": "~5% after the $50B commitment was fully funded by Jul-2026 (The Information). OpenAI has not disclosed it; our own bounds were 1.8% ($15B upfront ÷ $852B) to 5.9% ($50B ÷ $852B)."
    },
    {
@@ -118,7 +117,7 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
    "OpenAI Group PBC is controlled by the non-profit OpenAI Foundation, which appoints the PBC board.",
    "Microsoft keeps model/IP rights through 2032 but lost its right of first refusal on OpenAI compute (Oct-2025 recap).",
    "OpenAI has ruled out a 2026 IPO; a confidential draft S-1 was reportedly filed mid-2026 (unverified).",
-   "TSMC’s board approved up to $500M of OpenAI Group PBC preferred stock (board resolution 2026-11-10; official, via Icarus research library)."
+   "TSMC’s board approved up to $500M of OpenAI Group PBC preferred stock (board resolution 2026-11-10; official)."
   ],
   "rounds": [
    {
@@ -511,7 +510,7 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
      "pct": 42.5,
      "grade": "official",
      "date": "2026-05-01",
-     "sourceLabel": "Icarus research library — FCC filing (as of 2026-05-01)",
+     "sourceLabel": "FCC filing (as of 2026-05-01)",
      "basis": "42.5% of equity and 83.8% of votes per SpaceX FCC filing as of 2026-05-01. Later reports (2026-12-08): ~42% equity / ~85% votes."
     },
     {
@@ -944,7 +943,7 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
   "pct": 5,
   "grade": "reported",
   "sourceUrl": "https://www.citybiz.co/article/882621/amazon-completes-50b-openai-investment-finalizing-35b-funding-tranche/",
-  "basis": "Part of the $122B round at $852B post: $15B upfront + $35B contingent tranche, fully funded by Jul-2026; ~5% stake (The Information summary, 2026-08-01, via Icarus research library). Our own bounds: 1.8–5.9%."
+  "basis": "Part of the $122B round at $852B post: $15B upfront + $35B contingent tranche, fully funded by Jul-2026; ~5% stake (The Information summary, 2026-08-01). Our own bounds: 1.8–5.9%."
  },
  {
   "id": "goog-anthropic-early",
@@ -1249,7 +1248,7 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
   "amountB": 3,
   "amountKind": "invested",
   "grade": "reported",
-  "sourceLabel": "Icarus research library (2026-10-08)",
+  "sourceLabel": "Research library (2026-10-08)",
   "basis": "~$3B investment in SB Energy (reported). Separately NVIDIA provides up to ~$105B of credit support for the OpenAI/SoftBank Ohio campus lease (WSJ) — a guarantee, not equity; not drawn."
  },
  {
@@ -1488,7 +1487,7 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
   "amountB": 0.5,
   "amountKind": "conditional",
   "grade": "official",
-  "sourceLabel": "Icarus research library — TSMC board resolution (2026-11-10)",
+  "sourceLabel": "TSMC board resolution (2026-11-10)",
   "basis": "TSMC board approved up to $500M of OpenAI Group PBC preferred stock. Also approved up to $500M of Anthropic IPO stock (= the $0.5B placement)."
  },
  {
@@ -1598,7 +1597,7 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
    "text": "Up to ~$105B credit support for the OpenAI/SoftBank Ohio lease (WSJ) — a guarantee, not equity or a purchase.",
    "grade": "reported",
    "date": "2026-11-17",
-   "sourceLabel": "Icarus research library — WSJ"
+   "sourceLabel": "WSJ"
   }
  ],
  "amazon": [
@@ -1911,7 +1910,7 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
   "status": "20-yr lease",
   "date": "2026-12-06",
   "grade": "reported",
-  "sourceLabel": "Icarus research library — JPMorgan (2026-12-06)",
+  "sourceLabel": "JPMorgan (2026-12-06)",
   "basis": "Ohio campus built by SB Energy on 20-year leases: 4.25GW initial (option to 8GW) vs 8GW per JPMorgan — sources differ. NVIDIA guarantees up to ~$105B of the lease/power payments (WSJ)."
  },
  {
@@ -2098,7 +2097,7 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
   "text": "Totals differ by definition: ~$1.15T contracted per supplier filings/reports (2026-08) vs ~$750B through 2030 (2026-12 podcast estimate). We show per-supplier figures only — they are not summed.",
   "grade": "reported",
   "date": "2026-12-08",
-  "sourceLabel": "Icarus research library"
+  "sourceLabel": "Research library"
  },
  "meta": {
   "text": "Meta mostly builds its own datacenters; these are its disclosed third-party cloud contracts.",
@@ -2795,15 +2794,7 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
  },
  {
   "url": null,
-  "label": "Icarus research library",
-  "dates": [
-   "2026-12-08"
-  ],
-  "figures": 1
- },
- {
-  "url": null,
-  "label": "Icarus research library — FCC filing (as of 2026-05-01)",
+  "label": "FCC filing (as of 2026-05-01)",
   "dates": [
    "2026-05-01"
   ],
@@ -2811,7 +2802,7 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
  },
  {
   "url": null,
-  "label": "Icarus research library — JPMorgan (2026-12-06)",
+  "label": "JPMorgan (2026-12-06)",
   "dates": [
    "2026-12-06"
   ],
@@ -2819,7 +2810,23 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
  },
  {
   "url": null,
-  "label": "Icarus research library — The Information summary (2026-08-01)",
+  "label": "Research library",
+  "dates": [
+   "2026-12-08"
+  ],
+  "figures": 1
+ },
+ {
+  "url": null,
+  "label": "Research library (2026-10-08)",
+  "dates": [
+   "2026-10-08"
+  ],
+  "figures": 1
+ },
+ {
+  "url": null,
+  "label": "The Information summary (2026-08-01)",
   "dates": [
    "2026-08-01"
   ],
@@ -2827,7 +2834,7 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
  },
  {
   "url": null,
-  "label": "Icarus research library — TSMC board resolution (2026-11-10)",
+  "label": "TSMC board resolution (2026-11-10)",
   "dates": [
    "2026-11-10"
   ],
@@ -2835,17 +2842,9 @@ Source module: src/reports/2026-10-model-lab-network/data/. Grades: official = O
  },
  {
   "url": null,
-  "label": "Icarus research library — WSJ",
+  "label": "WSJ",
   "dates": [
    "2026-11-17"
-  ],
-  "figures": 1
- },
- {
-  "url": null,
-  "label": "Icarus research library (2026-10-08)",
-  "dates": [
-   "2026-10-08"
   ],
   "figures": 1
  }

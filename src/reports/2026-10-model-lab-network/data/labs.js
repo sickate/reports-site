@@ -25,7 +25,6 @@ export const SRC = {
   bbgMistralFounders: 'https://www.bloomberg.com/news/articles/2025-09-11/first-ai-billionaires-emerge-from-french-homegrown-startup',
 };
 
-const ICARUS = 'Icarus research library';
 
 export const LABS = [
   // ───────────────────────────────── OpenAI ─────────────────────────────────
@@ -55,7 +54,7 @@ export const LABS = [
         basis: '~13% per SoftBank after the final $10B tranche (cumulative $64.6B). 13.9% per SoftBank’s TSE filing as reported by Bloomberg / The Information (2026-10-03).' },
       { holder: 'NVIDIA', entity: 'nvidia', pct: 3.5, pctLow: 3, pctHigh: 4, grade: 'estimate', date: '2026-03-31', sourceUrl: SRC.bbgOai852,
         basis: '$30B in the Mar-2026 round ÷ $852B post-money. Ignores the small 2024 stake and later dilution.' },
-      { holder: 'Amazon', entity: 'amazon', pct: 5, grade: 'reported', date: '2026-08-01', sourceLabel: 'Icarus research library — The Information summary (2026-08-01)',
+      { holder: 'Amazon', entity: 'amazon', pct: 5, grade: 'reported', date: '2026-08-01', sourceLabel: 'The Information summary (2026-08-01)',
         basis: '~5% after the $50B commitment was fully funded by Jul-2026 (The Information). OpenAI has not disclosed it; our own bounds were 1.8% ($15B upfront ÷ $852B) to 5.9% ($50B ÷ $852B).' },
       { holder: 'Other / undisclosed', residual: true, grade: 'derived', date: '2026-12-08',
         basis: 'Residual: employees, Thrive, Khosla, Altimeter, Dragoneer, MGX, T. Rowe, retail via banks, others. Individual stakes undisclosed.' },
@@ -65,7 +64,7 @@ export const LABS = [
       'OpenAI Group PBC is controlled by the non-profit OpenAI Foundation, which appoints the PBC board.',
       'Microsoft keeps model/IP rights through 2032 but lost its right of first refusal on OpenAI compute (Oct-2025 recap).',
       'OpenAI has ruled out a 2026 IPO; a confidential draft S-1 was reportedly filed mid-2026 (unverified).',
-      'TSMC’s board approved up to $500M of OpenAI Group PBC preferred stock (board resolution 2026-11-10; official, via Icarus research library).',
+      'TSMC’s board approved up to $500M of OpenAI Group PBC preferred stock (board resolution 2026-11-10; official).',
     ],
     rounds: [
       { date: '2019-07-22', short: 'MSFT ’19', name: 'Microsoft strategic investment', amount: 1, kind: 'primary', grade: 'official', sourceUrl: 'https://openai.com/index/microsoft-invests-in-and-partners-with-openai/' },
@@ -167,7 +166,7 @@ export const LABS = [
       valuationB: 1770,
       valuationLabel: '$1.77T at $135',
       capTable: [
-        { holder: 'Elon Musk', entity: 'spacex', pct: 42.5, grade: 'official', date: '2026-05-01', sourceLabel: `${ICARUS} — FCC filing (as of 2026-05-01)`,
+        { holder: 'Elon Musk', entity: 'spacex', pct: 42.5, grade: 'official', date: '2026-05-01', sourceLabel: 'FCC filing (as of 2026-05-01)',
           basis: '42.5% of equity and 83.8% of votes per SpaceX FCC filing as of 2026-05-01. Later reports (2026-12-08): ~42% equity / ~85% votes.' },
         { holder: 'IPO public investors', pct: 4.24, grade: 'derived', date: '2026-06-12', sourceUrl: SRC.wikiSpacexIpo, tone: 1,
           basis: '~$75B raised ÷ ~$1.77T (555.6M Class A ÷ ~13.1B shares derived as $1.77T ÷ $135). Excludes the 83.3M greenshoe.' },

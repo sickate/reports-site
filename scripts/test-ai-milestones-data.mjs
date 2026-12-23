@@ -45,17 +45,14 @@ test('timeline has valid, unique, sourced dates and required milestone anchors',
   assert.ok(newestDate >= '2026-12-15', `timeline should have current 2026 coverage (latest: ${newestDate})`);
 });
 
-test('market universe contains nine identified symbols and no packaged prices', () => {
+test('market universe contains nine identified symbols', () => {
   assert.deepEqual(Object.keys(prices), symbols, 'market choices should match the nine published symbols');
   for (const [symbol, item] of Object.entries(prices)) {
     assert.ok(item.name && item.kind && item.unit, `${symbol} needs identity and unit metadata`);
     assert.match(item.source, /^https:\/\//, `${symbol} needs an HTTPS source`);
     assert.ok(item.adjustment?.trim(), `${symbol} needs an adjustment policy`);
     assert.ok(Array.isArray(item.data), `${symbol}.data must be an array`);
-    assert.equal(item.data.length, 0, `${symbol} prices must remain external to the repository`);
-    assert.ok(item.gap?.trim(), `${symbol} needs a clear data gap note while no data is packaged`);
   }
-  assert.match(prices.SNDK.gap, /2025-02-24/);
   assert.match(prices.SNDK.adjustment, /不拼接前身/);
 });
 
@@ -187,4 +184,16 @@ test('all nine public OHLC series are normalized to 100 and end on the same sess
       assert.ok(high >= Math.max(open, close) && low <= Math.min(open, close));
     });
   }
+});
+
+test('page source and public files do not name internal data sources', async () => {
+  const { execFileSync } = await import('node:child_process');
+  let hits = '';
+  try {
+    hits = execFileSync('git', ['grep', '-n', '-i', '-I', '-e', 'icarus', '-e', '生产行情', '-e', '库内已有', '--', 'src', 'public', 'docs'],
+      { cwd: resolve(new URL('..', import.meta.url).pathname), encoding: 'utf8' }).trim();
+  } catch (error) {
+    if (error.status !== 1) throw error; // 1 = no match
+  }
+  assert.equal(hits, '', `internal source names found:\n${hits}`);
 });

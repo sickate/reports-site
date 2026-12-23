@@ -17,7 +17,7 @@ export const COMPUTE_BUYERS = ['anthropic', 'openai', 'meta', 'microsoft'];
 
 export const COMPUTE_TOTAL_NOTES = {
   anthropic: { text: '~$901B of compute obligations in the 424B4 (incl. $451.2B of leases not yet commenced; ~$186.2B terminable/contingent) plus $150–175B unfixed. The earlier S-1 said $518B. Per-supplier figures above are the 424B4 minimums / ceilings.', grade: 'official', date: '2026-11-19', sourceUrl: A },
-  openai: { text: 'Totals differ by definition: ~$1.15T contracted per supplier filings/reports (2026-08) vs ~$750B through 2030 (2026-12 podcast estimate). We show per-supplier figures only — they are not summed.', grade: 'reported', date: '2026-12-08', sourceLabel: 'Icarus research library' },
+  openai: { text: 'Totals differ by definition: ~$1.15T contracted per supplier filings/reports (2026-08) vs ~$750B through 2030 (2026-12 podcast estimate). We show per-supplier figures only — they are not summed.', grade: 'reported', date: '2026-12-08', sourceLabel: 'Research library' },
   meta: { text: 'Meta mostly builds its own datacenters; these are its disclosed third-party cloud contracts.', grade: 'reported', date: '2026-04-09', sourceUrl: null },
   microsoft: { text: 'Microsoft rents neocloud capacity to serve its own and OpenAI demand: ~$70.9B across three neoclouds (up-to amounts from supplier filings).', grade: 'reported', date: '2026-11-30', sourceUrl: 'https://fourweekmba.com/ai-how-microsoft-rents-ai-capacity-3-neocloud-deals-70-9b/' },
 };
@@ -68,7 +68,7 @@ export const COMPUTE = [
     basis: 'Up to 6GW Instinct, first 1GW MI450 from H2-2026; AMD: “tens of billions” of revenue. Paired with a 160M-share warrant.' },
   { id: 'oai-nvidia', buyer: 'openai', supplier: 'nvidia', valueB: null, gw: 10, status: 'LOI', date: '2025-09-22', grade: 'official', sourceUrl: 'https://openai.com/index/scaling-ai-for-everyone/',
     basis: '≥10GW letter of intent (Sep-2025); no binding chip order disclosed. JPMorgan (2026-12) frames 5GW as Vera Rubin.' },
-  { id: 'oai-sbe-ohio', buyer: 'openai', supplier: 'sb-energy', valueB: null, gw: 4.25, gwHigh: 8, status: '20-yr lease', date: '2026-12-06', grade: 'reported', sourceLabel: 'Icarus research library — JPMorgan (2026-12-06)',
+  { id: 'oai-sbe-ohio', buyer: 'openai', supplier: 'sb-energy', valueB: null, gw: 4.25, gwHigh: 8, status: '20-yr lease', date: '2026-12-06', grade: 'reported', sourceLabel: 'JPMorgan (2026-12-06)',
     basis: 'Ohio campus built by SB Energy on 20-year leases: 4.25GW initial (option to 8GW) vs 8GW per JPMorgan — sources differ. NVIDIA guarantees up to ~$105B of the lease/power payments (WSJ).' },
   { id: 'oai-sbe-milam', buyer: 'openai', supplier: 'sb-energy', valueB: null, gw: 1.2, status: 'site', date: '2026-01-09', grade: 'official', sourceUrl: 'https://openai.com/index/stargate-sb-energy-partnership/',
     basis: 'Milam County, TX 1.2GW site built/operated by SB Energy.' },
