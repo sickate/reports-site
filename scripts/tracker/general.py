@@ -373,6 +373,32 @@ def _aa_model_cards():
     ), kind='unknown')
 
 
+# DeepSeek V4.1 Flash 1214 is already cited from the v5.1 launch article above.
+AA_SNAPSHOTS = (
+    ('minimax-m4', 'MiniMax-M4', 'MiniMax'),
+)
+_MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+           'September', 'October', 'November', 'December')
+
+
+def _aa_snapshot(slug, model, vendor, page=None):
+    """Parse one v5.1 Intelligence Index score from a public model page."""
+    url = f'{AA_URL}/models/{slug}'
+    if page is None:
+        from bs4 import BeautifulSoup
+        page = BeautifulSoup(get(url).content, 'html.parser').get_text(' ', strip=True)
+    if 'Intelligence Index v5.1 incorporates' not in page:
+        raise ValueError(f'{slug}: page is not on Intelligence Index v5.1')
+    name = re.escape(model)
+    score = re.search(rf'{name} \((\w+)\) scores (\d{{1,3}}) on the Artificial Analysis Intelligence Index', page)
+    if not score:
+        raise ValueError(f'{slug}: Intelligence Index score not found')
+    released = re.search(rf'{name} was released on ({"|".join(_MONTHS)}) (\d{{1,2}}), (\d{{4}})', page)
+    release = (date(int(released[3]), _MONTHS.index(released[1]) + 1, int(released[2])).isoformat()
+               if released else None)
+    return _aa_record('5.1', None, url, (model, vendor, release, score[1].lower(), int(score[2])))
+
+
 def aa():
     """Refresh public model-card results alongside cited historical observations."""
     records = [
@@ -381,17 +407,8 @@ def aa():
         for observation in observations
     ]
     records.extend(_aa_model_cards())
-    # Keep a versioned historical observation even if the public card rolls over.
-    from bs4 import BeautifulSoup
-    url = AA_URL + '/models/minimax-m4'
-    score = 43
-    try:
-        page = BeautifulSoup(get(url).content, 'html.parser').get_text(' ', strip=True)
-        match = re.search(r'MiniMax-M4 \(Max\) scores (\d{1,2}) on the Artificial Analysis Intelligence Index', page, re.I)
-        if match and 'Intelligence Index v5.1 incorporates' in page:
-            score = int(match[1])
-    except Exception as exc:
-        import sys
-        print('M4 snapshot fallback:', type(exc).__name__, file=sys.stderr)
-    records.append(_aa_record('5.1', None, url, ('MiniMax-M4', 'MiniMax', '2026-12-03', 'max', score)))
+    # Versioned v5.1 snapshots read from live model pages. A failed or unrecognised page
+    # raises, so the source reports an error and no row is invented.
+    for slug, model, vendor in AA_SNAPSHOTS:
+        records.append(_aa_snapshot(slug, model, vendor))
     return records

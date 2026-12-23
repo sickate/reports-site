@@ -51,3 +51,21 @@ class UpdateTest(unittest.TestCase):
                 runpy.run_path(str(Path(__file__).with_name('update.py')), run_name='__main__')
             self.assertEqual(path.read_text(), seed)
 
+    def test_aa_snapshot_never_invents_a_score(self):
+        from general import _aa_snapshot
+        page = ('Artificial Analysis Intelligence Index v5.1 incorporates 9 evaluations. '
+                'MiniMax-M4 (Max) scores 43 on the Artificial Analysis Intelligence Index, placing it '
+                'below average. MiniMax-M4 was released on December 3, 2026.')
+        row = _aa_snapshot('minimax-m4', 'MiniMax-M4', 'MiniMax', page)
+        self.assertEqual((row['score'], row['settings'], row['release'], row['protocol']),
+                         (43, 'max', '2026-12-03', 'Intelligence Index v5.1'))
+        for broken in (page.replace('scores 43', 'is listed'), page.replace('v5.1 incorporates', 'v5.2 incorporates'), ''):
+            with self.assertRaises(ValueError):
+                _aa_snapshot('minimax-m4', 'MiniMax-M4', 'MiniMax', broken)
+        # A raising adapter keeps prior rows and reports the error instead of adding one.
+        result = refresh(self.first, lambda: _aa_snapshot('minimax-m4', 'MiniMax-M4', 'MiniMax', ''), 'b')
+        self.assertEqual((result['error'], result['rows'], result['success']), ('ValueError', self.first['rows'], 'a'))
+
+
+if __name__ == '__main__':
+    unittest.main()
