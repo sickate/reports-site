@@ -37,12 +37,12 @@
   border-radius: 2px 2px 0 0;
 }
 .aim-brush-us {
-  background: #61ded2;
-  box-shadow: 0 0 7px rgba(97, 222, 210, 0.24);
+  background: #33aec4;
+  box-shadow: 0 0 7px rgba(51, 174, 196, 0.24);
 }
 .aim-brush-cn {
-  background: #ffc06d;
-  box-shadow: 0 0 7px rgba(255, 192, 109, 0.22);
+  background: #cb8f3a;
+  box-shadow: 0 0 7px rgba(203, 143, 58, 0.22);
 }
 .aim-brush-years {
   position: absolute;
@@ -68,10 +68,10 @@
   bottom: 0;
   z-index: 1;
   min-width: 2px;
-  background: rgba(97, 222, 210, 0.17);
-  border: 1px solid #61ded2;
-  border-top-color: rgba(97, 222, 210, 0.8);
-  border-bottom-color: rgba(97, 222, 210, 0.8);
+  background: rgba(51, 174, 196, 0.17);
+  border: 1px solid #33aec4;
+  border-top-color: rgba(51, 174, 196, 0.8);
+  border-bottom-color: rgba(51, 174, 196, 0.8);
   cursor: grab;
   touch-action: none;
   outline: none;
@@ -133,7 +133,7 @@
     0 1px 5px rgba(0, 0, 0, 0.62);
 }
 .aim-brush-grip:focus-visible span {
-  outline: 2px solid #61ded2;
+  outline: 2px solid #33aec4;
   outline-offset: 3px;
 }
 @media (max-width: 520px) {

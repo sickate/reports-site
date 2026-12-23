@@ -4,11 +4,13 @@ import puppeteer from "puppeteer";
 
 const charts = new URL("../src/reports/2026-12-ai-milestones/", import.meta.url);
 const archives = await Promise.all(
-  ["us.json", "cn.json"].map(async (name) =>
+  ["us.json", "cn.json", "policy.json"].map(async (name) =>
     JSON.parse(await readFile(new URL(name, charts), "utf8")),
   ),
 );
-const events = archives.flat();
+// Policy items (they carry `kind`) form their own lane and are not filtered by region.
+// The axis covers the page's date window; policy items outside it appear only in the list.
+const events = archives.flat().filter((event) => event.date >= "2022-11-30" && event.date <= "2026-12-20");
 const target = events.find((event) => event.title === "DeepSeek-R1");
 assert.ok(target, "DeepSeek-R1 detail fixture is required");
 
@@ -111,7 +113,7 @@ try {
       const subset = (await page.evaluate(counts)).dots;
       assert.deepEqual(subset.sort(), events.filter((event) => event.date.startsWith("2025")).map((event) => event.id).sort());
       await activation(page, await byText(page, ".aim-regions button", "中国"), mode);
-      assert.deepEqual((await page.evaluate(counts)).dots.sort(), events.filter((event) => event.date.startsWith("2025") && event.region === "CN").map((event) => event.id).sort());
+      assert.deepEqual((await page.evaluate(counts)).dots.sort(), events.filter((event) => event.date.startsWith("2025") && (event.region === "CN" || event.kind)).map((event) => event.id).sort());
       await page.focus('[data-testid="brush-end"]');
       await page.keyboard.down("Shift");
       for (let i = 0; i < 5; i += 1) await page.keyboard.press("ArrowLeft");
@@ -119,7 +121,7 @@ try {
       const [from, to] = await page.$eval('[data-testid="window-range"]', (node) => node.textContent.trim().split(" — "));
       assert.equal(from, "2025-01-01");
       assert.ok(to < "2025-12-31", `${mode}: brush shortened the visible dates`);
-      assert.deepEqual((await page.evaluate(counts)).dots.sort(), events.filter((event) => event.date >= from && event.date <= to && event.region === "CN").map((event) => event.id).sort());
+      assert.deepEqual((await page.evaluate(counts)).dots.sort(), events.filter((event) => event.date >= from && event.date <= to && (event.region === "CN" || event.kind)).map((event) => event.id).sort());
       console.log(`${mode}/${width}px: ${initial.dots.length} dated events; event details, brush/filter sync, and market overlays passed`);
     } finally {
       await page.close();

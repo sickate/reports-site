@@ -132,10 +132,29 @@ export function buildMarket(selected, quotes, start, end) {
     return {
       symbol,
       unit: quotes?.[symbol]?.unit ?? (symbol === "SOX" ? "点" : "USD"),
-      color: selectionIndex === 0 ? "#ffc06d" : "#c4a4ff",
+      // Ticker hues validated on the dark chart surface (kit.jsx TICKER).
+      color: selectionIndex === 0 ? "#5aa469" : "#c46fb0",
       bars: clipped.map((row) => asPercent(row, baseline)),
     };
   });
+  // When one series starts later (e.g. SNDK after its listing), the shared base moves to its
+  // first session and the earlier history of the other series is dropped: say so explicitly.
+  const late = displayed.filter((symbol) => inRange[symbol][0].date === baseDate);
+  const dropped = displayed
+    .filter((symbol) => inRange[symbol][0].date < baseDate)
+    .map((symbol) => ({
+      symbol,
+      from: inRange[symbol][0].date,
+      to: inRange[symbol].filter((row) => row.date < baseDate).at(-1).date,
+    }));
+  const baseNotice = dropped.length
+    ? `${late.join("、")} 的行情从 ${baseDate} 才开始，两项对比的基准日因此移到 ${baseDate}；${dropped
+        .map((item) => `${item.symbol} ${item.from} 至 ${item.to} 的走势`)
+        .join("、")}未显示。`
+    : displayed.length === 1 &&
+        Date.parse(`${baseDate}T00:00:00Z`) - Date.parse(`${start}T00:00:00Z`) > 7 * 86400000
+      ? `${displayed[0]} 的行情从 ${baseDate} 才开始，此前区间为空白。`
+      : "";
   const unavailable = selected.filter((symbol) => !inRange[symbol].length);
   const reason = unavailable.length
     ? `${unavailable.join("、")} 在该区间无行情；当前仅显示 ${displayed.join("、")}。`
@@ -147,6 +166,8 @@ export function buildMarket(selected, quotes, start, end) {
     baseDate,
     weekly,
     reason,
+    baseNotice,
+    dropped,
   };
 }
 

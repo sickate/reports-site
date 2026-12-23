@@ -1,6 +1,6 @@
 .aim-report {
-  --aim-us: #66d9ef;
-  --aim-cn: #ffc06d;
+  --aim-us: #33aec4;
+  --aim-cn: #cb8f3a;
   --aim-line: rgba(165, 190, 215, 0.18);
   max-width: 1440px;
   margin: -24px auto 0;
@@ -201,7 +201,7 @@
 }
 .aim-arr-kind.official {
   color: #7fd8cb;
-  border-color: rgba(97, 222, 210, 0.27);
+  border-color: rgba(51, 174, 196, 0.27);
 }
 .aim-timeline-area {
   margin-top: 35px;

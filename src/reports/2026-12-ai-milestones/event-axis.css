@@ -55,11 +55,11 @@
 }
 
 .aim-capability-us {
-  --event-color: var(--aim-us, #66d9ef);
+  --event-color: var(--aim-us, #33aec4);
 }
 
 .aim-capability-cn {
-  --event-color: var(--aim-cn, #ffc06d);
+  --event-color: var(--aim-cn, #cb8f3a);
 }
 
 .aim-capability-lane {
@@ -259,4 +259,8 @@
   .aim-capability-region {
     right: calc(100% + 9px);
   }
+}
+
+.aim-capability-policy {
+  --event-color: #c3cfdd;
 }
