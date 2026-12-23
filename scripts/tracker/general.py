@@ -188,7 +188,14 @@ def parse_metr_th2(doc):
 
 
 def metr():
-    records = parse_metr_th2(get(METR_TH2_JSON).json())
+    # TH2 sits behind a hashed asset URL that changes when METR republishes. A TH2
+    # failure must not stop the 1.0/1.1 series; earlier TH2 rows stay merged in.
+    warnings = []
+    try:
+        records = parse_metr_th2(get(METR_TH2_JSON).json())
+    except Exception as exc:
+        records = []
+        warnings.append(f'METR TH2: {type(exc).__name__}')
     for version in ('1.0', '1.1'):
         data_url = f"https://metr.org/assets/benchmark_results_{version.replace('.', '_')}.yaml"
         data = yaml.safe_load(get(data_url).text)
@@ -226,7 +233,7 @@ def metr():
                     data_url=data_url, confidence_low=metric.get('ci_low'),
                     confidence_high=metric.get('ci_high'),
                 ))
-    return records
+    return {'rows': records, 'warnings': warnings}
 
 
 AA_REPORTS = 'https://artificialanalysiscdn.com/public-reports'
