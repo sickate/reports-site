@@ -49,7 +49,7 @@ export function findings(i) {
       key: 'growth',
       label: '增速',
       value: times(lead[1].multiple),
-      unit: `${lead[0]} · 约一年`,
+      unit: `${lead[0]} · 近一年`,
       delta: other[1] ? `${other[0]} ${times(other[1].multiple)}` : null,
       text: `${part('Anthropic', ga)}；${part('OpenAI', go)}。`,
       source: `起点取最接近 ${race.growthTarget} 的时点披露，终点取最新披露`,
