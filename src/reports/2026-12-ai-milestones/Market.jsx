@@ -6,7 +6,7 @@ import Chart from "./Chart.jsx";
 import "./market.css";
 
 const symbols = Object.keys(prices);
-const colors = ["#ffc06d", "#c4a4ff"];
+const colors = ["#5aa469", "#c46fb0"]; // TICKER in kit.jsx
 const SNDK_FIRST_DAY = "2025-02-24";
 
 function parseCsv(text) {
@@ -78,6 +78,7 @@ export default function Market({
   focused,
   onFocus,
   children,
+  asOf = "9999-12-31",
 }) {
   const [selected, setSelected] = useState([]);
   const [targetSymbol, setTargetSymbol] = useState("");
@@ -129,8 +130,8 @@ export default function Market({
     [imports, localQuotes],
   );
   const market = useMemo(
-    () => buildMarket(selected, quotes, start, end),
-    [selected, quotes, start, end],
+    () => buildMarket(selected, quotes, start, end < asOf ? end : asOf),
+    [selected, quotes, start, end, asOf],
   );
   const sourceSymbol = selected.includes(targetSymbol)
     ? targetSymbol
@@ -266,6 +267,7 @@ export default function Market({
         series={market.series}
         baseDate={market.baseDate}
         weekly={market.weekly}
+        asOf={asOf}
       />
       {children}
       {!selected.length ? (
@@ -277,6 +279,11 @@ export default function Market({
         <>
           {market.reason && (
             <p className="market-chart-note">{market.reason}</p>
+          )}
+          {market.baseNotice && (
+            <p className="market-chart-note market-base-notice" role="status" data-testid="base-notice">
+              {market.baseNotice}
+            </p>
           )}
           <p className="market-chart-note">
             {!market.series.length
@@ -323,7 +330,7 @@ export default function Market({
                       </span>
                     </div>
                     <a href={item.source} target="_blank" rel="noreferrer">
-                      来源 ↗
+                      参考页 ↗
                     </a>
                   </div>
                 );

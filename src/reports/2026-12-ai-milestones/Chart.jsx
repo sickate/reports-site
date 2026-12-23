@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import arr from "./arr.json";
 import EventAxis from "./EventAxis.jsx";
+import { COMPANY as COLORS } from "./kit.jsx";
 import "./chart.css";
 
 const DAY = 86400000;
-const COLORS = { OpenAI: "#61ded2", Anthropic: "#f1a86b" };
 // A disclosure covering more than about a month (e.g. a full-year figure) is not a reading
 // at any one date: draw it as a span over its period, never as a midpoint on the line.
 const isPeriodSpan = (item) =>
@@ -48,19 +48,28 @@ export default function Chart({
   series = [],
   baseDate,
   weekly = false,
+  asOf = "9999-12-31",
 }) {
   const hostRef = useRef(null);
+  const tipRef = useRef(null);
   const width = useElementWidth(hostRef);
-  const height = width && width < 500 ? 290 : 340;
   const isMobile = width > 0 && width <= 600;
+  const hasStocks = (series || []).some((item) => item?.bars?.length);
+  // Two aligned panels on one shared date axis, each with its own single y-scale: ARR in
+  // US$ bn on top, market % change below. Never two y-scales on one plot.
+  const arrH = width && width < 500 ? 190 : 230;
+  const panelGap = 30;
+  const stockH = hasStocks ? (width && width < 500 ? 150 : 180) : 0;
   const margin = {
     top: 28,
-    right: isMobile ? 54 : 51,
+    right: isMobile ? 12 : 18,
     bottom: 36,
     left: isMobile ? 43 : 54,
   };
+  const plotH = arrH;
+  const stockTop = margin.top + arrH + panelGap;
+  const height = margin.top + arrH + (hasStocks ? panelGap + stockH : 0) + margin.bottom;
   const plotW = Math.max(1, width - margin.left - margin.right);
-  const plotH = height - margin.top - margin.bottom;
   const from = parseDate(start);
   const to = parseDate(end);
   const validRange = Number.isFinite(from) && Number.isFinite(to) && to > from;
@@ -71,10 +80,11 @@ export default function Chart({
       arr.filter(
         (item) =>
           (!issuer || issuer === "ALL" || item.company === issuer) &&
+          item.date <= asOf &&
           item.periodEnd >= start &&
           item.periodStart <= end,
       ),
-    [issuer, start, end],
+    [issuer, start, end, asOf],
   );
   const values = chartArr
     .map((item) => Number(item.value))
@@ -146,7 +156,10 @@ export default function Chart({
       ? [...eventDates, inRangeFocused]
       : eventDates;
   const [hovered, setHovered] = useState(null);
+  const [pinned, setPinned] = useState(null);
+  const leaveTimer = useRef(null);
   const activeTip =
+    pinned ||
     hovered ||
     (inRangeFocused ? { type: "event", item: inRangeFocused } : null);
   const candleSeries = (series || []).filter((item) => item?.bars?.length);
@@ -169,12 +182,11 @@ export default function Chart({
     stockMax === stockMin
       ? Math.max(1, Math.abs(stockMax) * 0.05)
       : (stockMax - stockMin) * 0.08;
-  const hasStocks = stockValues.length > 0;
   const yStock = (value) =>
-    margin.top +
-    plotH -
+    stockTop +
+    stockH -
     ((value - (stockMin - stockPad)) / (stockMax - stockMin + stockPad * 2)) *
-      plotH;
+      stockH;
   const eventRows = [...markerEvents].sort((a, b) =>
     a.date.localeCompare(b.date),
   );
@@ -193,10 +205,27 @@ export default function Chart({
         `${item.symbol}:${item.bars?.length || 0}:${item.bars?.[0]?.date || ""}:${item.bars?.at(-1)?.date || ""}`,
     )
     .join("|");
-  useEffect(
-    () => setHovered(null),
-    [issuer, start, end, seriesKey, focused?.id],
-  );
+  useEffect(() => {
+    setHovered(null);
+    setPinned(null);
+  }, [issuer, start, end, seriesKey, focused?.id]);
+  // A pinned tooltip stays until Escape, its close button, or a press outside it and the marks.
+  useEffect(() => {
+    if (!pinned) return undefined;
+    const onKey = (event) => event.key === "Escape" && setPinned(null);
+    const onDown = (event) => {
+      if (tipRef.current?.contains(event.target)) return;
+      if (event.target.closest?.(".aim-arr-mark, .aim-stock-candle, .aim-event-marker")) return;
+      setPinned(null);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [pinned]);
+  useEffect(() => () => clearTimeout(leaveTimer.current), []);
   const lanes = [];
   let laneEnds = [];
   eventRows.forEach((event) => {
@@ -211,8 +240,29 @@ export default function Chart({
     lanes.push({ event, px, lane });
   });
 
-  const setTip = (type, item) => setHovered({ type, item });
-  const clearTip = () => setHovered(null);
+  const setTip = (type, item) => {
+    clearTimeout(leaveTimer.current);
+    setHovered({ type, item });
+  };
+  // Leaving a mark waits a moment so the pointer can travel into the tooltip and its link.
+  const clearTip = () => {
+    clearTimeout(leaveTimer.current);
+    leaveTimer.current = setTimeout(() => setHovered(null), 400);
+  };
+  const pinTip = (type, item) => {
+    clearTimeout(leaveTimer.current);
+    setPinned({ type, item });
+  };
+  // Enter / Space pins the tooltip and moves focus into it, so its link is reachable by keyboard.
+  const pinKey = (event, type, item) => {
+    if (event.key !== "Enter" && event.key !== " ") return false;
+    event.preventDefault();
+    pinTip(type, item);
+    requestAnimationFrame(() =>
+      tipRef.current?.querySelector("a, button")?.focus(),
+    );
+    return true;
+  };
   const handleKey = (event, item) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
@@ -255,18 +305,25 @@ export default function Chart({
           <p className="aim-chart-caveat">
             年化口径含用量收入，并非全年营收；横线标示观测期，实线横条为整年等长期披露（不落在单一日期，不参与连线），虚线仅连接同类时点数据。
           </p>
-          <div className="aim-chart-axis-labels">
-            <span>左轴：年化收入（十亿美元）</span>
-            {hasStocks && <span>右轴：行情涨跌幅（%）</span>}
-          </div>
+          <p>
+            上下两栏共用日期轴、各用一条纵轴：上栏为十亿美元，下栏为所选标的的涨跌幅。点按标记可固定说明框，按 Esc 关闭。
+          </p>
         </div>
         <div className="aim-chart-legend">
+          {["OpenAI", "Anthropic"]
+            .filter((company) => !issuer || issuer === "ALL" || issuer === company)
+            .map((company) => (
+              <span key={company}>
+                <i className="arr-key official" style={{ "--arr-color": COLORS[company] }} />
+                {company}
+              </span>
+            ))}
           <span>
-            <i className="arr-key official" />
+            <i className="arr-key official is-neutral" />
             公司披露
           </span>
           <span>
-            <i className="arr-key reported" />
+            <i className="arr-key reported is-neutral" />
             媒体报道
           </span>
           {candleSeries.map((item) => (
@@ -292,89 +349,45 @@ export default function Chart({
           >
             <title id="aim-chart-title">AI 公司年化收入运行率与市场行情</title>
             <desc id="aim-chart-desc">
-              左轴为十亿美元年化收入，右轴为行情涨跌幅；事件标记可聚焦对应里程碑。
+              上栏为十亿美元年化收入，下栏为行情涨跌幅，两栏共用日期轴；事件标记可聚焦对应里程碑。
             </desc>
             {[0, 0.25, 0.5, 0.75, 1].map((fraction) => {
-              const val = maxY * fraction;
-              const pct =
-                stockMin -
-                stockPad +
-                fraction * (stockMax - stockMin + stockPad * 2);
-              const yy = yArr(val);
+              const yy = yArr(maxY * fraction);
               return (
-                <g key={fraction}>
-                  <line
-                    x1={margin.left}
-                    x2={width - margin.right}
-                    y1={yy}
-                    y2={yy}
-                    className="aim-grid"
-                  />
-                  <text
-                    x={margin.left - 8}
-                    y={yy + 3}
-                    textAnchor="end"
-                    className="aim-axis"
-                  >
-                    {compact(val)}
+                <g key={`arr-${fraction}`}>
+                  <line x1={margin.left} x2={width - margin.right} y1={yy} y2={yy} className="aim-grid" />
+                  <text x={margin.left - 8} y={yy + 3} textAnchor="end" className="aim-axis">
+                    {compact(maxY * fraction)}
                   </text>
-                  {hasStocks && (
-                    <text
-                      x={width - margin.right + 8}
-                      y={yy + 3}
-                      className="aim-axis"
-                    >{`${pct > 0 ? "+" : ""}${pct.toFixed(0)}%`}</text>
-                  )}
                 </g>
               );
             })}
-            {hasStocks && stockMin <= 0 && stockMax >= 0 && (
-              <g>
-                <line
-                  x1={margin.left}
-                  x2={width - margin.right}
-                  y1={yStock(0)}
-                  y2={yStock(0)}
-                  className="aim-zero-line"
-                />
-                <text
-                  x={width - margin.right + 8}
-                  y={yStock(0) + 3}
-                  className="aim-axis aim-zero-label"
-                >
-                  0%
-                </text>
-              </g>
-            )}
-            <line
-              x1={margin.left}
-              x2={margin.left}
-              y1={margin.top}
-              y2={height - margin.bottom}
-              className="aim-axis-line"
-            />
-            <line
-              x1={width - margin.right}
-              x2={width - margin.right}
-              y1={margin.top}
-              y2={height - margin.bottom}
-              className="aim-axis-line"
-            />
-            <text
-              transform={`translate(13 ${margin.top + plotH / 2}) rotate(-90)`}
-              className="aim-axis-title-svg"
-              textAnchor="middle"
-            >
+            <text x={margin.left} y={margin.top - 12} className="aim-panel-title">
               年化收入（十亿美元）
             </text>
+            <line x1={margin.left} x2={margin.left} y1={margin.top} y2={margin.top + arrH} className="aim-axis-line" />
             {hasStocks && (
-              <text
-                transform={`translate(${width - 7} ${margin.top + plotH / 2}) rotate(90)`}
-                className="aim-axis-title-svg"
-                textAnchor="middle"
-              >
-                行情涨跌幅（%）
-              </text>
+              <g>
+                <text x={margin.left} y={stockTop - 10} className="aim-panel-title">
+                  行情涨跌幅（%，基准 {baseDate || "—"} 收盘 = 0）
+                </text>
+                {[0, 0.25, 0.5, 0.75, 1].map((fraction) => {
+                  const pct = stockMin - stockPad + fraction * (stockMax - stockMin + stockPad * 2);
+                  const yy = yStock(pct);
+                  return (
+                    <g key={`stock-${fraction}`}>
+                      <line x1={margin.left} x2={width - margin.right} y1={yy} y2={yy} className="aim-grid" />
+                      <text x={margin.left - 8} y={yy + 3} textAnchor="end" className="aim-axis">
+                        {`${pct > 0 ? "+" : ""}${pct.toFixed(0)}%`}
+                      </text>
+                    </g>
+                  );
+                })}
+                {stockMin <= 0 && stockMax >= 0 && (
+                  <line x1={margin.left} x2={width - margin.right} y1={yStock(0)} y2={yStock(0)} className="aim-zero-line" />
+                )}
+                <line x1={margin.left} x2={margin.left} y1={stockTop} y2={stockTop + stockH} className="aim-axis-line" />
+              </g>
             )}
             {tickYears.map((date) => {
               const px = x(date);
@@ -450,8 +463,10 @@ export default function Chart({
                         tabIndex={i === 0 ? 0 : -1}
                         role="img"
                         aria-label={`${bar.symbol}, ${bar.date}, 仅收盘价 ${numeric(bar.close) ? fullNumber(Number(bar.close)) : "—"} ${bar.unit}, 涨跌 ${numeric(bar.pClose) ? Number(bar.pClose).toFixed(1) : "—"}%`}
-                        onKeyDown={handleStockKey}
-                        onClick={() => setTip("bar", bar)}
+                        onKeyDown={(event) => {
+                          if (!pinKey(event, "bar", bar)) handleStockKey(event);
+                        }}
+                        onClick={() => pinTip("bar", bar)}
                         onMouseEnter={() => setTip("bar", bar)}
                         onMouseLeave={(event) => {
                           if (!event.currentTarget.matches(":focus"))
@@ -496,8 +511,10 @@ export default function Chart({
                         }
                         role="img"
                         aria-label={`${bar.symbol}, ${bar.date}, 收盘 ${numeric(bar.close) ? fullNumber(Number(bar.close)) : "—"} ${bar.unit}, 涨跌 ${numeric(bar.pClose) ? Number(bar.pClose).toFixed(1) : "—"}%`}
-                        onKeyDown={handleStockKey}
-                        onClick={() => setTip("bar", bar)}
+                        onKeyDown={(event) => {
+                          if (!pinKey(event, "bar", bar)) handleStockKey(event);
+                        }}
+                        onClick={() => pinTip("bar", bar)}
                         onMouseEnter={() => setTip("bar", bar)}
                         onMouseLeave={(event) => {
                           if (!event.currentTarget.matches(":focus"))
@@ -582,6 +599,7 @@ export default function Chart({
                       )
                       .join(" ")}
                     className={`aim-arr-link ${kind === "reported" ? "is-reported" : ""}`}
+                    style={{ "--arr-color": COLORS[company] }}
                   />
                 ));
               }),
@@ -604,9 +622,11 @@ export default function Chart({
                 <g
                   key={`${item.company}-${item.date}-${item.periodStart}-${item.value}`}
                   className={`aim-arr-mark ${official ? "is-official" : "is-reported"}${span ? " is-span" : ""}`}
+                  style={{ "--arr-color": COLORS[item.company] }}
                   tabIndex={interactive ? 0 : -1}
                   role="img"
                   aria-label={`${item.company}, ${fmtDate(item.periodStart)} to ${fmtDate(item.periodEnd)}, ${item.qualifier || ""} ${item.value} 十亿美元年化收入`}
+                  onKeyDown={(event) => interactive && pinKey(event, "arr", item)}
                   onMouseEnter={() => interactive && setTip("arr", item)}
                   onMouseLeave={clearTip}
                   onFocus={() => interactive && setTip("arr", item)}
@@ -628,7 +648,7 @@ export default function Chart({
                       y1={yy}
                       y2={yy}
                       className="aim-hit aim-arr-span-hit"
-                      onClick={() => setTip("arr", item)}
+                      onClick={() => pinTip("arr", item)}
                     />
                   )}
                   {pointVisible &&
@@ -646,10 +666,33 @@ export default function Chart({
                       cy={yy}
                       r="10"
                       className="aim-hit"
-                      onClick={() => setTip("arr", item)}
+                      onClick={() => pinTip("arr", item)}
                     />
                   )}
                 </g>
+              );
+            })}
+            {["OpenAI", "Anthropic"].map((company) => {
+              // Direct label at each company's latest visible point reading.
+              const last = chartArr
+                .filter((item) => item.company === company && !isPeriodSpan(item))
+                .map((item) => ({ ...item, center: (parseDate(item.periodStart) + parseDate(item.periodEnd)) / 2 }))
+                .filter((item) => item.center >= from && item.center <= to)
+                .sort((a, b) => a.center - b.center)
+                .at(-1);
+              if (!last) return null;
+              const lx = margin.left + ((last.center - from) / (to - from)) * plotW;
+              return (
+                <text
+                  key={`end-${company}`}
+                  x={lx - 8}
+                  y={yArr(last.value) - 9}
+                  textAnchor="end"
+                  className="aim-arr-end-label"
+                >
+                  {company} {last.qualifier}
+                  {fullNumber(last.value)}
+                </text>
               );
             })}
             {lanes.map(({ event, px, lane }, index) => (
@@ -703,10 +746,24 @@ export default function Chart({
         )}
         {activeTip && (
           <div
-            className="aim-chart-tooltip"
-            role="status"
-            onMouseEnter={() => {}}
+            ref={tipRef}
+            className={`aim-chart-tooltip${pinned ? " is-pinned" : ""}`}
+            role={pinned ? "dialog" : "status"}
+            aria-label={pinned ? "固定的图表说明" : undefined}
+            onMouseEnter={() => clearTimeout(leaveTimer.current)}
+            onMouseLeave={() => !pinned && clearTip()}
+            onFocus={() => clearTimeout(leaveTimer.current)}
           >
+            {pinned && (
+              <button
+                type="button"
+                className="aim-tip-close"
+                aria-label="关闭说明（Esc）"
+                onClick={() => setPinned(null)}
+              >
+                ×
+              </button>
+            )}
             {activeTip.type === "arr" ? (
               <>
                 <strong>

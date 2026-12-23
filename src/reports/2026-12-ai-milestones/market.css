@@ -101,7 +101,7 @@
 .market-panel summary:focus-visible,
 .market-panel input:focus-visible,
 .market-panel select:focus-visible {
-  outline: 2px solid #ffc06d;
+  outline: 2px solid #33aec4;
   outline-offset: 2px;
 }
 .market-empty,
@@ -196,7 +196,7 @@
   max-width: 100%;
   padding: 7px 10px;
   color: #0c1725;
-  background: #ffc06d;
+  background: #33aec4;
   border-radius: 5px;
   font-size: 10px;
   font-weight: 650;
@@ -252,4 +252,11 @@
   .market-source-row {
     gap: 6px;
   }
+}
+.market-chart-note.market-base-notice {
+  padding: 6px 9px;
+  color: #e4ebf6;
+  background: rgba(203, 143, 58, 0.1);
+  border-left: 3px solid #cb8f3a;
+  border-radius: 3px;
 }

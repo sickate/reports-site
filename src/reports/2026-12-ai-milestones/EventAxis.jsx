@@ -4,6 +4,8 @@ import "./event-axis.css";
 const REGIONS = [
   { code: "US", name: "美国", short: "美" },
   { code: "CN", name: "中国", short: "中" },
+  // Policy items carry lane "POLICY"; the lane is dropped while it has no entries.
+  { code: "POLICY", name: "政策", short: "政" },
 ];
 
 // Anchor each cluster to its first event. Unlike chaining by previous distance,
@@ -35,7 +37,7 @@ export default function EventAxis({
 }) {
   const detailId = useId();
   const lanes = REGIONS.map((region) => {
-    const entries = events.filter((event) => event.region === region.code);
+    const entries = events.filter((event) => (event.lane ?? event.region) === region.code);
     return {
       ...region,
       entries,
@@ -50,7 +52,7 @@ export default function EventAxis({
   return (
     <section className="aim-capability-axis" aria-label="能力事件横轴">
       <div className="aim-capability-head">
-        <h3>能力事件 <span>{events.length} 条</span></h3>
+        <h3>{lanes.some((lane) => lane.code === "POLICY") ? "能力与政策事件" : "能力事件"} <span>{events.length} 条</span></h3>
         <p>与上图共用日期。点按标记看详情，带数字的标记可展开多条事件。</p>
       </div>
       {events.length ? (
@@ -136,7 +138,7 @@ export default function EventAxis({
                 ))}
               </div>
             )}
-            <article aria-live="polite" className={`aim-capability-card aim-capability-${selected.region.toLowerCase()}`}>
+            <article aria-live="polite" className={`aim-capability-card aim-capability-${(selected.lane ?? selected.region).toLowerCase()}`}>
               <p className="aim-capability-meta">
                 <time dateTime={selected.date}>{selected.date}</time>
                 <span>{selected.company}</span>
