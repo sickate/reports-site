@@ -124,9 +124,7 @@
     "summary": "OpenAI contracted major Oracle Cloud/Stargate capacity across multiple U.S. data-center sites.",
     "current_status_progress": "Active overall. Abilene entered operation; the New Mexico Project Jupiter component later encountered permitting and financing delays.",
     "sources": [
-      "https://openai.com/index/five-new-stargate-sites/",
-      "https://aral.instap.net/reports?topic_id=14425428548582552",
-      "https://aral.instap.net/reports?topic_id=82258281182885242"
+      "https://openai.com/index/five-new-stargate-sites/"
     ]
   },
   {
@@ -140,8 +138,7 @@
     "summary": "OpenAI progressively expanded reserved CoreWeave cloud capacity through multiple agreements, including a September 2025 order of up to $6.5 billion.",
     "current_status_progress": "Active; September order extends through May 2031. 2026 sell-side research continues to identify OpenAI as a major CoreWeave customer.",
     "sources": [
-      "https://reports.instap.net/data/model-lab-network.json",
-      "https://aral.instap.net/reports?topic_id=55521524811245514"
+      "https://reports.instap.net/data/model-lab-network.json"
     ]
   },
   {
@@ -287,9 +284,7 @@
     "current_status_progress": "Active strategic partnerships; detailed purchase values and allocation remain unspecified.",
     "sources": [
       "https://openai.com/index/samsung-and-sk-join-stargate/",
-      "https://news.samsung.com/global/samsung-and-openai-announce-strategic-partnership-to-accelerate-advancements-in-global-ai-infrastructure",
-      "https://aral.instap.net/reports?topic_id=82258815548451152",
-      "https://aral.instap.net/reports?topic_id=82258251441524222"
+      "https://news.samsung.com/global/samsung-and-openai-announce-strategic-partnership-to-accelerate-advancements-in-global-ai-infrastructure"
     ]
   },
   {
@@ -364,8 +359,7 @@
     "summary": "Stargate UAE established a 1 GW Abu Dhabi compute cluster as the first phase of a larger UAE-US AI campus.",
     "current_status_progress": "Active but broader 5 GW masterplan was reported in September 2026 as being redesigned for security and geographic distribution; first 1 GW phase expected to continue.",
     "sources": [
-      "https://openai.com/index/introducing-stargate-uae/",
-      "https://aral.instap.net/reports?topic_id=22258815181252811"
+      "https://openai.com/index/introducing-stargate-uae/"
     ]
   },
   {
@@ -378,10 +372,9 @@
     ],
     "relationship_type": "infrastructure deal",
     "summary": "Stargate Norway was announced with OpenAI as a prospective initial offtaker.",
-    "current_status_progress": "Cancelled by OpenAI in April 2026 according to Nscale S-1/Bloomberg reporting carried by Aral; Microsoft agreed to take over the Norway capacity.",
+    "current_status_progress": "Cancelled by OpenAI in April 2026 according to Nscale S-1/Bloomberg reporting; Microsoft agreed to take over the Norway capacity.",
     "sources": [
-      "https://openai.com/index/introducing-stargate-norway/",
-      "https://aral.instap.net/reports?topic_id=55521525825288524"
+      "https://openai.com/index/introducing-stargate-norway/"
     ]
   },
   {
@@ -394,10 +387,9 @@
     ],
     "relationship_type": "infrastructure deal",
     "summary": "Stargate UK announcement contemplated OpenAI GPU offtake from Nscale infrastructure.",
-    "current_status_progress": "OpenAI cancelled the Nscale UK plan in April 2026 according to Nscale S-1/Bloomberg reporting carried by Aral; Google was reportedly positioned as replacement.",
+    "current_status_progress": "OpenAI cancelled the Nscale UK plan in April 2026 according to Nscale S-1/Bloomberg reporting; Google was reportedly positioned as replacement.",
     "sources": [
-      "https://openai.com/index/introducing-stargate-uk/",
-      "https://aral.instap.net/reports?topic_id=55521525825288524"
+      "https://openai.com/index/introducing-stargate-uk/"
     ]
   },
   {

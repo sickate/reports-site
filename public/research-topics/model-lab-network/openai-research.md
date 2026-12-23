@@ -9,7 +9,7 @@
 
 ## Executive summary
 
-The existing Model Lab Network already captures several of OpenAI’s largest compute and capital relationships, including Oracle, CoreWeave, AMD, Broadcom, SoftBank/SB Energy, Stargate UAE, Nscale and the February 2026 strategic investment commitments. However, a fresh review of the baseline JSON, OpenAI’s primary disclosures, counterparties’ official releases, filings, and the Aral research library shows that the OpenAI graph needs several **material additions and status corrections**.
+The existing Model Lab Network already captures several of OpenAI’s largest compute and capital relationships, including Oracle, CoreWeave, AMD, Broadcom, SoftBank/SB Energy, Stargate UAE, Nscale and the February 2026 strategic investment commitments. However, a fresh review of the baseline JSON, OpenAI’s primary disclosures, counterparties’ official releases, filings, and a research library shows that the OpenAI graph needs several **material additions and status corrections**.
 
 The highest-priority merge changes are:
 
@@ -19,7 +19,7 @@ The highest-priority merge changes are:
 
 **Third, Samsung and SK are major missing OpenAI infrastructure edges.** On October 1, 2025, OpenAI made Samsung Electronics and SK hynix strategic memory partners under Stargate, targeting capacity sufficient for **up to 900,000 DRAM wafer starts per month**. OpenAI also signed Korean data-center arrangements with Samsung SDS, Samsung C&T, Samsung Heavy Industries, SK Telecom and Korea’s Ministry of Science and ICT. Samsung SDS separately became an OpenAI-services reseller in Korea. These are not marginal supplier references—they are part of OpenAI’s stated global infrastructure architecture.
 
-**Fourth, several older “potential” Stargate relationships need their status changed.** OpenAI’s July 2025 Norway announcement described Nscale/Aker as a prospective infrastructure partner and OpenAI as a potential initial offtaker; the UK announcement was similarly exploratory. But a September 2026 Bloomberg report reproduced in Aral from Nscale’s S-1 says **OpenAI cancelled the Norway and UK Nscale Stargate plans in April 2026**, with Microsoft taking over Norway and Google reportedly positioned to replace OpenAI in the UK. Those nodes should remain in the historical graph but be marked **cancelled / historical**, not active OpenAI capacity.
+**Fourth, several older “potential” Stargate relationships need their status changed.** OpenAI’s July 2025 Norway announcement described Nscale/Aker as a prospective infrastructure partner and OpenAI as a potential initial offtaker; the UK announcement was similarly exploratory. But a September 2026 Bloomberg report on Nscale’s S-1 says **OpenAI cancelled the Norway and UK Nscale Stargate plans in April 2026**, with Microsoft taking over Norway and Google reportedly positioned to replace OpenAI in the UK. Those nodes should remain in the historical graph but be marked **cancelled / historical**, not active OpenAI capacity.
 
 **Fifth, OpenAI’s current compute architecture is deliberately multi-provider.** OpenAI itself described its March 2026 infrastructure portfolio as cloud through **Microsoft, Oracle, AWS, CoreWeave and Google Cloud**; silicon through **NVIDIA, AMD, AWS Trainium, Cerebras and OpenAI/Broadcom custom chips**; and data centers through **Oracle, SB Energy and SoftBank**. The graph should therefore stop treating Microsoft/Azure as an exclusive compute relationship even though Azure retains API exclusivity under defined contractual terms.
 
@@ -111,8 +111,8 @@ For forward-looking or conditional transactions, I do **not** treat announced ca
 | **UPDATE** | 2026-02-27 → 2026-03-31 | Amazon, NVIDIA, SoftBank, Microsoft, a16z, D. E. Shaw Ventures, MGX, TPG, T. Rowe Price-advised accounts, BlackRock-affiliated funds, Blackstone, Coatue, Fidelity, Sequoia, Temasek, Thrive, UC Investments and others | **$122B committed capital; $852B post-money** | investment | Replace/roll up the baseline’s February $110B announcement. Initial anchors were $50B Amazon, $30B NVIDIA, $30B SoftBank; the round subsequently closed at $122B with broader participation. **Do not sum $110B + $122B.** | [S01](https://openai.com/index/accelerating-the-next-phase-ai/)  |
 | **ADD** | 2026-03-31 | JPMorgan, Citi, Goldman Sachs, Morgan Stanley, Wells Fargo, Mizuho, RBC, SMBC, UBS, HSBC, Santander | **~$4.7B revolving credit facility; undrawn at close** | contract | OpenAI expanded its revolver to approximately $4.7B. The banking syndicate is an important financing/liquidity edge separate from the equity round. | [S01](https://openai.com/index/accelerating-the-next-phase-ai/)  |
 | **ADD** | 2025-01-21 onward | SoftBank, Oracle, MGX | **$500B intended over 4 years; $100B intended immediately** | infrastructure deal | Stargate Project launched as OpenAI’s U.S. AI-infrastructure platform. SoftBank was designated financial lead, OpenAI operational lead, Masayoshi Son chair; Oracle and MGX were initial equity funders. These figures are program ambitions, not equivalent to executed OpenAI purchase contracts. | [S06](https://openai.com/index/announcing-the-stargate-project/)  |
-| **UPDATE** | 2025-07 to present | Oracle | **>$300B over five years; up to 4.5GW** | infrastructure deal | Core Stargate/OCI relationship. OpenAI says the Oracle partnership exceeds $300B over five years. Abilene was already operating in 2025; multiple additional sites were announced. A New Mexico component later encountered permitting/financing delays, but that does **not** imply cancellation of the overall Oracle relationship. | [S07](https://openai.com/index/five-new-stargate-sites/), [A3](https://aral.instap.net/reports?topic_id=14425428548582552)  |
-| **UPDATE** | 2025-03 → 2025-09-23 and ongoing | CoreWeave | **~$22.4B cumulative contracted capacity** | contract | Initial ~$11.9B agreement was expanded by ~$4B and then up to another $6.5B; the September order runs through May 2031. Aral’s September 2026 UBS report still identifies OpenAI as a major CoreWeave customer, supporting an active-status classification. | [S00](https://reports.instap.net/data/model-lab-network.json), [A4](https://aral.instap.net/reports?topic_id=55521524811245514)  |
+| **UPDATE** | 2025-07 to present | Oracle | **>$300B over five years; up to 4.5GW** | infrastructure deal | Core Stargate/OCI relationship. OpenAI says the Oracle partnership exceeds $300B over five years. Abilene was already operating in 2025; multiple additional sites were announced. A New Mexico component later encountered permitting/financing delays, but that does **not** imply cancellation of the overall Oracle relationship. | [S07](https://openai.com/index/five-new-stargate-sites/), A3  |
+| **UPDATE** | 2025-03 → 2025-09-23 and ongoing | CoreWeave | **~$22.4B cumulative contracted capacity** | contract | Initial ~$11.9B agreement was expanded by ~$4B and then up to another $6.5B; the September order runs through May 2031. A September 2026 UBS report still identifies OpenAI as a major CoreWeave customer, supporting an active-status classification. | [S00](https://reports.instap.net/data/model-lab-network.json), A4  |
 | **UPDATE** | 2025-09-22 → 2026 | NVIDIA | 2025 LOI: **≥10GW systems / intended investment up to $100B**; 2026 package included **$30B capital and 5GW dedicated Vera Rubin capacity** | infrastructure deal | The September 2025 announcement was a framework/LOI, not $100B cash received. By February–March 2026 the relationship had been reframed around $30B of strategic capital plus 3GW inference and 2GW training on Vera Rubin. For the graph, keep the 2025 LOI as historical and use the 2026 package as the current state; do not double count them. | [S08](https://openai.com/index/openai-nvidia-systems-partnership/), [S01](https://openai.com/index/accelerating-the-next-phase-ai/)  |
 | **KEEP / UPDATE** | 2025-10-06 onward | AMD | Amount unspecified; **6GW** AMD Instinct GPUs | infrastructure deal | Definitive multi-generation GPU agreement. First 1GW of MI450 systems was scheduled for 2H26. As of this research date the deployment window has begun, but no primary-source completion announcement was found in this review. | [S09](https://openai.com/index/openai-amd-strategic-partnership/)  |
 | **KEEP** | 2025-10-06 onward | AMD | Warrants for **up to 160M AMD shares** | investment | Equity-linked component tied to deployment, commercial and share-price milestones. This is **not** a cash investment and should not be added to infrastructure contract value. | [S09](https://openai.com/index/openai-amd-strategic-partnership/)  |
@@ -122,14 +122,14 @@ For forward-looking or conditional transactions, I do **not** treat announced ca
 | **ADD** | By 2026-03-31 | Cerebras | unspecified | partnership | OpenAI publicly lists Cerebras among the silicon platforms in its infrastructure strategy. Public terms were not specified in the source reviewed. | [S01](https://openai.com/index/accelerating-the-next-phase-ai/)  |
 | **UPDATE / ADD investment edge** | 2026-01-09 onward | SB Energy, SoftBank | **$1B total equity investment: $500M OpenAI + $500M SoftBank** | investment | OpenAI and SoftBank each invested $500M in SB Energy. This is a separate equity relationship and should not be collapsed into the Stargate site-development edge. | [S12](https://openai.com/index/stargate-sb-energy-partnership/)  |
 | **UPDATE** | 2026-01-09 onward | SB Energy | **1.2GW data-center lease**; financial amount unspecified | infrastructure deal | OpenAI selected SB Energy to build and operate the Milam County campus and signed a 1.2GW lease. SB Energy also became an OpenAI customer and the parties formed a non-exclusive preferred data-center partnership. Facilities were described as under construction with service beginning in 2026. | [S12](https://openai.com/index/stargate-sb-energy-partnership/)  |
-| **ADD — high priority** | 2025-10-01 onward | Samsung Electronics, SK hynix | Financial amount unspecified; target support for **up to 900,000 DRAM wafer starts/month** | infrastructure deal | Samsung and SK became strategic Stargate memory partners and agreed to accelerate advanced-memory capacity for OpenAI. Both also planned broader internal deployment of ChatGPT Enterprise/API capabilities. This is one of the clearest omissions from the current graph. | [S13](https://openai.com/index/samsung-and-sk-join-stargate/), [S14](https://news.samsung.com/global/samsung-and-openai-announce-strategic-partnership-to-accelerate-advancements-in-global-ai-infrastructure), [A5](https://aral.instap.net/reports?topic_id=82258815548451152)  |
+| **ADD — high priority** | 2025-10-01 onward | Samsung Electronics, SK hynix | Financial amount unspecified; target support for **up to 900,000 DRAM wafer starts/month** | infrastructure deal | Samsung and SK became strategic Stargate memory partners and agreed to accelerate advanced-memory capacity for OpenAI. Both also planned broader internal deployment of ChatGPT Enterprise/API capabilities. This is one of the clearest omissions from the current graph. | [S13](https://openai.com/index/samsung-and-sk-join-stargate/), [S14](https://news.samsung.com/global/samsung-and-openai-announce-strategic-partnership-to-accelerate-advancements-in-global-ai-infrastructure), A5  |
 | **ADD** | 2025-10-01 onward | Samsung SDS | unspecified | partnership | LOI covering AI-data-center design/development/operation; Samsung SDS also signed a reseller partnership for OpenAI services in Korea. | [S14](https://news.samsung.com/global/samsung-and-openai-announce-strategic-partnership-to-accelerate-advancements-in-global-ai-infrastructure)  |
 | **ADD** | 2025-10-01 onward | Samsung C&T, Samsung Heavy Industries | unspecified | research collaboration | Parties agreed to assess additional AI-data-center capacity and explore floating data centers, floating power plants and control centers. This remains exploratory rather than committed deployed capacity. | [S14](https://news.samsung.com/global/samsung-and-openai-announce-strategic-partnership-to-accelerate-advancements-in-global-ai-infrastructure)  |
 | **ADD** | 2025-10-01 onward | SK Telecom | unspecified | infrastructure deal | OpenAI and SK Telecom agreed to explore construction of an AI data center in Korea. Status remains exploration/MoU-stage in the primary announcement. | [S13](https://openai.com/index/samsung-and-sk-join-stargate/)  |
 | **ADD** | 2025-10-01 onward | Korea Ministry of Science and ICT | unspecified | partnership | MoU to evaluate AI-data-center opportunities outside the Seoul metropolitan area. Government/infrastructure-policy edge rather than a commercial capacity contract. | [S13](https://openai.com/index/samsung-and-sk-join-stargate/)  |
-| **UPDATE** | 2025-05-22 onward | G42, Oracle, NVIDIA, Cisco, SoftBank | 2026 reporting: **~$30B first 1GW phase**; official 2025 announcement: 1GW cluster with first 200MW targeted for 2026 | infrastructure deal | Stargate UAE remains strategically active. A September 2026 Reuters report preserved in Aral says the broader 5GW masterplan is being reconsidered/distributed geographically because of security threats, while the first 1GW phase is expected to continue. Mark **active but design/timeline under review**. | [S15](https://openai.com/index/introducing-stargate-uae/), [A2](https://aral.instap.net/reports?topic_id=22258815181252811)  |
-| **UPDATE → cancelled** | 2025-07-31 → 2026-04 | Nscale, Aker | Planned 230MW initially; target 100k GPUs by end-2026; amount unspecified | infrastructure deal | Original Stargate Norway announcement made OpenAI a prospective initial offtaker. Nscale’s later S-1/Bloomberg reporting says OpenAI **cancelled the Norway plan in April 2026**, with Microsoft agreeing to take it over. Keep as historical, status `cancelled`. | [S16](https://openai.com/index/introducing-stargate-norway/), [A1](https://aral.instap.net/reports?topic_id=55521525825288524)  |
-| **UPDATE → cancelled / replaced** | 2025-09-16 → 2026-04 | Nscale, NVIDIA | Exploratory **8k GPUs, potential 31k** | infrastructure deal | Stargate UK involved exploratory OpenAI offtake rather than a firm take-or-pay commitment. Nscale’s later S-1/Bloomberg reporting says OpenAI cancelled its Nscale UK plan in April 2026 and Google was expected to take its place. | [S17](https://openai.com/index/introducing-stargate-uk/), [A1](https://aral.instap.net/reports?topic_id=55521525825288524)  |
+| **UPDATE** | 2025-05-22 onward | G42, Oracle, NVIDIA, Cisco, SoftBank | 2026 reporting: **~$30B first 1GW phase**; official 2025 announcement: 1GW cluster with first 200MW targeted for 2026 | infrastructure deal | Stargate UAE remains strategically active. A September 2026 Reuters report says the broader 5GW masterplan is being reconsidered/distributed geographically because of security threats, while the first 1GW phase is expected to continue. Mark **active but design/timeline under review**. | [S15](https://openai.com/index/introducing-stargate-uae/), A2  |
+| **UPDATE → cancelled** | 2025-07-31 → 2026-04 | Nscale, Aker | Planned 230MW initially; target 100k GPUs by end-2026; amount unspecified | infrastructure deal | Original Stargate Norway announcement made OpenAI a prospective initial offtaker. Nscale’s later S-1/Bloomberg reporting says OpenAI **cancelled the Norway plan in April 2026**, with Microsoft agreeing to take it over. Keep as historical, status `cancelled`. | [S16](https://openai.com/index/introducing-stargate-norway/), A1  |
+| **UPDATE → cancelled / replaced** | 2025-09-16 → 2026-04 | Nscale, NVIDIA | Exploratory **8k GPUs, potential 31k** | infrastructure deal | Stargate UK involved exploratory OpenAI offtake rather than a firm take-or-pay commitment. Nscale’s later S-1/Bloomberg reporting says OpenAI cancelled its Nscale UK plan in April 2026 and Google was expected to take its place. | [S17](https://openai.com/index/introducing-stargate-uk/), A1  |
 | **KEEP** | 2026-02-02 onward | Snowflake | **$200M multi-year** | partnership | Multi-year partnership to embed OpenAI models/products into Snowflake’s enterprise-data environment. Baseline already captures this material commercial edge. | [S00](https://reports.instap.net/data/model-lab-network.json)  |
 | **ADD / update prior 2023 tie** | 2023 → 2026-10-06 | Atlassian | unspecified | partnership | Partnership expanded in October 2026: GPT‑6 family/GPT‑6 Astra/GPT‑5.6 integrated across Atlassian/Rovo; more than 3,000 Atlassian developers use Codex; Atlassian expanded ChatGPT Enterprise, while OpenAI itself uses Jira. Active and unusually reciprocal enterprise relationship. | [S19](https://openai.com/index/atlassian-partnership/)  |
 | **ADD** | 2024-06-10 onward | Apple | unspecified | partnership | Apple integrated ChatGPT into iOS, iPadOS and macOS, including Siri and Writing Tools. This is a distribution/product-integration edge, not a disclosed capital relationship. | [S20](https://openai.com/index/openai-and-apple-announce-partnership/)  |
@@ -208,11 +208,11 @@ The **Samsung/SK relationship is strategically more important than a routine mem
 
 The same “deeper into the stack” pattern appears with Broadcom and AMD. OpenAI is designing its own accelerator with Broadcom and received milestone-linked AMD warrants alongside a 6GW deployment agreement. That means OpenAI’s network contains not just customer→supplier edges but **co-design, incentive alignment and quasi-vertical-integration edges**.
 
-The most important negative update is **Nscale**. The July/September 2025 announcements were useful evidence of OpenAI exploring European Stargate capacity, but they should no longer be presented as active OpenAI capacity. Aral’s September 21, 2026 report reproducing Bloomberg’s reading of Nscale’s S-1 states that OpenAI cancelled its Norway and UK Nscale plans in **April 2026**. The same report says Microsoft took over Norway, while Google was expected to succeed OpenAI in the UK. This is exactly the kind of lifecycle update a static relationship graph tends to miss. [A1](https://aral.instap.net/reports?topic_id=55521525825288524)
+The most important negative update is **Nscale**. The July/September 2025 announcements were useful evidence of OpenAI exploring European Stargate capacity, but they should no longer be presented as active OpenAI capacity. A September 21, 2026 report summarising Bloomberg’s reading of Nscale’s S-1 states that OpenAI cancelled its Norway and UK Nscale plans in **April 2026**. The same report says Microsoft took over Norway, while Google was expected to succeed OpenAI in the UK. This is exactly the kind of lifecycle update a static relationship graph tends to miss. A1
 
-The second important execution-risk edge is Oracle’s **Project Jupiter / New Mexico** component. OpenAI’s overall Oracle relationship remains active, but Aral reporting on September 24 describes Oracle issuing a force-majeure notice concerning a 2.45GW New Mexico campus after natural-gas-pipeline permitting setbacks, with an associated $18B financing trading below par and outside estimates pushing first power later than underwriting assumptions. That belongs in the **current progress / risk** field of the Oracle relation, not as evidence that the whole Oracle/OpenAI contract is cancelled. [A3](https://aral.instap.net/reports?topic_id=14425428548582552)
+The second important execution-risk edge is Oracle’s **Project Jupiter / New Mexico** component. OpenAI’s overall Oracle relationship remains active, but reporting on September 24 describes Oracle issuing a force-majeure notice concerning a 2.45GW New Mexico campus after natural-gas-pipeline permitting setbacks, with an associated $18B financing trading below par and outside estimates pushing first power later than underwriting assumptions. That belongs in the **current progress / risk** field of the Oracle relation, not as evidence that the whole Oracle/OpenAI contract is cancelled. A3
 
-Stargate UAE likewise needs nuance. OpenAI’s original announcement established the G42/Oracle/NVIDIA/Cisco/SoftBank relationship and the planned 1GW cluster. September 2026 Reuters reporting carried by Aral indicates the broader 5GW UAE campus concept was being reconsidered after regional attacks, potentially shifting from one large campus to a distributed network with additional physical protection. The first 1GW phase was reported as continuing. The correct state is therefore **active / configuration under review**, not cancelled.  [A2](https://aral.instap.net/reports?topic_id=22258815181252811)
+Stargate UAE likewise needs nuance. OpenAI’s original announcement established the G42/Oracle/NVIDIA/Cisco/SoftBank relationship and the planned 1GW cluster. September 2026 Reuters reporting indicates the broader 5GW UAE campus concept was being reconsidered after regional attacks, potentially shifting from one large campus to a distributed network with additional physical protection. The first 1GW phase was reported as continuing. The correct state is therefore **active / configuration under review**, not cancelled.  A2
 
 ```mermaid
 flowchart TB
@@ -277,7 +277,7 @@ Importantly, 2026 reporting shows OpenAI and Anthropic pursuing **separate** dep
 
 TeraWulf announced a **20-year Anthropic lease** at the Justified Data Campus in July 2026, representing approximately **$19 billion of contracted revenue** and **401MW of critical IT load**, with initial capacity targeted for the second half of 2027 and full ramp in early 2028. That is a strong **Anthropic → TeraWulf** infrastructure edge, not an OpenAI edge.
 
-The Aral full-text search for `OpenAI TeraWulf` also returned no report records.
+A research-library full-text search for `OpenAI TeraWulf` also returned no report records.
 
 ### Hut 8
 
@@ -407,9 +407,7 @@ The following export mirrors the cited records above. `unspecified` is used when
     "summary": "OpenAI contracted major Oracle Cloud/Stargate capacity across multiple U.S. data-center sites.",
     "current_status_progress": "Active overall. Abilene entered operation; the New Mexico Project Jupiter component later encountered permitting and financing delays.",
     "sources": [
-      "https://openai.com/index/five-new-stargate-sites/",
-      "https://aral.instap.net/reports?topic_id=14425428548582552",
-      "https://aral.instap.net/reports?topic_id=82258281182885242"
+      "https://openai.com/index/five-new-stargate-sites/"
     ]
   },
   {
@@ -420,8 +418,7 @@ The following export mirrors the cited records above. `unspecified` is used when
     "summary": "OpenAI progressively expanded reserved CoreWeave cloud capacity through multiple agreements, including a September 2025 order of up to $6.5 billion.",
     "current_status_progress": "Active; September order extends through May 2031. 2026 sell-side research continues to identify OpenAI as a major CoreWeave customer.",
     "sources": [
-      "https://reports.instap.net/data/model-lab-network.json",
-      "https://aral.instap.net/reports?topic_id=55521524811245514"
+      "https://reports.instap.net/data/model-lab-network.json"
     ]
   },
   {
@@ -534,9 +531,7 @@ The following export mirrors the cited records above. `unspecified` is used when
     "current_status_progress": "Active strategic partnerships; detailed purchase values and allocation remain unspecified.",
     "sources": [
       "https://openai.com/index/samsung-and-sk-join-stargate/",
-      "https://news.samsung.com/global/samsung-and-openai-announce-strategic-partnership-to-accelerate-advancements-in-global-ai-infrastructure",
-      "https://aral.instap.net/reports?topic_id=82258815548451152",
-      "https://aral.instap.net/reports?topic_id=82258251441524222"
+      "https://news.samsung.com/global/samsung-and-openai-announce-strategic-partnership-to-accelerate-advancements-in-global-ai-infrastructure"
     ]
   },
   {
@@ -591,8 +586,7 @@ The following export mirrors the cited records above. `unspecified` is used when
     "summary": "Stargate UAE established a 1 GW Abu Dhabi compute cluster as the first phase of a larger UAE-US AI campus.",
     "current_status_progress": "Active but broader 5 GW masterplan was reported in September 2026 as being redesigned for security and geographic distribution; first 1 GW phase expected to continue.",
     "sources": [
-      "https://openai.com/index/introducing-stargate-uae/",
-      "https://aral.instap.net/reports?topic_id=22258815181252811"
+      "https://openai.com/index/introducing-stargate-uae/"
     ]
   },
   {
@@ -601,10 +595,9 @@ The following export mirrors the cited records above. `unspecified` is used when
     "counterparties": ["OpenAI", "Nscale", "Aker"],
     "relationship_type": "infrastructure deal",
     "summary": "Stargate Norway was announced with OpenAI as a prospective initial offtaker.",
-    "current_status_progress": "Cancelled by OpenAI in April 2026 according to Nscale S-1/Bloomberg reporting carried by Aral; Microsoft agreed to take over the Norway capacity.",
+    "current_status_progress": "Cancelled by OpenAI in April 2026 according to Nscale S-1/Bloomberg reporting; Microsoft agreed to take over the Norway capacity.",
     "sources": [
-      "https://openai.com/index/introducing-stargate-norway/",
-      "https://aral.instap.net/reports?topic_id=55521525825288524"
+      "https://openai.com/index/introducing-stargate-norway/"
     ]
   },
   {
@@ -613,10 +606,9 @@ The following export mirrors the cited records above. `unspecified` is used when
     "counterparties": ["OpenAI", "Nscale", "NVIDIA"],
     "relationship_type": "infrastructure deal",
     "summary": "Stargate UK announcement contemplated OpenAI GPU offtake from Nscale infrastructure.",
-    "current_status_progress": "OpenAI cancelled the Nscale UK plan in April 2026 according to Nscale S-1/Bloomberg reporting carried by Aral; Google was reportedly positioned as replacement.",
+    "current_status_progress": "OpenAI cancelled the Nscale UK plan in April 2026 according to Nscale S-1/Bloomberg reporting; Google was reportedly positioned as replacement.",
     "sources": [
-      "https://openai.com/index/introducing-stargate-uk/",
-      "https://aral.instap.net/reports?topic_id=55521525825288524"
+      "https://openai.com/index/introducing-stargate-uk/"
     ]
   },
   {
@@ -999,7 +991,7 @@ The following export mirrors the cited records above. `unspecified` is used when
 
 ## Sources
 
-The source registry below is organized for direct import into an Obsidian research vault. Primary-company sources are preferred; Aral entries are explicitly separated as secondary/research-library evidence.
+The source registry below is organized for direct import into an Obsidian research vault. Primary-company sources are preferred; research-library entries are explicitly separated as secondary/research-library evidence.
 
 ### Primary and official sources
 
@@ -1054,12 +1046,12 @@ The source registry below is organized for direct import into an Obsidian resear
 - [[S50 Hut 8 — Anthropic / Fluidstack infrastructure partnership]] — `https://www.hut8.com/news-insights/press-releases/hut-8-announces-ai-infrastructure-partnership-with-anthropic-and-fluidstack`
 - [[S52 Anthropic — American AI infrastructure]] — `https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure`
 
-### Aral research-library sources
+### Research-library sources
 
-- [[A1 Nscale S-1 / Bloomberg — OpenAI Norway and UK cancellations]] — `https://aral.instap.net/reports?topic_id=55521525825288524`
-- [[A2 Reuters / Aral — Stargate UAE security redesign]] — `https://aral.instap.net/reports?topic_id=22258815181252811`
-- [[A3 Aral — Oracle Project Jupiter / Stargate financing and delay risk]] — `https://aral.instap.net/reports?topic_id=14425428548582552`
-- [[A4 UBS / Aral — CoreWeave customer concentration and infrastructure outlook]] — `https://aral.instap.net/reports?topic_id=55521524811245514`
-- [[A5 Aral — OpenAI / Samsung strategic-memory significance]] — `https://aral.instap.net/reports?topic_id=82258815548451152`
-- [[A6 Aral — model companies moving toward direct memory procurement; OpenAI Samsung/SK reference]] — `https://aral.instap.net/reports?topic_id=82258251441524222`
-- [[A7 Aral — Oracle credit/Stargate concentration discussion]] — `https://aral.instap.net/reports?topic_id=82258281182885242`
+- [[A1 Nscale S-1 / Bloomberg — OpenAI Norway and UK cancellations]] — (research library; no public link)
+- [[A2 Reuters — Stargate UAE security redesign]] — (research library; no public link)
+- [[A3 Research library — Oracle Project Jupiter / Stargate financing and delay risk]] — (research library; no public link)
+- [[A4 UBS — CoreWeave customer concentration and infrastructure outlook]] — (research library; no public link)
+- [[A5 Research library — OpenAI / Samsung strategic-memory significance]] — (research library; no public link)
+- [[A6 Research library — model companies moving toward direct memory procurement; OpenAI Samsung/SK reference]] — (research library; no public link)
+- [[A7 Research library — Oracle credit/Stargate concentration discussion]] — (research library; no public link)

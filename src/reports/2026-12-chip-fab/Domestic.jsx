@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { ArrowRight, ArrowUpRight, ChevronRight, ArrowDownUp } from 'lucide-react';
-import { categories, companies, asOf, resultsFor, transactions, aralTheme } from './domestic.js';
+import { categories, companies, asOf, resultsFor, transactions } from './domestic.js';
 import { stages } from './catalog.js';
 import { LocalBench } from './Capability.jsx';
 import { sectorTopics } from './capabilityData.js';
@@ -300,14 +300,10 @@ export default function Domestic({ params, show, openStage }) {
           <CompanyFile firm={firm} sector={sector} choose={choose} onSector={select} />
         </div>
         <footer>
-          按{' '}
-          <a href={aralTheme} target="_blank" rel="noreferrer">
-            Aral 半导体制造主题 ↗
-          </a>{' '}
-          整理，更新至 {asOf}。13 个一级环节及 1
+          按研究资料库的半导体制造主题整理，更新至 {asOf}。13 个一级环节及 1
           个中道封装子环节，跨领域企业按证券代码去重。分类和工艺关联不证明供货或国产化比例。箭头从供应商指向客户，历史披露不代表持续订单。
           <p>
-            财务数据来自 Aral 收录的上市公司定期报告，使用人民币合并口径，不能视为某类芯片的销售额。前三季为
+            财务数据来自上市公司定期报告，使用人民币合并口径，不能视为某类芯片的销售额。前三季为
             1–9 月累计，营收同比按上年同期间计算，缺失显示「—」。
           </p>
         </footer>

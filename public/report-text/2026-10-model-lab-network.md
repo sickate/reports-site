@@ -3189,7 +3189,7 @@ Fully diluted equity reported in ASML's year-end IFRS financial statements befor
 
 ## Executive summary
 
-The existing Model Lab Network already captures several of OpenAI’s largest compute and capital relationships, including Oracle, CoreWeave, AMD, Broadcom, SoftBank/SB Energy, Stargate UAE, Nscale and the February 2026 strategic investment commitments. However, a fresh review of the baseline JSON, OpenAI’s primary disclosures, counterparties’ official releases, filings, and the Aral research library shows that the OpenAI graph needs several **material additions and status corrections**.
+The existing Model Lab Network already captures several of OpenAI’s largest compute and capital relationships, including Oracle, CoreWeave, AMD, Broadcom, SoftBank/SB Energy, Stargate UAE, Nscale and the February 2026 strategic investment commitments. However, a fresh review of the baseline JSON, OpenAI’s primary disclosures, counterparties’ official releases, filings, and a research library shows that the OpenAI graph needs several **material additions and status corrections**.
 
 The highest-priority merge changes are:
 
@@ -3199,7 +3199,7 @@ The highest-priority merge changes are:
 
 **Third, Samsung and SK are major missing OpenAI infrastructure edges.** On October 1, 2025, OpenAI made Samsung Electronics and SK hynix strategic memory partners under Stargate, targeting capacity sufficient for **up to 900,000 DRAM wafer starts per month**. OpenAI also signed Korean data-center arrangements with Samsung SDS, Samsung C&T, Samsung Heavy Industries, SK Telecom and Korea’s Ministry of Science and ICT. Samsung SDS separately became an OpenAI-services reseller in Korea. These are not marginal supplier references—they are part of OpenAI’s stated global infrastructure architecture.
 
-**Fourth, several older “potential” Stargate relationships need their status changed.** OpenAI’s July 2025 Norway announcement described Nscale/Aker as a prospective infrastructure partner and OpenAI as a potential initial offtaker; the UK announcement was similarly exploratory. But a September 2026 Bloomberg report reproduced in Aral from Nscale’s S-1 says **OpenAI cancelled the Norway and UK Nscale Stargate plans in April 2026**, with Microsoft taking over Norway and Google reportedly positioned to replace OpenAI in the UK. Those nodes should remain in the historical graph but be marked **cancelled / historical**, not active OpenAI capacity.
+**Fourth, several older “potential” Stargate relationships need their status changed.** OpenAI’s July 2025 Norway announcement described Nscale/Aker as a prospective infrastructure partner and OpenAI as a potential initial offtaker; the UK announcement was similarly exploratory. But a September 2026 Bloomberg report on Nscale’s S-1 says **OpenAI cancelled the Norway and UK Nscale Stargate plans in April 2026**, with Microsoft taking over Norway and Google reportedly positioned to replace OpenAI in the UK. Those nodes should remain in the historical graph but be marked **cancelled / historical**, not active OpenAI capacity.
 
 **Fifth, OpenAI’s current compute architecture is deliberately multi-provider.** OpenAI itself described its March 2026 infrastructure portfolio as cloud through **Microsoft, Oracle, AWS, CoreWeave and Google Cloud**; silicon through **NVIDIA, AMD, AWS Trainium, Cerebras and OpenAI/Broadcom custom chips**; and data centers through **Oracle, SB Energy and SoftBank**. The graph should therefore stop treating Microsoft/Azure as an exclusive compute relationship even though Azure retains API exclusivity under defined contractual terms.
 
@@ -3291,8 +3291,8 @@ For forward-looking or conditional transactions, I do **not** treat announced ca
 | **UPDATE** | 2026-02-27 → 2026-03-31 | Amazon, NVIDIA, SoftBank, Microsoft, a16z, D. E. Shaw Ventures, MGX, TPG, T. Rowe Price-advised accounts, BlackRock-affiliated funds, Blackstone, Coatue, Fidelity, Sequoia, Temasek, Thrive, UC Investments and others | **$122B committed capital; $852B post-money** | investment | Replace/roll up the baseline’s February $110B announcement. Initial anchors were $50B Amazon, $30B NVIDIA, $30B SoftBank; the round subsequently closed at $122B with broader participation. **Do not sum $110B + $122B.** | [S01](https://openai.com/index/accelerating-the-next-phase-ai/)  |
 | **ADD** | 2026-03-31 | JPMorgan, Citi, Goldman Sachs, Morgan Stanley, Wells Fargo, Mizuho, RBC, SMBC, UBS, HSBC, Santander | **~$4.7B revolving credit facility; undrawn at close** | contract | OpenAI expanded its revolver to approximately $4.7B. The banking syndicate is an important financing/liquidity edge separate from the equity round. | [S01](https://openai.com/index/accelerating-the-next-phase-ai/)  |
 | **ADD** | 2025-01-21 onward | SoftBank, Oracle, MGX | **$500B intended over 4 years; $100B intended immediately** | infrastructure deal | Stargate Project launched as OpenAI’s U.S. AI-infrastructure platform. SoftBank was designated financial lead, OpenAI operational lead, Masayoshi Son chair; Oracle and MGX were initial equity funders. These figures are program ambitions, not equivalent to executed OpenAI purchase contracts. | [S06](https://openai.com/index/announcing-the-stargate-project/)  |
-| **UPDATE** | 2025-07 to present | Oracle | **>$300B over five years; up to 4.5GW** | infrastructure deal | Core Stargate/OCI relationship. OpenAI says the Oracle partnership exceeds $300B over five years. Abilene was already operating in 2025; multiple additional sites were announced. A New Mexico component later encountered permitting/financing delays, but that does **not** imply cancellation of the overall Oracle relationship. | [S07](https://openai.com/index/five-new-stargate-sites/), [A3](https://aral.instap.net/reports?topic_id=14425428548582552)  |
-| **UPDATE** | 2025-03 → 2025-09-23 and ongoing | CoreWeave | **~$22.4B cumulative contracted capacity** | contract | Initial ~$11.9B agreement was expanded by ~$4B and then up to another $6.5B; the September order runs through May 2031. Aral’s September 2026 UBS report still identifies OpenAI as a major CoreWeave customer, supporting an active-status classification. | [S00](https://reports.instap.net/data/model-lab-network.json), [A4](https://aral.instap.net/reports?topic_id=55521524811245514)  |
+| **UPDATE** | 2025-07 to present | Oracle | **>$300B over five years; up to 4.5GW** | infrastructure deal | Core Stargate/OCI relationship. OpenAI says the Oracle partnership exceeds $300B over five years. Abilene was already operating in 2025; multiple additional sites were announced. A New Mexico component later encountered permitting/financing delays, but that does **not** imply cancellation of the overall Oracle relationship. | [S07](https://openai.com/index/five-new-stargate-sites/), A3  |
+| **UPDATE** | 2025-03 → 2025-09-23 and ongoing | CoreWeave | **~$22.4B cumulative contracted capacity** | contract | Initial ~$11.9B agreement was expanded by ~$4B and then up to another $6.5B; the September order runs through May 2031. A September 2026 UBS report still identifies OpenAI as a major CoreWeave customer, supporting an active-status classification. | [S00](https://reports.instap.net/data/model-lab-network.json), A4  |
 | **UPDATE** | 2025-09-22 → 2026 | NVIDIA | 2025 LOI: **≥10GW systems / intended investment up to $100B**; 2026 package included **$30B capital and 5GW dedicated Vera Rubin capacity** | infrastructure deal | The September 2025 announcement was a framework/LOI, not $100B cash received. By February–March 2026 the relationship had been reframed around $30B of strategic capital plus 3GW inference and 2GW training on Vera Rubin. For the graph, keep the 2025 LOI as historical and use the 2026 package as the current state; do not double count them. | [S08](https://openai.com/index/openai-nvidia-systems-partnership/), [S01](https://openai.com/index/accelerating-the-next-phase-ai/)  |
 | **KEEP / UPDATE** | 2025-10-06 onward | AMD | Amount unspecified; **6GW** AMD Instinct GPUs | infrastructure deal | Definitive multi-generation GPU agreement. First 1GW of MI450 systems was scheduled for 2H26. As of this research date the deployment window has begun, but no primary-source completion announcement was found in this review. | [S09](https://openai.com/index/openai-amd-strategic-partnership/)  |
 | **KEEP** | 2025-10-06 onward | AMD | Warrants for **up to 160M AMD shares** | investment | Equity-linked component tied to deployment, commercial and share-price milestones. This is **not** a cash investment and should not be added to infrastructure contract value. | [S09](https://openai.com/index/openai-amd-strategic-partnership/)  |
@@ -3302,14 +3302,14 @@ For forward-looking or conditional transactions, I do **not** treat announced ca
 | **ADD** | By 2026-03-31 | Cerebras | unspecified | partnership | OpenAI publicly lists Cerebras among the silicon platforms in its infrastructure strategy. Public terms were not specified in the source reviewed. | [S01](https://openai.com/index/accelerating-the-next-phase-ai/)  |
 | **UPDATE / ADD investment edge** | 2026-01-09 onward | SB Energy, SoftBank | **$1B total equity investment: $500M OpenAI + $500M SoftBank** | investment | OpenAI and SoftBank each invested $500M in SB Energy. This is a separate equity relationship and should not be collapsed into the Stargate site-development edge. | [S12](https://openai.com/index/stargate-sb-energy-partnership/)  |
 | **UPDATE** | 2026-01-09 onward | SB Energy | **1.2GW data-center lease**; financial amount unspecified | infrastructure deal | OpenAI selected SB Energy to build and operate the Milam County campus and signed a 1.2GW lease. SB Energy also became an OpenAI customer and the parties formed a non-exclusive preferred data-center partnership. Facilities were described as under construction with service beginning in 2026. | [S12](https://openai.com/index/stargate-sb-energy-partnership/)  |
-| **ADD — high priority** | 2025-10-01 onward | Samsung Electronics, SK hynix | Financial amount unspecified; target support for **up to 900,000 DRAM wafer starts/month** | infrastructure deal | Samsung and SK became strategic Stargate memory partners and agreed to accelerate advanced-memory capacity for OpenAI. Both also planned broader internal deployment of ChatGPT Enterprise/API capabilities. This is one of the clearest omissions from the current graph. | [S13](https://openai.com/index/samsung-and-sk-join-stargate/), [S14](https://news.samsung.com/global/samsung-and-openai-announce-strategic-partnership-to-accelerate-advancements-in-global-ai-infrastructure), [A5](https://aral.instap.net/reports?topic_id=82258815548451152)  |
+| **ADD — high priority** | 2025-10-01 onward | Samsung Electronics, SK hynix | Financial amount unspecified; target support for **up to 900,000 DRAM wafer starts/month** | infrastructure deal | Samsung and SK became strategic Stargate memory partners and agreed to accelerate advanced-memory capacity for OpenAI. Both also planned broader internal deployment of ChatGPT Enterprise/API capabilities. This is one of the clearest omissions from the current graph. | [S13](https://openai.com/index/samsung-and-sk-join-stargate/), [S14](https://news.samsung.com/global/samsung-and-openai-announce-strategic-partnership-to-accelerate-advancements-in-global-ai-infrastructure), A5  |
 | **ADD** | 2025-10-01 onward | Samsung SDS | unspecified | partnership | LOI covering AI-data-center design/development/operation; Samsung SDS also signed a reseller partnership for OpenAI services in Korea. | [S14](https://news.samsung.com/global/samsung-and-openai-announce-strategic-partnership-to-accelerate-advancements-in-global-ai-infrastructure)  |
 | **ADD** | 2025-10-01 onward | Samsung C&T, Samsung Heavy Industries | unspecified | research collaboration | Parties agreed to assess additional AI-data-center capacity and explore floating data centers, floating power plants and control centers. This remains exploratory rather than committed deployed capacity. | [S14](https://news.samsung.com/global/samsung-and-openai-announce-strategic-partnership-to-accelerate-advancements-in-global-ai-infrastructure)  |
 | **ADD** | 2025-10-01 onward | SK Telecom | unspecified | infrastructure deal | OpenAI and SK Telecom agreed to explore construction of an AI data center in Korea. Status remains exploration/MoU-stage in the primary announcement. | [S13](https://openai.com/index/samsung-and-sk-join-stargate/)  |
 | **ADD** | 2025-10-01 onward | Korea Ministry of Science and ICT | unspecified | partnership | MoU to evaluate AI-data-center opportunities outside the Seoul metropolitan area. Government/infrastructure-policy edge rather than a commercial capacity contract. | [S13](https://openai.com/index/samsung-and-sk-join-stargate/)  |
-| **UPDATE** | 2025-05-22 onward | G42, Oracle, NVIDIA, Cisco, SoftBank | 2026 reporting: **~$30B first 1GW phase**; official 2025 announcement: 1GW cluster with first 200MW targeted for 2026 | infrastructure deal | Stargate UAE remains strategically active. A September 2026 Reuters report preserved in Aral says the broader 5GW masterplan is being reconsidered/distributed geographically because of security threats, while the first 1GW phase is expected to continue. Mark **active but design/timeline under review**. | [S15](https://openai.com/index/introducing-stargate-uae/), [A2](https://aral.instap.net/reports?topic_id=22258815181252811)  |
-| **UPDATE → cancelled** | 2025-07-31 → 2026-04 | Nscale, Aker | Planned 230MW initially; target 100k GPUs by end-2026; amount unspecified | infrastructure deal | Original Stargate Norway announcement made OpenAI a prospective initial offtaker. Nscale’s later S-1/Bloomberg reporting says OpenAI **cancelled the Norway plan in April 2026**, with Microsoft agreeing to take it over. Keep as historical, status `cancelled`. | [S16](https://openai.com/index/introducing-stargate-norway/), [A1](https://aral.instap.net/reports?topic_id=55521525825288524)  |
-| **UPDATE → cancelled / replaced** | 2025-09-16 → 2026-04 | Nscale, NVIDIA | Exploratory **8k GPUs, potential 31k** | infrastructure deal | Stargate UK involved exploratory OpenAI offtake rather than a firm take-or-pay commitment. Nscale’s later S-1/Bloomberg reporting says OpenAI cancelled its Nscale UK plan in April 2026 and Google was expected to take its place. | [S17](https://openai.com/index/introducing-stargate-uk/), [A1](https://aral.instap.net/reports?topic_id=55521525825288524)  |
+| **UPDATE** | 2025-05-22 onward | G42, Oracle, NVIDIA, Cisco, SoftBank | 2026 reporting: **~$30B first 1GW phase**; official 2025 announcement: 1GW cluster with first 200MW targeted for 2026 | infrastructure deal | Stargate UAE remains strategically active. A September 2026 Reuters report says the broader 5GW masterplan is being reconsidered/distributed geographically because of security threats, while the first 1GW phase is expected to continue. Mark **active but design/timeline under review**. | [S15](https://openai.com/index/introducing-stargate-uae/), A2  |
+| **UPDATE → cancelled** | 2025-07-31 → 2026-04 | Nscale, Aker | Planned 230MW initially; target 100k GPUs by end-2026; amount unspecified | infrastructure deal | Original Stargate Norway announcement made OpenAI a prospective initial offtaker. Nscale’s later S-1/Bloomberg reporting says OpenAI **cancelled the Norway plan in April 2026**, with Microsoft agreeing to take it over. Keep as historical, status `cancelled`. | [S16](https://openai.com/index/introducing-stargate-norway/), A1  |
+| **UPDATE → cancelled / replaced** | 2025-09-16 → 2026-04 | Nscale, NVIDIA | Exploratory **8k GPUs, potential 31k** | infrastructure deal | Stargate UK involved exploratory OpenAI offtake rather than a firm take-or-pay commitment. Nscale’s later S-1/Bloomberg reporting says OpenAI cancelled its Nscale UK plan in April 2026 and Google was expected to take its place. | [S17](https://openai.com/index/introducing-stargate-uk/), A1  |
 | **KEEP** | 2026-02-02 onward | Snowflake | **$200M multi-year** | partnership | Multi-year partnership to embed OpenAI models/products into Snowflake’s enterprise-data environment. Baseline already captures this material commercial edge. | [S00](https://reports.instap.net/data/model-lab-network.json)  |
 | **ADD / update prior 2023 tie** | 2023 → 2026-10-06 | Atlassian | unspecified | partnership | Partnership expanded in October 2026: GPT‑6 family/GPT‑6 Astra/GPT‑5.6 integrated across Atlassian/Rovo; more than 3,000 Atlassian developers use Codex; Atlassian expanded ChatGPT Enterprise, while OpenAI itself uses Jira. Active and unusually reciprocal enterprise relationship. | [S19](https://openai.com/index/atlassian-partnership/)  |
 | **ADD** | 2024-06-10 onward | Apple | unspecified | partnership | Apple integrated ChatGPT into iOS, iPadOS and macOS, including Siri and Writing Tools. This is a distribution/product-integration edge, not a disclosed capital relationship. | [S20](https://openai.com/index/openai-and-apple-announce-partnership/)  |
@@ -3388,11 +3388,11 @@ The **Samsung/SK relationship is strategically more important than a routine mem
 
 The same “deeper into the stack” pattern appears with Broadcom and AMD. OpenAI is designing its own accelerator with Broadcom and received milestone-linked AMD warrants alongside a 6GW deployment agreement. That means OpenAI’s network contains not just customer→supplier edges but **co-design, incentive alignment and quasi-vertical-integration edges**.
 
-The most important negative update is **Nscale**. The July/September 2025 announcements were useful evidence of OpenAI exploring European Stargate capacity, but they should no longer be presented as active OpenAI capacity. Aral’s September 21, 2026 report reproducing Bloomberg’s reading of Nscale’s S-1 states that OpenAI cancelled its Norway and UK Nscale plans in **April 2026**. The same report says Microsoft took over Norway, while Google was expected to succeed OpenAI in the UK. This is exactly the kind of lifecycle update a static relationship graph tends to miss. [A1](https://aral.instap.net/reports?topic_id=55521525825288524)
+The most important negative update is **Nscale**. The July/September 2025 announcements were useful evidence of OpenAI exploring European Stargate capacity, but they should no longer be presented as active OpenAI capacity. A September 21, 2026 report summarising Bloomberg’s reading of Nscale’s S-1 states that OpenAI cancelled its Norway and UK Nscale plans in **April 2026**. The same report says Microsoft took over Norway, while Google was expected to succeed OpenAI in the UK. This is exactly the kind of lifecycle update a static relationship graph tends to miss. A1
 
-The second important execution-risk edge is Oracle’s **Project Jupiter / New Mexico** component. OpenAI’s overall Oracle relationship remains active, but Aral reporting on September 24 describes Oracle issuing a force-majeure notice concerning a 2.45GW New Mexico campus after natural-gas-pipeline permitting setbacks, with an associated $18B financing trading below par and outside estimates pushing first power later than underwriting assumptions. That belongs in the **current progress / risk** field of the Oracle relation, not as evidence that the whole Oracle/OpenAI contract is cancelled. [A3](https://aral.instap.net/reports?topic_id=14425428548582552)
+The second important execution-risk edge is Oracle’s **Project Jupiter / New Mexico** component. OpenAI’s overall Oracle relationship remains active, but reporting on September 24 describes Oracle issuing a force-majeure notice concerning a 2.45GW New Mexico campus after natural-gas-pipeline permitting setbacks, with an associated $18B financing trading below par and outside estimates pushing first power later than underwriting assumptions. That belongs in the **current progress / risk** field of the Oracle relation, not as evidence that the whole Oracle/OpenAI contract is cancelled. A3
 
-Stargate UAE likewise needs nuance. OpenAI’s original announcement established the G42/Oracle/NVIDIA/Cisco/SoftBank relationship and the planned 1GW cluster. September 2026 Reuters reporting carried by Aral indicates the broader 5GW UAE campus concept was being reconsidered after regional attacks, potentially shifting from one large campus to a distributed network with additional physical protection. The first 1GW phase was reported as continuing. The correct state is therefore **active / configuration under review**, not cancelled.  [A2](https://aral.instap.net/reports?topic_id=22258815181252811)
+Stargate UAE likewise needs nuance. OpenAI’s original announcement established the G42/Oracle/NVIDIA/Cisco/SoftBank relationship and the planned 1GW cluster. September 2026 Reuters reporting indicates the broader 5GW UAE campus concept was being reconsidered after regional attacks, potentially shifting from one large campus to a distributed network with additional physical protection. The first 1GW phase was reported as continuing. The correct state is therefore **active / configuration under review**, not cancelled.  A2
 
 ```mermaid
 flowchart TB
@@ -3457,7 +3457,7 @@ Importantly, 2026 reporting shows OpenAI and Anthropic pursuing **separate** dep
 
 TeraWulf announced a **20-year Anthropic lease** at the Justified Data Campus in July 2026, representing approximately **$19 billion of contracted revenue** and **401MW of critical IT load**, with initial capacity targeted for the second half of 2027 and full ramp in early 2028. That is a strong **Anthropic → TeraWulf** infrastructure edge, not an OpenAI edge.
 
-The Aral full-text search for `OpenAI TeraWulf` also returned no report records.
+A research-library full-text search for `OpenAI TeraWulf` also returned no report records.
 
 ### Hut 8
 
@@ -3587,9 +3587,7 @@ The following export mirrors the cited records above. `unspecified` is used when
     "summary": "OpenAI contracted major Oracle Cloud/Stargate capacity across multiple U.S. data-center sites.",
     "current_status_progress": "Active overall. Abilene entered operation; the New Mexico Project Jupiter component later encountered permitting and financing delays.",
     "sources": [
-      "https://openai.com/index/five-new-stargate-sites/",
-      "https://aral.instap.net/reports?topic_id=14425428548582552",
-      "https://aral.instap.net/reports?topic_id=82258281182885242"
+      "https://openai.com/index/five-new-stargate-sites/"
     ]
   },
   {
@@ -3600,8 +3598,7 @@ The following export mirrors the cited records above. `unspecified` is used when
     "summary": "OpenAI progressively expanded reserved CoreWeave cloud capacity through multiple agreements, including a September 2025 order of up to $6.5 billion.",
     "current_status_progress": "Active; September order extends through May 2031. 2026 sell-side research continues to identify OpenAI as a major CoreWeave customer.",
     "sources": [
-      "https://reports.instap.net/data/model-lab-network.json",
-      "https://aral.instap.net/reports?topic_id=55521524811245514"
+      "https://reports.instap.net/data/model-lab-network.json"
     ]
   },
   {
@@ -3714,9 +3711,7 @@ The following export mirrors the cited records above. `unspecified` is used when
     "current_status_progress": "Active strategic partnerships; detailed purchase values and allocation remain unspecified.",
     "sources": [
       "https://openai.com/index/samsung-and-sk-join-stargate/",
-      "https://news.samsung.com/global/samsung-and-openai-announce-strategic-partnership-to-accelerate-advancements-in-global-ai-infrastructure",
-      "https://aral.instap.net/reports?topic_id=82258815548451152",
-      "https://aral.instap.net/reports?topic_id=82258251441524222"
+      "https://news.samsung.com/global/samsung-and-openai-announce-strategic-partnership-to-accelerate-advancements-in-global-ai-infrastructure"
     ]
   },
   {
@@ -3771,8 +3766,7 @@ The following export mirrors the cited records above. `unspecified` is used when
     "summary": "Stargate UAE established a 1 GW Abu Dhabi compute cluster as the first phase of a larger UAE-US AI campus.",
     "current_status_progress": "Active but broader 5 GW masterplan was reported in September 2026 as being redesigned for security and geographic distribution; first 1 GW phase expected to continue.",
     "sources": [
-      "https://openai.com/index/introducing-stargate-uae/",
-      "https://aral.instap.net/reports?topic_id=22258815181252811"
+      "https://openai.com/index/introducing-stargate-uae/"
     ]
   },
   {
@@ -3781,10 +3775,9 @@ The following export mirrors the cited records above. `unspecified` is used when
     "counterparties": ["OpenAI", "Nscale", "Aker"],
     "relationship_type": "infrastructure deal",
     "summary": "Stargate Norway was announced with OpenAI as a prospective initial offtaker.",
-    "current_status_progress": "Cancelled by OpenAI in April 2026 according to Nscale S-1/Bloomberg reporting carried by Aral; Microsoft agreed to take over the Norway capacity.",
+    "current_status_progress": "Cancelled by OpenAI in April 2026 according to Nscale S-1/Bloomberg reporting; Microsoft agreed to take over the Norway capacity.",
     "sources": [
-      "https://openai.com/index/introducing-stargate-norway/",
-      "https://aral.instap.net/reports?topic_id=55521525825288524"
+      "https://openai.com/index/introducing-stargate-norway/"
     ]
   },
   {
@@ -3793,10 +3786,9 @@ The following export mirrors the cited records above. `unspecified` is used when
     "counterparties": ["OpenAI", "Nscale", "NVIDIA"],
     "relationship_type": "infrastructure deal",
     "summary": "Stargate UK announcement contemplated OpenAI GPU offtake from Nscale infrastructure.",
-    "current_status_progress": "OpenAI cancelled the Nscale UK plan in April 2026 according to Nscale S-1/Bloomberg reporting carried by Aral; Google was reportedly positioned as replacement.",
+    "current_status_progress": "OpenAI cancelled the Nscale UK plan in April 2026 according to Nscale S-1/Bloomberg reporting; Google was reportedly positioned as replacement.",
     "sources": [
-      "https://openai.com/index/introducing-stargate-uk/",
-      "https://aral.instap.net/reports?topic_id=55521525825288524"
+      "https://openai.com/index/introducing-stargate-uk/"
     ]
   },
   {
@@ -4179,7 +4171,7 @@ The following export mirrors the cited records above. `unspecified` is used when
 
 ## Sources
 
-The source registry below is organized for direct import into an Obsidian research vault. Primary-company sources are preferred; Aral entries are explicitly separated as secondary/research-library evidence.
+The source registry below is organized for direct import into an Obsidian research vault. Primary-company sources are preferred; research-library entries are explicitly separated as secondary/research-library evidence.
 
 ### Primary and official sources
 
@@ -4234,22 +4226,22 @@ The source registry below is organized for direct import into an Obsidian resear
 - [[S50 Hut 8 — Anthropic / Fluidstack infrastructure partnership]] — `https://www.hut8.com/news-insights/press-releases/hut-8-announces-ai-infrastructure-partnership-with-anthropic-and-fluidstack`
 - [[S52 Anthropic — American AI infrastructure]] — `https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure`
 
-### Aral research-library sources
+### Research-library sources
 
-- [[A1 Nscale S-1 / Bloomberg — OpenAI Norway and UK cancellations]] — `https://aral.instap.net/reports?topic_id=55521525825288524`
-- [[A2 Reuters / Aral — Stargate UAE security redesign]] — `https://aral.instap.net/reports?topic_id=22258815181252811`
-- [[A3 Aral — Oracle Project Jupiter / Stargate financing and delay risk]] — `https://aral.instap.net/reports?topic_id=14425428548582552`
-- [[A4 UBS / Aral — CoreWeave customer concentration and infrastructure outlook]] — `https://aral.instap.net/reports?topic_id=55521524811245514`
-- [[A5 Aral — OpenAI / Samsung strategic-memory significance]] — `https://aral.instap.net/reports?topic_id=82258815548451152`
-- [[A6 Aral — model companies moving toward direct memory procurement; OpenAI Samsung/SK reference]] — `https://aral.instap.net/reports?topic_id=82258251441524222`
-- [[A7 Aral — Oracle credit/Stargate concentration discussion]] — `https://aral.instap.net/reports?topic_id=82258281182885242`
+- [[A1 Nscale S-1 / Bloomberg — OpenAI Norway and UK cancellations]] — (research library; no public link)
+- [[A2 Reuters — Stargate UAE security redesign]] — (research library; no public link)
+- [[A3 Research library — Oracle Project Jupiter / Stargate financing and delay risk]] — (research library; no public link)
+- [[A4 UBS — CoreWeave customer concentration and infrastructure outlook]] — (research library; no public link)
+- [[A5 Research library — OpenAI / Samsung strategic-memory significance]] — (research library; no public link)
+- [[A6 Research library — model companies moving toward direct memory procurement; OpenAI Samsung/SK reference]] — (research library; no public link)
+- [[A7 Research library — Oracle credit/Stargate concentration discussion]] — (research library; no public link)
 
 
 # Model Lab Network 公司关联更新：Anthropic 算力、资本与数据中心网络
 
 ## 执行摘要
 
-截至 **2026-10-07**，对 Instap《2026-10 Model Lab Network》所指向的公开关系网进行反向重建，并以公司公告、SEC 文件、Reuters 等原始/权威资料和 Aral 研报库交叉核验后，最值得补入原图谱的不是单纯“谁投资了哪家模型公司”，而是 **Anthropic 已形成一张横跨资本、芯片、GPU 云、数据中心、电力资产的多层网络**。
+截至 **2026-10-07**，对 Instap《2026-10 Model Lab Network》所指向的公开关系网进行反向重建，并以公司公告、SEC 文件、Reuters 等原始/权威资料和研究资料库交叉核验后，最值得补入原图谱的不是单纯“谁投资了哪家模型公司”，而是 **Anthropic 已形成一张横跨资本、芯片、GPU 云、数据中心、电力资产的多层网络**。
 
 最重要的新增关系包括：**Anthropic–TeraWulf** 的 20 年、约 **190 亿美元** Justified Data 数据中心租约；**Anthropic–Hut 8–Fluidstack** 的至少 245MW、潜在最高 2,295MW 基础设施合作；**Anthropic–Lambda–Hut 8** 的约 **350 亿美元/350MW** 云算力交易；**Anthropic–Nscale** 约 **450 亿美元** GPU 服务合同；以及此前容易遗漏的 **Anthropic–Akamai** 约 **116 亿美元** 七年期专用云合同，并附带 Akamai 股权权证。
 
@@ -4257,7 +4249,7 @@ The source registry below is organized for direct import into an Obsidian resear
 
 **核心判断：Model Lab Network 应从“股权关系图”升级为“信用—算力—电力关系图”。** Anthropic 正把自身长期算力需求分散给 AWS、Google、Azure、Fluidstack、Nscale、Lambda、Akamai、TeraWulf 等不同层级供应商；这些长期承诺反过来成为数据中心开发商和 GPU 云融资的信用锚。Akamai 获得与商业合同挂钩的股权权证、TeraWulf 获得 20 年租约、Nscale 合同专门设置融资条件，都是这一结构已经实质化的证据。该判断属于基于已披露合同结构的推论，而非对未来业绩的推测。
 
-需要特别说明：本次工具环境无法直接解析用户给定的 `reports.instap.net/reports/2026-10-model-lab-network` 动态页面正文，因此无法机械逐项比对原页面每一个节点；下表采用“**页面主题反向重建 + 全网新增关系 + Aral 核证**”方式。对无法由原始资料确认的 Aral 聚合数字，本文不直接视为已验证事实。
+需要特别说明：本次工具环境无法直接解析用户给定的 `reports.instap.net/reports/2026-10-model-lab-network` 动态页面正文，因此无法机械逐项比对原页面每一个节点；下表采用“**页面主题反向重建 + 全网新增关系 + 研究资料库核证**”方式。对无法由原始资料确认的研究资料库聚合数字，本文不直接视为已验证事实。
 
 ## 关联总表
 
@@ -4268,19 +4260,19 @@ The source registry below is organized for direct import into an Obsidian resear
 | 2024-11 | **新增 40 亿美元；累计 80 亿美元** | Amazon → Anthropic；Anthropic ↔ AWS/Annapurna Labs | 股权+云+芯片联合开发 | Amazon 保持少数股权；AWS 成为主要云和训练合作伙伴；共同优化 Trainium/Neuron | 已扩展至 Project Rainier 和 2026 年新 5GW 框架 | [W3](https://www.anthropic.com/news/anthropic-amazon-trainium)  |
 | 2025-09 | **130 亿美元** | Anthropic ← ICONIQ、Fidelity、Lightspeed、BlackRock、Blackstone、GIC、QIA 等 | 股权投资 | Series F，投后估值 1,830 亿美元 | 已完成 | [W4](https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation)  |
 | 2025-10 | **数百亿美元** | Anthropic ↔ Google Cloud | 云/TPU供应 | 最高约 **100 万颗 TPU**，计划 2026 年上线明显超过 1GW 容量 | 是 Anthropic 三芯片平台之一 | [W5](https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services)  |
-| 2025-11 | **500 亿美元** | Anthropic ↔ Fluidstack | 战略合作/数据中心 | 在得州、纽约等建设 Anthropic 定制化算力设施 | 2026 年持续扩展，并衍生 Hut 8/TeraWulf 等基础设施链 | [W6](https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure) [A1](https://aral.instap.net/reports?topic_id=55521512522251214)  |
+| 2025-11 | **500 亿美元** | Anthropic ↔ Fluidstack | 战略合作/数据中心 | 在得州、纽约等建设 Anthropic 定制化算力设施 | 2026 年持续扩展，并衍生 Hut 8/TeraWulf 等基础设施链 | [W6](https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure) A1  |
 | 2025-11 | **Azure 算力 300 亿美元；NVIDIA 最多投资 100 亿美元；Microsoft 最多 50 亿美元** | Anthropic ↔ Microsoft ↔ NVIDIA | 战略合作+股权+算力 | Claude 上 Azure；Anthropic 承购最高 1GW NVIDIA Grace Blackwell/Vera Rubin 算力；三方共同优化软硬件 | 已成为 AWS、GCP 之外第三大云平台路径 | [W7](https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships)  |
 | 2025-12 | **合作金额未披露** | Anthropic ↔ Hut 8 ↔ Fluidstack | 数据中心/客户/供应链 | Hut 8 为 Anthropic 建至少 **245MW**、潜在最高 **2,295MW**；Fluidstack 运营计算集群 | River Bend 正在建设；2026-10-07 Axios 报道项目规模约 **100 亿美元**，目标 2027 年初投运；该 100 亿美元是项目投资规模，并非 Anthropic 合同额 | [W8](https://canada.hut8.com/resources/press-releases/hut-8-announces-ai-infrastructure-partnership-with-anthropic-and-fluidstack)[W9](https://www.axios.com/local/new-orleans/2026/10/07/data-center-louisiana-hut-8-anthropic)  |
 | 2026-02 | **300 亿美元** | Anthropic ← GIC、Coatue、D.E. Shaw Ventures、MGX、BlackRock、Blackstone 等 | 股权投资 | Series G，投后估值 **3,800 亿美元**；包含此前 Microsoft/NVIDIA 投资的一部分 | 已完成 | [W10](https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation)  |
 | 2026-04 | 未披露 | Anthropic ↔ Google ↔ Broadcom | 芯片/战略供应链 | 新签**多 GW**下一代 TPU 容量，自 2027 年起上线；绝大部分计划位于美国 | 已签协议，处建设/交付前阶段 | [W11](https://www.anthropic.com/news/google-broadcom-partnership-compute)  |
-| 2026-04 | **算力承诺 >1,000 亿美元/10年；Amazon 当期投资 50 亿美元，未来最多再投 200 亿美元** | Anthropic ↔ Amazon/AWS | 云+股权+供应链 | 最高 **5GW** 新容量，覆盖 Trainium2–Trainium4；AWS 继续为主要训练/云供应商 | 2026 年已有 Trainium2/3 容量陆续上线 | [W12](https://www.anthropic.com/news/anthropic-amazon-compute) [A1](https://aral.instap.net/reports?topic_id=55521512522251214)  |
-| 2026-07 | **约 190 亿美元** | Anthropic ↔ TeraWulf | 客户/20年租赁 | Anthropic 租用肯塔基 Justified Data 园区，约 **401MW IT load** | 首批预计 2027H2 上线，2028 年初达到 401MW | [W13](https://investors.terawulf.com/news-events/press-releases/detail/142/terawulf-announces-anthropic-lease-at-justified-data-campus-and-sale-of-majority-interest-in-abernathy-joint-venture-to-fluidstack) [A1](https://aral.instap.net/reports?topic_id=55521512522251214)  |
+| 2026-04 | **算力承诺 >1,000 亿美元/10年；Amazon 当期投资 50 亿美元，未来最多再投 200 亿美元** | Anthropic ↔ Amazon/AWS | 云+股权+供应链 | 最高 **5GW** 新容量，覆盖 Trainium2–Trainium4；AWS 继续为主要训练/云供应商 | 2026 年已有 Trainium2/3 容量陆续上线 | [W12](https://www.anthropic.com/news/anthropic-amazon-compute) A1  |
+| 2026-07 | **约 190 亿美元** | Anthropic ↔ TeraWulf | 客户/20年租赁 | Anthropic 租用肯塔基 Justified Data 园区，约 **401MW IT load** | 首批预计 2027H2 上线，2028 年初达到 401MW | [W13](https://investors.terawulf.com/news-events/press-releases/detail/142/terawulf-announces-anthropic-lease-at-justified-data-campus-and-sale-of-majority-interest-in-abernathy-joint-venture-to-fluidstack) A1  |
 | 2026-07 | **成交价未披露；TeraWulf 原投入约 4.5 亿美元** | TeraWulf ↔ Fluidstack/投资者组 | 股权/资产交易 | TeraWulf 出售 Abernathy JV 的 **50.1%**，项目约 168MW；Fluidstack 继续主导项目 | 已签 definitive agreement，出售价格高于 TeraWulf 投入成本但具体金额未披露 | [W13](https://investors.terawulf.com/news-events/press-releases/detail/142/terawulf-announces-anthropic-lease-at-justified-data-campus-and-sale-of-majority-interest-in-abernathy-joint-venture-to-fluidstack)  |
 | 2026-08 | **约 450 亿美元** | Anthropic ↔ Nscale | GPU云/客户 | Anthropic 租用 Nscale NVIDIA Vera Rubin NVL72 等专用 GPU 服务；SEC 合同显示同一站点四个 tranche 均专供 Anthropic | 合同已签；部分融资仍是项目履约的重要前置条件 | [W14](https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-ex10_25.htm)[W15](https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/0001193125-26-395475-index.htm)  |
 | 2026-08/09 | **约 350 亿美元** | Anthropic ↔ Lambda ↔ Hut 8 | 云算力/数据中心供应链 | Reuters 报道 Lambda 为 Anthropic 提供 NVIDIA 云算力；底层约 **350MW** 数据中心由 Hut 8 在得州 Nueces County 开发 | 已签云合同；项目仍处建设/算力部署阶段 | [W16](https://www.streetinsider.com/Reuters/Anthropic+signs+%2435+billion+cloud+deal+with+Nvidia-backed+Lambda%2C+source+says/27007212.html)  |
 | 2026-09 | **约 116 亿美元** | Anthropic ↔ Akamai | 云服务+客户+潜在股权 | Akamai 向 Anthropic 提供专用云计算和托管支持；七年期 Project Plan 2/3；Anthropic 同时取得最高相当于 **7,741,020 股普通股**的权证经济敞口 | SEC 8-K 已正式披露，合同生效；权证分 tranche 按付款和新增合同价值归属 | [W17](https://www.sec.gov/Archives/edgar/data/1086222/000119312526401048/d288154d8k.htm)  |
 
-表中金额必须注意**口径不可直接相加**。股权融资、模型公司自建投资、云算力购买承诺、数据中心租约总收入和底层项目资本开支属于不同经济层级。Aral 的一篇 2026-09-29 报告将 Anthropic 云基础设施承诺汇总到约 **5,180 亿美元**，并列出 AWS、GCP、Lambda/Nscale、Fluidstack、Azure、TeraWulf 等路径；这一材料非常适合作为关系发现器，但其中个别分项金额没有在本文检索到同等强度的原始披露，因此本文没有把 5,180 亿美元作为“经审计的总合同价值”直接采用。[A1](https://aral.instap.net/reports?topic_id=55521512522251214) 官方文件反而显示，各合同还包含不同期限、可选容量、融资条件、交付验收和取消条款。
+表中金额必须注意**口径不可直接相加**。股权融资、模型公司自建投资、云算力购买承诺、数据中心租约总收入和底层项目资本开支属于不同经济层级。研究资料库中的一篇 2026-09-29 报告将 Anthropic 云基础设施承诺汇总到约 **5,180 亿美元**，并列出 AWS、GCP、Lambda/Nscale、Fluidstack、Azure、TeraWulf 等路径；这一材料非常适合作为关系发现器，但其中个别分项金额没有在本文检索到同等强度的原始披露，因此本文没有把 5,180 亿美元作为“经审计的总合同价值”直接采用。A1 官方文件反而显示，各合同还包含不同期限、可选容量、融资条件、交付验收和取消条款。
 
 ## 重点新增关系与投资含义
 
@@ -4304,13 +4296,13 @@ Nscale 的 SEC 合同尤其说明这一点：四个 tranche 被安排成单独�
 
 因此，与其只交易“GPU 需求增长”，更值得关注的是 **谁拥有已经签约的电力、土地和长期 investment-grade AI 客户合同**。TeraWulf 20 年期 190 亿美元租约、Hut 8/Fluidstack 的长期部署、Akamai 七年 116 亿美元合同都把模型实验室信用转换成了基础设施资产的融资能力和长期现金流可见度。
 
-Aral 的基础设施主题研报同样把这种模式概括为“锁定稀缺电力 + 长租给模型/云客户”，并重点覆盖 Hut 8、TeraWulf、Cipher、Galaxy、IREN、Nebius 等标的。[A2](https://aral.instap.net/reports?topic_id=55521518855414524)[A3](https://aral.instap.net/reports?topic_id=45548858211185818) 其中值得保持纪律的一点是：**签约 MW ≠ 已上电 MW，合同总额 ≠ 当年收入，客户承诺 ≠ 无条件债权。**
+研究资料库的基础设施主题研报同样把这种模式概括为“锁定稀缺电力 + 长租给模型/云客户”，并重点覆盖 Hut 8、TeraWulf、Cipher、Galaxy、IREN、Nebius 等标的。A2A3 其中值得保持纪律的一点是：**签约 MW ≠ 已上电 MW，合同总额 ≠ 当年收入，客户承诺 ≠ 无条件债权。**
 
 ### 尚不应写成确定关系的项目
 
-Aral 中还出现了 **Anthropic 2.6GW NVIDIA 硬件采购**、与 Google/Broadcom 相关的 **600 亿美元芯片租赁融资**，以及 Anthropic 与 SpaceX/xAI 基础设施交易等线索。[A4](https://aral.instap.net/reports?topic_id=22258225542588821) 本次公开检索可以确认 Anthropic 确实大规模使用 NVIDIA GPU、并与 Google/Broadcom 签署多 GW 下一代 TPU 协议，但截至检索截止日，我没有找到与上述每一个具体 Aral 数字完全对应、且足以达到本文核心表核证标准的官方合同或监管文件，因此**不把这些金额作为已确认交易录入总表**。Anthropic 自身已明确其硬件策略同时覆盖 AWS Trainium、Google TPU 和 NVIDIA GPU。
+研究资料库中还出现了 **Anthropic 2.6GW NVIDIA 硬件采购**、与 Google/Broadcom 相关的 **600 亿美元芯片租赁融资**，以及 Anthropic 与 SpaceX/xAI 基础设施交易等线索。A4 本次公开检索可以确认 Anthropic 确实大规模使用 NVIDIA GPU、并与 Google/Broadcom 签署多 GW 下一代 TPU 协议，但截至检索截止日，我没有找到与上述每一个具体研究资料库数字完全对应、且足以达到本文核心表核证标准的官方合同或监管文件，因此**不把这些金额作为已确认交易录入总表**。Anthropic 自身已明确其硬件策略同时覆盖 AWS Trainium、Google TPU 和 NVIDIA GPU。
 
-同理，TeraWulf 与 Kentucky Power/AEP 的 **Muskie 园区** 2026 年将签约电力由 500MW 扩至 1GW、第二阶段提前到 2029 年，是值得跟踪的 WULF 独立扩容关系，但没有证据表明 Muskie 就是 Anthropic 的 Justified Data 401MW 项目，故不能把两者混为一谈。[A2](https://aral.instap.net/reports?topic_id=55521518855414524)
+同理，TeraWulf 与 Kentucky Power/AEP 的 **Muskie 园区** 2026 年将签约电力由 500MW 扩至 1GW、第二阶段提前到 2029 年，是值得跟踪的 WULF 独立扩容关系，但没有证据表明 Muskie 就是 Anthropic 的 Justified Data 401MW 项目，故不能把两者混为一谈。A2
 
 ## 实体关系图
 
@@ -4381,7 +4373,7 @@ flowchart LR
 
 ## 检索方法与关键词
 
-本次采用“**页面 → 公司原始资料 → SEC → 权威媒体 → Aral 反查 → 再回原始资料核证**”的顺序。原 Instap 页面因动态站点访问限制未能直接读取正文，因此没有把搜索引擎无法抓取的页面内容自行补写为事实。
+本次采用“**页面 → 公司原始资料 → SEC → 权威媒体 → 研究资料库反查 → 再回原始资料核证**”的顺序。原 Instap 页面因动态站点访问限制未能直接读取正文，因此没有把搜索引擎无法抓取的页面内容自行补写为事实。
 
 公开互联网检索主要使用了以下关键词组合：
 
@@ -4405,7 +4397,7 @@ Hut 8 River Bend Anthropic October 7 2026
 TeraWulf Fluidstack Abernathy JV
 ```
 
-Aral 库分别检索了：
+研究资料库分别检索了：
 
 ```text
 Anthropic
@@ -4418,7 +4410,7 @@ Anthropic Akamai
 AI基础设施 / 数据中心 / 算力 / 电力
 ```
 
-核证原则为：**官方公告/SEC > 公司投资者关系材料 > Reuters 等权威媒体 > Aral 研报 > 其他行业媒体**。Aral 的优势在于发现关系和聚合产业链，原始文件用于确认交易金额、期限和法律状态；对于 Aral 报告自身标注“AI整理”或没有原始文件对应的数字，本报告保留但不升级为“已确认事实”。
+核证原则为：**官方公告/SEC > 公司投资者关系材料 > Reuters 等权威媒体 > 研究资料库研报 > 其他行业媒体**。研究资料库的优势在于发现关系和聚合产业链，原始文件用于确认交易金额、期限和法律状态；对于研究资料库报告自身标注“AI整理”或没有原始文件对应的数字，本报告保留但不升级为“已确认事实”。
 
 ## 来源索引
 
@@ -4475,17 +4467,17 @@ https://www.streetinsider.com/Reuters/Anthropic+signs+%2435+billion+cloud+deal+w
 **W17 — Akamai-Anthropic-SEC** [EN] SEC，2026-09-24，Akamai–Anthropic 约 116 亿美元合同及权证  
 https://www.sec.gov/Archives/edgar/data/1086222/000119312526401048/d288154d8k.htm 
 
-**A1 — Aral-Anthropic-Cloud-Commitments** [中文] Aral，2026-09-29，Anthropic 云基础设施合同口径梳理；覆盖 AWS/GCP/Azure/TeraWulf 等  
-https://aral.instap.net/reports?topic_id=55521512522251214
+**A1 — Library-Anthropic-Cloud-Commitments** [中文] 研究资料库，2026-09-29，Anthropic 云基础设施合同口径梳理；覆盖 AWS/GCP/Azure/TeraWulf 等  
+（研究资料库，无公开链接）
 
-**A2 — Aral-TeraWulf-Kentucky-Power** [中文] Aral，2026-10-05，TeraWulf–Kentucky Power Muskie 园区签约容量 500MW→1GW  
-https://aral.instap.net/reports?topic_id=55521518855414524
+**A2 — Library-TeraWulf-Kentucky-Power** [中文] 研究资料库，2026-10-05，TeraWulf–Kentucky Power Muskie 园区签约容量 500MW→1GW  
+（研究资料库，无公开链接）
 
-**A3 — Aral-AI-Infrastructure-Power** [中文] Aral，2026-08-28，AI 基建、电力资产及 Hut 8 等基础设施运营商分析  
-https://aral.instap.net/reports?topic_id=45548858211185818
+**A3 — Library-AI-Infrastructure-Power** [中文] 研究资料库，2026-08-28，AI 基建、电力资产及 Hut 8 等基础设施运营商分析  
+（研究资料库，无公开链接）
 
-**A4 — Aral-Anthropic-Compute-Long-Term-Contracts** [中文] Aral，2026-10-06，Anthropic 长期算力采购、2.6GW NVIDIA 硬件等产业链线索  
-https://aral.instap.net/reports?topic_id=22258225542588821
+**A4 — Library-Anthropic-Compute-Long-Term-Contracts** [中文] 研究资料库，2026-10-06，Anthropic 长期算力采购、2.6GW NVIDIA 硬件等产业链线索  
+（研究资料库，无公开链接）
 
 
 ## Existing network and integration policy
@@ -4497,7 +4489,7 @@ coverage: 六家模型组织及公开披露的主要资本、算力和企业合�
 statusPolicy: 状态为最后一条官方证据所确认，不会按预计交付日期自动升级为投运。坐标为公开城市/县级示意，不代表精确机房入口。
 capacityPolicy: MW/GW是公告中的功率或容量口径，不是FLOPS；规划、协议、园区和IT负载不可直接相加。同一容量可被多个合同覆盖，故不展示跨记录GW总和。
 researchPolicy: 2026-10-08检索Caspian研报库并交叉核验官方披露；研报统计、消息和官方确认独立标注。硬件占比没有公开数据时保持null，不用平台标签推断100%。
-updates: [{"date":"2026-10-06","text":"新增Google—Constellation两份购电协议与五年Gemini Enterprise合作；区分890MW增容、2700MW既有供电和IT算力。","sources":["aral-oct7","google-ceg"]},{"date":"2026-10-07","text":"补充Anthropic合同供应商占比、SpaceX双站与TeraWulf公司级交付统计；没有把公司统计分配到单站，也没有用传闻升级投运状态。","sources":["aral-oct7","aral-oct7-raw"]},{"date":"2026-10-08","text":"整合用户提供的2026-10-07研究：新增TeraWulf/Hut 8/Lambda/Nscale/Akamai及历史融资关系；保留原有SpaceX官方证据，研究正文对SpaceX的未核证判断仅代表该稿检索范围。","sources":["research-w1","research-w2","research-w3","research-w4","research-w5","research-w6","research-w7","research-w8","research-w9","research-w10","research-w11","research-w12","research-w13","research-w14","research-w15","research-w16","research-w17","research-a1","research-a2","research-a3","research-a4"]},{"date":"2026-10-08","text":"整合用户提供的OpenAI External Relationship Network报告：新增存储、云、芯片、资本、媒体授权、科研及收购关联；更新$122B融资轮、$4.7B未提取授信和欧洲Stargate取消状态。总额仅在项目／融资层记录，不分摊给未披露个人份额；未核实直接关系不绘制为合作边。","sources":["openai-research-s04","openai-research-s05","openai-research-s02","openai-research-s03","openai-research-s01","openai-research-s06","oai-sites","openai-research-a3","openai-research-a7","openai-research-a4","openai-research-s08","oai-amd","oai-avgo","openai-research-s12","openai-research-s13","openai-research-s14","openai-research-a5","openai-research-a6","oai-uae","openai-research-a2","oai-no","openai-research-a1","oai-uk","openai-research-s19","openai-research-s20","openai-research-s21","openai-research-s26","openai-research-s27","openai-research-s28","openai-research-s29","openai-research-s38","openai-research-s30","openai-research-s31","openai-research-s32","openai-research-s33","openai-research-s34","openai-research-s35","openai-research-s36","openai-research-s37","openai-research-s22","openai-research-s23","openai-research-s24","openai-research-s25","openai-research-s39","openai-research-s40","openai-research-s41","openai-research-s42","openai-research-s43","openai-research-s44","openai-research-s45","openai-research-s46","openai-research-s47","openai-research-s48","research-w6","research-w13","openai-research-s50"]}]
+updates: [{"date":"2026-10-06","text":"新增Google—Constellation两份购电协议与五年Gemini Enterprise合作；区分890MW增容、2700MW既有供电和IT算力。","sources":["lib-oct7","google-ceg"]},{"date":"2026-10-07","text":"补充Anthropic合同供应商占比、SpaceX双站与TeraWulf公司级交付统计；没有把公司统计分配到单站，也没有用传闻升级投运状态。","sources":["lib-oct7","lib-oct7-raw"]},{"date":"2026-10-08","text":"整合用户提供的2026-10-07研究：新增TeraWulf/Hut 8/Lambda/Nscale/Akamai及历史融资关系；保留原有SpaceX官方证据，研究正文对SpaceX的未核证判断仅代表该稿检索范围。","sources":["research-w1","research-w2","research-w3","research-w4","research-w5","research-w6","research-w7","research-w8","research-w9","research-w10","research-w11","research-w12","research-w13","research-w14","research-w15","research-w16","research-w17","research-a1","research-a2","research-a3","research-a4"]},{"date":"2026-10-08","text":"整合用户提供的OpenAI External Relationship Network报告：新增存储、云、芯片、资本、媒体授权、科研及收购关联；更新$122B融资轮、$4.7B未提取授信和欧洲Stargate取消状态。总额仅在项目／融资层记录，不分摊给未披露个人份额；未核实直接关系不绘制为合作边。","sources":["openai-research-s04","openai-research-s05","openai-research-s02","openai-research-s03","openai-research-s01","openai-research-s06","oai-sites","openai-research-a3","openai-research-a7","openai-research-a4","openai-research-s08","oai-amd","oai-avgo","openai-research-s12","openai-research-s13","openai-research-s14","openai-research-a5","openai-research-a6","oai-uae","openai-research-a2","oai-no","openai-research-a1","oai-uk","openai-research-s19","openai-research-s20","openai-research-s21","openai-research-s26","openai-research-s27","openai-research-s28","openai-research-s29","openai-research-s38","openai-research-s30","openai-research-s31","openai-research-s32","openai-research-s33","openai-research-s34","openai-research-s35","openai-research-s36","openai-research-s37","openai-research-s22","openai-research-s23","openai-research-s24","openai-research-s25","openai-research-s39","openai-research-s40","openai-research-s41","openai-research-s42","openai-research-s43","openai-research-s44","openai-research-s45","openai-research-s46","openai-research-s47","openai-research-s48","research-w6","research-w13","openai-research-s50"]}]
 researchDocument: /research-topics/model-lab-network/research.md
 integrationPolicy: Supplied research is attributed, not independently reverified at integration. Earlier official evidence and later updates remain intact; monetary and capacity figures must not be summed across layers.
 openaiFundingRound: {"announcedAt":"2026-02-27","closedAt":"2026-03-31","committedCapitalB":122,"postMoneyValuationB":852,"priorAnnouncedCapitalB":110,"sources":["openai-research-s01"],"policy":"$122B supersedes $110B. Closed round with committed capital does not establish that all conditional tranches have been paid. Individual institutional allocations are undisclosed."}
@@ -4511,7 +4503,7 @@ The supplied draft’s SpaceX assessment is limited to its own search scope. Exi
 
 ## entities
 
-{"id":"anthropic","name":"Anthropic / Claude","role":"lab","ticker":"","country":"US","note":"独立模型实验室；ant为常用简称","isLab":true,"researchUpdate":{"asOf":"2026-10-07","note":"研报称未来10年算力采购承诺$518B；已签算力容量按供应方统计Google约45%、Amazon约35%。这是公司层面合同容量统计，不是本站TPU/Trainium安装占比，尚未经各方逐项确认。","sources":["aral-oct7","aral-oct7-raw"]}}
+{"id":"anthropic","name":"Anthropic / Claude","role":"lab","ticker":"","country":"US","note":"独立模型实验室；ant为常用简称","isLab":true,"researchUpdate":{"asOf":"2026-10-07","note":"研报称未来10年算力采购承诺$518B；已签算力容量按供应方统计Google约45%、Amazon约35%。这是公司层面合同容量统计，不是本站TPU/Trainium安装占比，尚未经各方逐项确认。","sources":["lib-oct7","lib-oct7-raw"]}}
 
 {"id":"openai","name":"OpenAI","role":"lab","ticker":"","country":"US","note":"模型与企业平台","isLab":true,"researchUpdate":{"asOf":"2026-10-08","note":"Supplied report: March 31 round closed with $122B committed capital at $852B post-money, replacing the $110B announcement. Cloud portfolio includes Microsoft, Oracle, AWS, CoreWeave and Google Cloud; silicon includes NVIDIA, AMD, Trainium, Cerebras and custom Broadcom chips. Undrawn revolver: ~$4.7B. No verified current corporate OpenAI relationship was found with Anthropic, TeraWulf or Hut 8 within this report’s search scope.","sources":["openai-research-s01"]}}
 
@@ -4547,7 +4539,7 @@ The supplied draft’s SpaceX assessment is limited to its own search scope. Exi
 
 {"id":"iren","name":"IREN","role":"infrastructure","ticker":"IREN","country":"AU","note":"","isLab":false}
 
-{"id":"wulf","name":"TeraWulf","role":"infrastructure","ticker":"WULF","country":"US","note":"","isLab":false,"researchUpdate":{"asOf":"2026-10-07","note":"研报统计公司签约839MW、交付102MW；这是公司级数据，不能直接替换Lake Mariner某一承租分期的上线容量。","sources":["aral-oct7"]}}
+{"id":"wulf","name":"TeraWulf","role":"infrastructure","ticker":"WULF","country":"US","note":"","isLab":false,"researchUpdate":{"asOf":"2026-10-07","note":"研报统计公司签约839MW、交付102MW；这是公司级数据，不能直接替换Lake Mariner某一承租分期的上线容量。","sources":["lib-oct7"]}}
 
 {"id":"cipher","name":"Cipher Mining","role":"infrastructure","ticker":"CIFR","country":"US","note":"","isLab":false}
 
@@ -4561,7 +4553,7 @@ The supplied draft’s SpaceX assessment is limited to its own search scope. Exi
 
 {"id":"g42","name":"G42","role":"infrastructure","ticker":"","country":"AE","note":"","isLab":false}
 
-{"id":"spacex","name":"SpaceX","role":"infrastructure","ticker":"SPCX","country":"US","note":"2026年收购xAI；Q2 SEC文件确认6月完成IPO、上市代码SPCX。","isLab":false,"researchUpdate":{"asOf":"2026-10-07","note":"研报转述高盛：截至9月下旬Colossus I+II合计约100万GPU、1.81GW运营算力；不能全部分配给Colossus 1或Anthropic。另有约$40B融资消息，未计为完成融资。","sources":["aral-oct7"]}}
+{"id":"spacex","name":"SpaceX","role":"infrastructure","ticker":"SPCX","country":"US","note":"2026年收购xAI；Q2 SEC文件确认6月完成IPO、上市代码SPCX。","isLab":false,"researchUpdate":{"asOf":"2026-10-07","note":"研报转述高盛：截至9月下旬Colossus I+II合计约100万GPU、1.81GW运营算力；不能全部分配给Colossus 1或Anthropic。另有约$40B融资消息，未计为完成融资。","sources":["lib-oct7"]}}
 
 {"id":"ecodata","name":"EcoDataCenter","role":"infrastructure","ticker":"","country":"SE","note":"","isLab":false}
 
@@ -4755,9 +4747,9 @@ The supplied draft’s SpaceX assessment is limited to its own search scope. Exi
 
 {"id":"aws-ant-option","source":"amazon","target":"anthropic","type":"investment","title":"未来追加投资上限$20B","sources":["ant-aws"],"announcedAt":"2026-04-20","amountB":20,"currency":"USD","amountBasis":"up-to","status":"conditional","hardware":[],"labs":["anthropic"],"term":null,"note":"未来投资额度；不与已宣布累计投资合并为已到账金额。","attribution":"direct"}
 
-{"id":"ant-aws-compute","source":"anthropic","target":"amazon","type":"compute","title":"十年采购>$100B，容量上限5GW","sources":["ant-aws","aral-oct7"],"announcedAt":"2026-04-20","amountB":100,"currency":"USD","amountBasis":"lower-bound","status":"announced","hardware":["Trainium"],"labs":["anthropic"],"term":"10 years","note":"公告为超过100B；新容量近1GW预期2026年底上线，具体站点分配未披露。","attribution":"direct"}
+{"id":"ant-aws-compute","source":"anthropic","target":"amazon","type":"compute","title":"十年采购>$100B，容量上限5GW","sources":["ant-aws","lib-oct7"],"announcedAt":"2026-04-20","amountB":100,"currency":"USD","amountBasis":"lower-bound","status":"announced","hardware":["Trainium"],"labs":["anthropic"],"term":"10 years","note":"公告为超过100B；新容量近1GW预期2026年底上线，具体站点分配未披露。","attribution":"direct"}
 
-{"id":"ant-google-compute","source":"anthropic","target":"google","type":"compute","title":"Google TPU容量扩展","sources":["ant-tpu","ant-spacex","aral-oct7"],"announcedAt":"2026-04-06","amountB":null,"currency":"USD","amountBasis":"not-disclosed","status":"announced","hardware":["TPU"],"labs":["anthropic"],"term":"Starting 2027","note":"4月公告为多个GW，5月更新为5GW。金额及具体站点未披露；不与旧1GW公告相加。","attribution":"direct"}
+{"id":"ant-google-compute","source":"anthropic","target":"google","type":"compute","title":"Google TPU容量扩展","sources":["ant-tpu","ant-spacex","lib-oct7"],"announcedAt":"2026-04-06","amountB":null,"currency":"USD","amountBasis":"not-disclosed","status":"announced","hardware":["TPU"],"labs":["anthropic"],"term":"Starting 2027","note":"4月公告为多个GW，5月更新为5GW。金额及具体站点未披露；不与旧1GW公告相加。","attribution":"direct"}
 
 {"id":"ant-broadcom","source":"anthropic","target":"broadcom","type":"technology","title":"三方下一代TPU合作","sources":["ant-tpu"],"announcedAt":"2026-04-06","amountB":null,"currency":"USD","amountBasis":"not-disclosed","status":"announced","hardware":["TPU"],"labs":["anthropic"],"term":null,"note":"与Google同一三方项目，不另计一次5GW。","attribution":"direct"}
 
@@ -4773,7 +4765,7 @@ The supplied draft’s SpaceX assessment is limited to its own search scope. Exi
 
 {"id":"ant-crwv","source":"anthropic","target":"coreweave","type":"compute","title":"多年算力协议；分阶段交付","sources":["ant-crwv"],"announcedAt":"2026-04-10","amountB":null,"currency":"USD","amountBasis":"not-disclosed","status":"announced","hardware":["NVIDIA"],"labs":["anthropic"],"term":"Multi-year","note":"金额、地点未披露；公告计划2026年稍后上线。","attribution":"direct"}
 
-{"id":"ant-spacex","source":"anthropic","target":"spacex","type":"compute","title":"Colossus 1全站算力使用协议","sources":["ant-spacex","aral-oct7"],"announcedAt":"2026-05-06","amountB":null,"currency":"USD","amountBasis":"not-disclosed","status":"announced","hardware":["NVIDIA"],"labs":["anthropic"],"term":null,"note":"公告称超过300MW、22万GPU；协议上线期与站点已运行状态分开。","attribution":"direct"}
+{"id":"ant-spacex","source":"anthropic","target":"spacex","type":"compute","title":"Colossus 1全站算力使用协议","sources":["ant-spacex","lib-oct7"],"announcedAt":"2026-05-06","amountB":null,"currency":"USD","amountBasis":"not-disclosed","status":"announced","hardware":["NVIDIA"],"labs":["anthropic"],"term":null,"note":"公告称超过300MW、22万GPU；协议上线期与站点已运行状态分开。","attribution":"direct"}
 
 {"id":"ant-dist-amazon","source":"anthropic","target":"amazon","type":"distribution","title":"Claude云平台分发","sources":["ant-msnv"],"announcedAt":"2025-11-18","amountB":null,"currency":"USD","amountBasis":"not-disclosed","status":"active","hardware":[],"labs":["anthropic"],"term":null,"note":"模型分发关系，与该方向的算力采购分开记录。","attribution":"direct"}
 
@@ -4845,13 +4837,13 @@ The supplied draft’s SpaceX assessment is limited to its own search scope. Exi
 
 {"id":"oai-uae-cisco","source":"openai","target":"cisco","type":"construction","title":"Stargate UAE合作","sources":["oai-uae","openai-research-a2"],"announcedAt":"2025-05-22","amountB":null,"currency":"USD","amountBasis":"not-disclosed","status":"active","hardware":[],"labs":["openai"],"term":null,"note":"Stargate UAE established a 1 GW Abu Dhabi compute cluster as the first phase of a larger UAE-US AI campus. Active but broader 5 GW masterplan was reported in September 2026 as being redesigned for security and geographic distribution; first 1 GW phase expected to continue. Amount / scale: approximately USD 30 billion reported for first 1 GW phase; original primary announcement did not specify this amount [Supplied research, 2026-10-08.]","attribution":"direct","researchRecord":22,"evidenceAsOf":"2026-10-08"}
 
-{"id":"oai-no-nscale","source":"openai","target":"nscale","type":"construction","title":"Stargate Norway潜在承购（已取消）","sources":["oai-no","openai-research-a1"],"announcedAt":"2025-07-31","amountB":null,"currency":"USD","amountBasis":"not-disclosed","status":"cancelled","hardware":[],"labs":["openai"],"term":null,"note":"Stargate Norway was announced with OpenAI as a prospective initial offtaker. Cancelled by OpenAI in April 2026 according to Nscale S-1/Bloomberg reporting carried by Aral; Microsoft agreed to take over the Norway capacity. Amount / scale: unspecified; original plan 230 MW with expansion ambition and target of 100,000 NVIDIA GPUs by end-2026 [Supplied research, 2026-10-08.]","attribution":"historical","cancelledAt":"2026-04","researchRecord":23,"evidenceAsOf":"2026-10-08"}
+{"id":"oai-no-nscale","source":"openai","target":"nscale","type":"construction","title":"Stargate Norway潜在承购（已取消）","sources":["oai-no","openai-research-a1"],"announcedAt":"2025-07-31","amountB":null,"currency":"USD","amountBasis":"not-disclosed","status":"cancelled","hardware":[],"labs":["openai"],"term":null,"note":"Stargate Norway was announced with OpenAI as a prospective initial offtaker. Cancelled by OpenAI in April 2026 according to Nscale S-1/Bloomberg reporting; Microsoft agreed to take over the Norway capacity. Amount / scale: unspecified; original plan 230 MW with expansion ambition and target of 100,000 NVIDIA GPUs by end-2026 [Supplied research, 2026-10-08.]","attribution":"historical","cancelledAt":"2026-04","researchRecord":23,"evidenceAsOf":"2026-10-08"}
 
-{"id":"oai-no-aker","source":"openai","target":"aker","type":"construction","title":"Stargate Norway潜在承购（已取消）","sources":["oai-no","openai-research-a1"],"announcedAt":"2025-07-31","amountB":null,"currency":"USD","amountBasis":"not-disclosed","status":"cancelled","hardware":[],"labs":["openai"],"term":null,"note":"Stargate Norway was announced with OpenAI as a prospective initial offtaker. Cancelled by OpenAI in April 2026 according to Nscale S-1/Bloomberg reporting carried by Aral; Microsoft agreed to take over the Norway capacity. Amount / scale: unspecified; original plan 230 MW with expansion ambition and target of 100,000 NVIDIA GPUs by end-2026 [Supplied research, 2026-10-08.]","attribution":"historical","cancelledAt":"2026-04","researchRecord":23,"evidenceAsOf":"2026-10-08"}
+{"id":"oai-no-aker","source":"openai","target":"aker","type":"construction","title":"Stargate Norway潜在承购（已取消）","sources":["oai-no","openai-research-a1"],"announcedAt":"2025-07-31","amountB":null,"currency":"USD","amountBasis":"not-disclosed","status":"cancelled","hardware":[],"labs":["openai"],"term":null,"note":"Stargate Norway was announced with OpenAI as a prospective initial offtaker. Cancelled by OpenAI in April 2026 according to Nscale S-1/Bloomberg reporting; Microsoft agreed to take over the Norway capacity. Amount / scale: unspecified; original plan 230 MW with expansion ambition and target of 100,000 NVIDIA GPUs by end-2026 [Supplied research, 2026-10-08.]","attribution":"historical","cancelledAt":"2026-04","researchRecord":23,"evidenceAsOf":"2026-10-08"}
 
 {"id":"ms-nscale","source":"microsoft","target":"nscale","type":"compute","title":"Narvik新增3万多Rubin GPU","sources":["nscale-no"],"announcedAt":"2026-04-14","amountB":null,"currency":"USD","amountBasis":"not-disclosed","status":"announced","hardware":["NVIDIA"],"labs":["openai"],"term":"2027","note":"与OpenAI关联为历史项目链路，不代表OpenAI确定是终端用户。","attribution":"historical"}
 
-{"id":"oai-uk","source":"openai","target":"nscale","type":"construction","title":"Stargate UK潜在承购（已取消）","sources":["oai-uk","openai-research-a1"],"announcedAt":"2025-09-16","amountB":null,"currency":"USD","amountBasis":"not-disclosed","status":"cancelled","hardware":["NVIDIA"],"labs":["openai"],"term":null,"note":"Stargate UK announcement contemplated OpenAI GPU offtake from Nscale infrastructure. OpenAI cancelled the Nscale UK plan in April 2026 according to Nscale S-1/Bloomberg reporting carried by Aral; Google was reportedly positioned as replacement. Amount / scale: unspecified; exploratory 8,000 GPUs with potential scaling to 31,000 [Supplied research, 2026-10-08.]","attribution":"historical","cancelledAt":"2026-04","researchRecord":24,"evidenceAsOf":"2026-10-08"}
+{"id":"oai-uk","source":"openai","target":"nscale","type":"construction","title":"Stargate UK潜在承购（已取消）","sources":["oai-uk","openai-research-a1"],"announcedAt":"2025-09-16","amountB":null,"currency":"USD","amountBasis":"not-disclosed","status":"cancelled","hardware":["NVIDIA"],"labs":["openai"],"term":null,"note":"Stargate UK announcement contemplated OpenAI GPU offtake from Nscale infrastructure. OpenAI cancelled the Nscale UK plan in April 2026 according to Nscale S-1/Bloomberg reporting; Google was reportedly positioned as replacement. Amount / scale: unspecified; exploratory 8,000 GPUs with potential scaling to 31,000 [Supplied research, 2026-10-08.]","attribution":"historical","cancelledAt":"2026-04","researchRecord":24,"evidenceAsOf":"2026-10-08"}
 
 {"id":"oai-snow","source":"snowflake","target":"openai","type":"partnership","title":"$200M多年模型合作","sources":["oai-snow"],"announcedAt":"2026-02-02","amountB":0.2,"currency":"USD","amountBasis":"agreement","status":"active","hardware":[],"labs":["openai"],"term":"Multi-year","note":"Multi-year enterprise AI partnership integrating OpenAI capabilities into Snowflake's data platform. Active according to the existing Model Lab Network baseline. Amount / scale: USD 200 million multi-year [Supplied research, 2026-10-08.]","attribution":"direct","researchRecord":25,"evidenceAsOf":"2026-10-08"}
 
@@ -4917,9 +4909,9 @@ The supplied draft’s SpaceX assessment is limited to its own search scope. Exi
 
 {"id":"spacex-xai-ownership","source":"spacex","target":"xai","type":"ownership","title":"SpaceX收购xAI，纳入AI业务","sources":["xai-merger","spcx-q2"],"announcedAt":"2026-02-02","amountB":null,"currency":"USD","amountBasis":"not-disclosed","status":"active","hardware":[],"labs":["xai"],"term":null,"note":"2026年2月官方确认收购完成；资本结构关系与Anthropic使用Colossus算力的采购关系独立。此记录不填写新闻报道中的估值。","attribution":"direct"}
 
-{"id":"google-ceg-uprate","source":"google","target":"constellation","type":"energy","title":"890MW核电增容购电协议","sources":["google-ceg","aral-oct7"],"announcedAt":"2026-10-06","amountB":null,"currency":"USD","amountBasis":"not-disclosed","status":"announced","hardware":[],"labs":[],"term":"20 years; first uprate expected 2028","note":"11个机组增容；Constellation投资超过$4.3B，不是Google采购金额。新增电力不会直接记为Gemini算力。","attribution":"indirect"}
+{"id":"google-ceg-uprate","source":"google","target":"constellation","type":"energy","title":"890MW核电增容购电协议","sources":["google-ceg","lib-oct7"],"announcedAt":"2026-10-06","amountB":null,"currency":"USD","amountBasis":"not-disclosed","status":"announced","hardware":[],"labs":[],"term":"20 years; first uprate expected 2028","note":"11个机组增容；Constellation投资超过$4.3B，不是Google采购金额。新增电力不会直接记为Gemini算力。","attribution":"indirect"}
 
-{"id":"google-ceg-supply","source":"google","target":"constellation","type":"energy","title":"2700MW既有电力供应协议","sources":["google-ceg","aral-oct7"],"announcedAt":"2026-10-06","amountB":null,"currency":"USD","amountBasis":"not-disclosed","status":"announced","hardware":[],"labs":[],"term":"15 years","note":"既有电力供给，不是新增核电。不得与890MW合并为近期新增算力。","attribution":"indirect"}
+{"id":"google-ceg-supply","source":"google","target":"constellation","type":"energy","title":"2700MW既有电力供应协议","sources":["google-ceg","lib-oct7"],"announcedAt":"2026-10-06","amountB":null,"currency":"USD","amountBasis":"not-disclosed","status":"announced","hardware":[],"labs":[],"term":"15 years","note":"既有电力供给，不是新增核电。不得与890MW合并为近期新增算力。","attribution":"indirect"}
 
 {"id":"ceg-gemini","source":"constellation","target":"google","type":"partnership","title":"Gemini Enterprise / AI for energy","sources":["google-ceg"],"announcedAt":"2026-10-06","amountB":null,"currency":"USD","amountBasis":"not-disclosed","status":"announced","hardware":[],"labs":["deepmind"],"term":"5 years","note":"发电运营AI应用合作；与购电合同分别记录。","attribution":"shared"}
 
@@ -5111,7 +5103,7 @@ The supplied draft’s SpaceX assessment is limited to its own search scope. Exi
 
 ## sites
 
-{"id":"rainier","name":"Project Rainier · St Joseph County","country":"US","region":"Indiana","lat":41.67,"lng":-86.39,"status":"operational","statusAsOf":"2026-04-20","entities":["amazon"],"labs":["anthropic"],"hardware":["Trainium"],"sources":["rainier","ant-aws","aral-jul28"],"capacityMW":null,"capacityBasis":"Not disclosed","note":"代表已公开的Indiana集群位置；Rainier跨多个站点，百万芯片不能全部分配给本点。","attribution":"direct","coordinatePrecision":"county","expectedCompletion":"Operational; wider Rainier expansion has separate milestones","onlineCapacity":null,"plannedCapacity":null,"acceleratorCount":"~500,000 Trainium2 at Rainier launch across multiple sites; no county allocation","hardwareDetails":[{"supplier":"Trainium","models":"Trainium2","sharePct":null,"evidence":"Platform disclosed; site allocation / share not disclosed"}]}
+{"id":"rainier","name":"Project Rainier · St Joseph County","country":"US","region":"Indiana","lat":41.67,"lng":-86.39,"status":"operational","statusAsOf":"2026-04-20","entities":["amazon"],"labs":["anthropic"],"hardware":["Trainium"],"sources":["rainier","ant-aws","lib-jul28"],"capacityMW":null,"capacityBasis":"Not disclosed","note":"代表已公开的Indiana集群位置；Rainier跨多个站点，百万芯片不能全部分配给本点。","attribution":"direct","coordinatePrecision":"county","expectedCompletion":"Operational; wider Rainier expansion has separate milestones","onlineCapacity":null,"plannedCapacity":null,"acceleratorCount":"~500,000 Trainium2 at Rainier launch across multiple sites; no county allocation","hardwareDetails":[{"supplier":"Trainium","models":"Trainium2","sharePct":null,"evidence":"Platform disclosed; site allocation / share not disclosed"}]}
 
 {"id":"abilene","name":"Stargate · Abilene","country":"US","region":"Texas","lat":32.45,"lng":-99.73,"status":"operational","statusAsOf":"2026-01-20","entities":["oracle"],"labs":["openai"],"hardware":["NVIDIA"],"sources":["oai-community","oai-sites"],"capacityMW":null,"capacityBasis":"Not disclosed","note":"已有训练与推理运行，但不代表整个规划校园全部完工。","attribution":"direct","coordinatePrecision":"city","expectedCompletion":"Training / inference operational; full campus completion not disclosed","onlineCapacity":null,"plannedCapacity":null,"acceleratorCount":null,"hardwareDetails":[{"supplier":"NVIDIA","models":"","sharePct":null,"evidence":"Platform disclosed; site allocation / share not disclosed"}]}
 
@@ -5127,7 +5119,7 @@ The supplied draft’s SpaceX assessment is limited to its own search scope. Exi
 
 {"id":"uae","name":"Stargate UAE · Abu Dhabi","country":"AE","region":"Abu Dhabi","lat":24.45,"lng":54.38,"status":"planned","statusAsOf":"2025-05-22","entities":["g42","oracle"],"labs":["openai"],"hardware":["NVIDIA"],"sources":["oai-uae","openai-research-a2"],"capacityMW":1000,"capacityBasis":"Announced cluster target","note":"2026预计首期200MW；没有本数据集投运确认。不是整个5GW园区都属于OpenAI。 Stargate UAE established a 1 GW Abu Dhabi compute cluster as the first phase of a larger UAE-US AI campus. Active but broader 5 GW masterplan was reported in September 2026 as being redesigned for security and geographic distribution; first 1 GW phase expected to continue. Amount / scale: approximately USD 30 billion reported for first 1 GW phase; original primary announcement did not specify this amount [Supplied research, 2026-10-08.] Reported $30B belongs to a shared first-phase program; not assigned as an OpenAI contract amount.","attribution":"direct","coordinatePrecision":"city","expectedCompletion":"First 200 MW targeted in 2026; full 1 GW schedule undisclosed","onlineCapacity":null,"plannedCapacity":"1000 MW · Announced cluster target","acceleratorCount":null,"hardwareDetails":[{"supplier":"NVIDIA","models":"","sharePct":null,"evidence":"Platform disclosed; site allocation / share not disclosed"}],"researchAsOf":"2026-10-08"}
 
-{"id":"narvik","name":"Narvik · Nscale / Aker","country":"NO","region":"Nordland","lat":68.44,"lng":17.43,"status":"planned","statusAsOf":"2026-04-14","entities":["nscale","aker","microsoft"],"labs":["openai"],"hardware":["NVIDIA"],"sources":["oai-no","nscale-no","openai-research-a1"],"capacityMW":230,"capacityBasis":"Campus target","note":"Stargate Norway was announced with OpenAI as a prospective initial offtaker. Cancelled by OpenAI in April 2026 according to Nscale S-1/Bloomberg reporting carried by Aral; Microsoft agreed to take over the Norway capacity. Amount / scale: unspecified; original plan 230 MW with expansion ambition and target of 100,000 NVIDIA GPUs by end-2026 [Supplied research, 2026-10-08.] The campus itself is not classified as cancelled: Microsoft took over capacity. OpenAI attribution is historical only.","attribution":"historical","coordinatePrecision":"city","expectedCompletion":"2027 Rubin deployment for Microsoft; OpenAI offtake cancelled April 2026","onlineCapacity":null,"plannedCapacity":"230 MW · Campus target","acceleratorCount":null,"hardwareDetails":[{"supplier":"NVIDIA","models":"","sharePct":null,"evidence":"Platform disclosed; site allocation / share not disclosed"}],"researchAsOf":"2026-10-08"}
+{"id":"narvik","name":"Narvik · Nscale / Aker","country":"NO","region":"Nordland","lat":68.44,"lng":17.43,"status":"planned","statusAsOf":"2026-04-14","entities":["nscale","aker","microsoft"],"labs":["openai"],"hardware":["NVIDIA"],"sources":["oai-no","nscale-no","openai-research-a1"],"capacityMW":230,"capacityBasis":"Campus target","note":"Stargate Norway was announced with OpenAI as a prospective initial offtaker. Cancelled by OpenAI in April 2026 according to Nscale S-1/Bloomberg reporting; Microsoft agreed to take over the Norway capacity. Amount / scale: unspecified; original plan 230 MW with expansion ambition and target of 100,000 NVIDIA GPUs by end-2026 [Supplied research, 2026-10-08.] The campus itself is not classified as cancelled: Microsoft took over capacity. OpenAI attribution is historical only.","attribution":"historical","coordinatePrecision":"city","expectedCompletion":"2027 Rubin deployment for Microsoft; OpenAI offtake cancelled April 2026","onlineCapacity":null,"plannedCapacity":"230 MW · Campus target","acceleratorCount":null,"hardwareDetails":[{"supplier":"NVIDIA","models":"","sharePct":null,"evidence":"Platform disclosed; site allocation / share not disclosed"}],"researchAsOf":"2026-10-08"}
 
 {"id":"colossus","name":"Colossus 1 · Memphis","country":"US","region":"Tennessee","lat":35.06,"lng":-90.05,"status":"operational","statusAsOf":"2026-05-06","entities":["spacex","xai"],"labs":["anthropic","xai"],"hardware":["NVIDIA"],"sources":["xai-site","ant-spacex"],"capacityMW":300,"capacityBasis":"Disclosed compute access (more than)","note":"设施已运行；Anthropic协议覆盖全站容量，不能同时把整站计入两家实验室自有容量。","attribution":"direct","coordinatePrecision":"city","expectedCompletion":"Facility operational; Anthropic access targeted within May 2026","onlineCapacity":">300 MW facility compute capacity; Anthropic handover not independently confirmed","plannedCapacity":null,"acceleratorCount":">220,000 NVIDIA GPUs (facility-wide; May 2026 disclosure)","hardwareDetails":[{"supplier":"NVIDIA","models":"","sharePct":null,"evidence":"Platform disclosed; site allocation / share not disclosed"}]}
 
@@ -5271,13 +5263,13 @@ The supplied draft’s SpaceX assessment is limited to its own search scope. Exi
 
 {"id":"spcx-q2","title":"SpaceX 2026 Q2 10-Q：上市代码与合并完成","url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026052535/spcx-20260630.htm","publishedAt":"2026-08-04","accessedAt":"2026-10-08","grade":"primary","kind":"official"}
 
-{"id":"aral-oct7","title":"404K科技晚报：算力供给、核电和交付验证","publishedAt":"2026-10-07","url":"https://aral.instap.net/reports?topic_id=45548554814882188","kind":"research"}
+{"id":"lib-oct7","title":"404K科技晚报：算力供给、核电和交付验证","publishedAt":"2026-10-07","url":null,"kind":"research"}
 
-{"id":"aral-oct7-raw","title":"信息汇总晚报：Anthropic采购与供应布局","publishedAt":"2026-10-07","url":"https://aral.instap.net/reports?topic_id=14425442518845842","kind":"research"}
+{"id":"lib-oct7-raw","title":"信息汇总晚报：Anthropic采购与供应布局","publishedAt":"2026-10-07","url":null,"kind":"research"}
 
-{"id":"aral-jul28","title":"科技早报：AWS Rainier与Anthropic需求","publishedAt":"2026-07-28","url":"https://aral.instap.net/reports?topic_id=82255448842821222","kind":"research"}
+{"id":"lib-jul28","title":"科技早报：AWS Rainier与Anthropic需求","publishedAt":"2026-07-28","url":null,"kind":"research"}
 
-{"id":"aral-cooling","title":"Bernstein：CDU与冷水机组服务周期","publishedAt":"2026-10-06","url":"https://aral.instap.net/reports?topic_id=14425442555184512","kind":"research"}
+{"id":"lib-cooling","title":"Bernstein：CDU与冷水机组服务周期","publishedAt":"2026-10-06","url":null,"kind":"research"}
 
 {"id":"google-ceg","title":"Google / Constellation：核电增容与Gemini Enterprise","publishedAt":"2026-10-06","url":"https://www.constellationenergy.com/news/2026/10/google-and-constellation-announce-landmark-agreement-to-bring-890-mw-of-new-nuclear-capacity-to-pjm-grid.html","kind":"official"}
 
@@ -5315,13 +5307,13 @@ The supplied draft’s SpaceX assessment is limited to its own search scope. Exi
 
 {"id":"research-w17","title":"[EN] SEC，2026-09-24，Akamai–Anthropic 约 116 亿美元合同及权证","url":"https://www.sec.gov/Archives/edgar/data/1086222/000119312526401048/d288154d8k.htm","publishedAt":null,"accessedAt":"2026-10-08","grade":"primary","kind":"official","verification":"Source attribution from supplied research; not independently reverified during integration."}
 
-{"id":"research-a1","title":"[中文] Aral，2026-09-29，Anthropic 云基础设施合同口径梳理；覆盖 AWS/GCP/Azure/TeraWulf 等","url":"https://aral.instap.net/reports?topic_id=55521512522251214","publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","verification":"Source attribution from supplied research; not independently reverified during integration."}
+{"id":"research-a1","title":"[中文] 研究资料库，2026-09-29，Anthropic 云基础设施合同口径梳理；覆盖 AWS/GCP/Azure/TeraWulf 等","url":null,"publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","verification":"Source attribution from supplied research; not independently reverified during integration."}
 
-{"id":"research-a2","title":"[中文] Aral，2026-10-05，TeraWulf–Kentucky Power Muskie 园区签约容量 500MW→1GW","url":"https://aral.instap.net/reports?topic_id=55521518855414524","publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","verification":"Source attribution from supplied research; not independently reverified during integration."}
+{"id":"research-a2","title":"[中文] 研究资料库，2026-10-05，TeraWulf–Kentucky Power Muskie 园区签约容量 500MW→1GW","url":null,"publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","verification":"Source attribution from supplied research; not independently reverified during integration."}
 
-{"id":"research-a3","title":"[中文] Aral，2026-08-28，AI 基建、电力资产及 Hut 8 等基础设施运营商分析","url":"https://aral.instap.net/reports?topic_id=45548858211185818","publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","verification":"Source attribution from supplied research; not independently reverified during integration."}
+{"id":"research-a3","title":"[中文] 研究资料库，2026-08-28，AI 基建、电力资产及 Hut 8 等基础设施运营商分析","url":null,"publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","verification":"Source attribution from supplied research; not independently reverified during integration."}
 
-{"id":"research-a4","title":"[中文] Aral，2026-10-06，Anthropic 长期算力采购、2.6GW NVIDIA 硬件等产业链线索","url":"https://aral.instap.net/reports?topic_id=22258225542588821","publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","verification":"Source attribution from supplied research; not independently reverified during integration."}
+{"id":"research-a4","title":"[中文] 研究资料库，2026-10-06，Anthropic 长期算力采购、2.6GW NVIDIA 硬件等产业链线索","url":null,"publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","verification":"Source attribution from supplied research; not independently reverified during integration."}
 
 {"id":"openai-research-s04","title":"OpenAI — Microsoft 2019 investment","url":"https://openai.com/index/microsoft-invests-in-and-partners-with-openai/","publishedAt":null,"accessedAt":"2026-10-08","grade":"primary","kind":"official","integrationNote":"Referenced by supplied drr.md; not independently reverified during integration."}
 
@@ -5335,11 +5327,11 @@ The supplied draft’s SpaceX assessment is limited to its own search scope. Exi
 
 {"id":"openai-research-s06","title":"OpenAI — Stargate launch","url":"https://openai.com/index/announcing-the-stargate-project/","publishedAt":null,"accessedAt":"2026-10-08","grade":"primary","kind":"official","integrationNote":"Referenced by supplied drr.md; not independently reverified during integration."}
 
-{"id":"openai-research-a3","title":"Aral — Oracle Project Jupiter / Stargate financing and delay risk","url":"https://aral.instap.net/reports?topic_id=14425428548582552","publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","integrationNote":"Referenced by supplied drr.md; not independently reverified during integration."}
+{"id":"openai-research-a3","title":"Research library — Oracle Project Jupiter / Stargate financing and delay risk","url":null,"publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","integrationNote":"Referenced by supplied drr.md; not independently reverified during integration."}
 
-{"id":"openai-research-a7","title":"Aral — Oracle credit/Stargate concentration discussion","url":"https://aral.instap.net/reports?topic_id=82258281182885242","publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","integrationNote":"Referenced by supplied drr.md; not independently reverified during integration."}
+{"id":"openai-research-a7","title":"Research library — Oracle credit/Stargate concentration discussion","url":null,"publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","integrationNote":"Referenced by supplied drr.md; not independently reverified during integration."}
 
-{"id":"openai-research-a4","title":"UBS / Aral — CoreWeave customer concentration and infrastructure outlook","url":"https://aral.instap.net/reports?topic_id=55521524811245514","publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","integrationNote":"Referenced by supplied drr.md; not independently reverified during integration."}
+{"id":"openai-research-a4","title":"UBS — CoreWeave customer concentration and infrastructure outlook","url":null,"publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","integrationNote":"Referenced by supplied drr.md; not independently reverified during integration."}
 
 {"id":"openai-research-s08","title":"OpenAI — NVIDIA systems partnership","url":"https://openai.com/index/openai-nvidia-systems-partnership/","publishedAt":null,"accessedAt":"2026-10-08","grade":"primary","kind":"official","integrationNote":"Referenced by supplied drr.md; not independently reverified during integration."}
 
@@ -5349,13 +5341,13 @@ The supplied draft’s SpaceX assessment is limited to its own search scope. Exi
 
 {"id":"openai-research-s14","title":"Samsung — OpenAI strategic partnership","url":"https://news.samsung.com/global/samsung-and-openai-announce-strategic-partnership-to-accelerate-advancements-in-global-ai-infrastructure","publishedAt":null,"accessedAt":"2026-10-08","grade":"primary","kind":"official","integrationNote":"Referenced by supplied drr.md; not independently reverified during integration."}
 
-{"id":"openai-research-a5","title":"Aral — OpenAI / Samsung strategic-memory significance","url":"https://aral.instap.net/reports?topic_id=82258815548451152","publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","integrationNote":"Referenced by supplied drr.md; not independently reverified during integration."}
+{"id":"openai-research-a5","title":"Research library — OpenAI / Samsung strategic-memory significance","url":null,"publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","integrationNote":"Referenced by supplied drr.md; not independently reverified during integration."}
 
-{"id":"openai-research-a6","title":"Aral — model companies moving toward direct memory procurement; OpenAI Samsung/SK reference","url":"https://aral.instap.net/reports?topic_id=82258251441524222","publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","integrationNote":"Referenced by supplied drr.md; not independently reverified during integration."}
+{"id":"openai-research-a6","title":"Research library — model companies moving toward direct memory procurement; OpenAI Samsung/SK reference","url":null,"publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","integrationNote":"Referenced by supplied drr.md; not independently reverified during integration."}
 
-{"id":"openai-research-a2","title":"Reuters / Aral — Stargate UAE security redesign","url":"https://aral.instap.net/reports?topic_id=22258815181252811","publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","integrationNote":"Referenced by supplied drr.md; not independently reverified during integration."}
+{"id":"openai-research-a2","title":"Reuters — Stargate UAE security redesign","url":null,"publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","integrationNote":"Referenced by supplied drr.md; not independently reverified during integration."}
 
-{"id":"openai-research-a1","title":"Nscale S-1 / Bloomberg — OpenAI Norway and UK cancellations","url":"https://aral.instap.net/reports?topic_id=55521525825288524","publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","integrationNote":"Referenced by supplied drr.md; not independently reverified during integration."}
+{"id":"openai-research-a1","title":"Nscale S-1 / Bloomberg — OpenAI Norway and UK cancellations","url":null,"publishedAt":null,"accessedAt":"2026-10-08","grade":"secondary","kind":"research","integrationNote":"Referenced by supplied drr.md; not independently reverified during integration."}
 
 {"id":"openai-research-s19","title":"OpenAI — Atlassian partnership expansion","url":"https://openai.com/index/atlassian-partnership/","publishedAt":null,"accessedAt":"2026-10-08","grade":"primary","kind":"official","integrationNote":"Referenced by supplied drr.md; not independently reverified during integration."}
 

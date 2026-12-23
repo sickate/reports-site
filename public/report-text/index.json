@@ -85,7 +85,7 @@
         "/data/semiconductor-upstream-company-exposures.jsonl",
         "/data/semiconductor-upstream-subsegments.jsonl"
       ],
-      "textLength": 118936
+      "textLength": 118870
     },
     {
       "slug": "2026-12-openrouter-state-of-ai",
@@ -213,7 +213,7 @@
         "/research-topics/model-lab-network/openai-research.md",
         "/research-topics/model-lab-network/research.md"
       ],
-      "textLength": 430444
+      "textLength": 427552
     },
     {
       "slug": "2026-07-nvidia-memory-profit-pool",

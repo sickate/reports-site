@@ -127,12 +127,12 @@ try {
           sections.push('[' + r.part + ' · ' + r.from + ' / ' + r.to + '](' + r.url + ') ' + r.note);
         }
       }
-      const { categories, companies, transactions, aralTheme, asOf } = await load('domestic.js');
-      sections.push('## 国产链 · ' + asOf, '[Aral 制造与芯片产品主题](' + aralTheme + ')。同一公司可参与多个环节，分类不代表供货。');
+      const { categories, companies, transactions, asOf } = await load('domestic.js');
+      sections.push('## 国产链 · ' + asOf, '按研究资料库的制造与芯片产品主题整理。同一公司可参与多个环节，分类不代表供货。');
       for (const c of categories) {
         sections.push('### ' + c.name, c.intro, c.symbols.map(id => companies[id].name).join('、'));
       }
-      sections.push('## 国产公司与财务实绩', '来源为 Aral 收录的上市公司定期报告。各列为期间、营业收入（元）、归母净利润（元）、毛利率（小数）、记录日期。Q3 表示前三季度累计。');
+      sections.push('## 国产公司与财务实绩', '来源为上市公司定期报告。各列为期间、营业收入（元）、归母净利润（元）、毛利率（小数）、记录日期。Q3 表示前三季度累计。');
       for (const c of Object.values(companies)) {
         sections.push('### [' + c.name + ' · ' + c.symbol + '](' + c.url + ')', c.product, c.description, c.watch, c.rows.map(row => row.join(' | ')).join('\n'));
       }
