@@ -29,12 +29,6 @@ This is a static website for hosting research reports and data visualizations, d
 | `scripts/update-prices.js` | CLI script for fetching latest prices |
 | `nginx/reports.instap.net.conf` | nginx server configuration |
 
-## Market Data Source Policy
-
-- For historical market prices in reports, check the **Icarus production database** first, through an authorized read-only path. Do not treat missing tables, empty results, or a connection failure in dev/QA as proof that production has no coverage. Record the environment, symbol, date range, adjustment convention, and what was actually checked.
-- For real-time data, or to fill a verified historical gap, use **Icarus MCP** and its configured upstream market-data APIs (e.g. Massive for US symbols), rather than adding an independent feed by default. Keep queries read-only; verify provider ticker mappings and trading-session dates before joining to a chart. Do not silently substitute another provider; name any fallback and its coverage.
-- Internal read permission is separate from permission to publish market data. Keep credentials, private endpoints, and data without verified public display rights out of source, client bundles, public assets, and deployment. Use an owner-only preview where appropriate.
-
 ## Common Commands
 
 ```bash
