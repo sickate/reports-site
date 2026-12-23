@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 GROUPS = {'general': ('aa', 'eci', 'metr'), 'science': ('erdos', 'physics', 'rsi'),
-          'robots': ('behavior', 'table30', 'libero')}
+          'robots': ('behavior', 'table30', 'libero'), 'bench': ('bench',)}
 SOURCES = {k: group for group, keys in GROUPS.items() for k in keys}
 
 
@@ -38,9 +38,39 @@ def validate(row):
                                       'settings', 'kind', 'evaluated', 'release', 'published', 'submitted'))
 
 
+# Protocols that no longer receive comparable results: superseded versions, frozen
+# suites and archived editions. Matched by protocol prefix. Bench protocols carry their
+# own status in sources.bench.benchmarks.
+HISTORICAL = {
+    'metr': ('Time Horizon v1.0', 'Time Horizon v1.1'),
+    'libero': ('LIBERO original', 'LIBERO 2023'),
+    'behavior': ('BEHAVIOR-1K 2025', 'BEHAVIOR-1K CoRL 2022'),
+    'table30': ('Table30 V1',),
+    'rsi': ('Vals RSI Index · original five-task',),
+}
+
+
+def protocol_status(sources):
+    """{source: {protocol: 'active' | 'historical'}} for every protocol with rows."""
+    out = {}
+    for key, source in sources.items():
+        status = {m['protocol']: m['status'] for m in source.get('benchmarks', [])}
+        for row in source.get('rows', []):
+            status.setdefault(row['protocol'], 'historical'
+                              if row['protocol'].startswith(HISTORICAL.get(key, ())) else 'active')
+        out[key] = status
+    return out
+
+
 def refresh(previous, fetch, stamp):
     try:
         rows = fetch()
+        # An adapter may return {'rows': [...], **metadata}. Metadata replaces the
+        # previous copy only on success; a failure keeps the old one with the old rows.
+        extra = {}
+        if isinstance(rows, dict):
+            extra = {k: v for k, v in rows.items() if k not in ('rows', 'success', 'error', 'received')}
+            rows = rows['rows']
         stamp = stamp or now()
         if not rows:
             raise ValueError('empty')
@@ -55,7 +85,7 @@ def refresh(previous, fetch, stamp):
             old = merged.get(key, {})
             if row != {k: v for k, v in old.items() if k != 'fetched'}:
                 merged[key] = dict(row, fetched=stamp)
-        return dict(rows=list(merged.values()), success=stamp, error=None, received=len(batch))
+        return dict(rows=list(merged.values()), success=stamp, error=None, received=len(batch), **extra)
     except Exception as exc:
         # Never publish exception text, URLs with API keys or local paths.
         print(type(exc).__name__, str(exc)[:180], file=sys.stderr)
@@ -89,9 +119,13 @@ if __name__ == '__main__':
             def fetch():
                 return pull(source)
             result = refresh(previous, fetch, None)
+            finalize = getattr(importlib.import_module(SOURCES[source]), 'finalize', None)
+            if finalize and not result['error']:
+                finalize(result)
             snapshot['sources'][source] = result
             print(now(), source, result['received'], len(result['rows']), result['error'] or 'OK', flush=True)
         if all(s['error'] for s in snapshot['sources'].values()):
             sys.exit('All adapters failed. Keeping the last successful snapshot.')
+        snapshot['protocol_status'] = protocol_status(snapshot['sources'])
         snapshot['updated'] = now()
         save(args.output, snapshot)

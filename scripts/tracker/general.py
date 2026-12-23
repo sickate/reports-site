@@ -150,8 +150,45 @@ METR_PUBLICATIONS = {
 }
 
 
-def metr():
+# METR's 2026-11-20 update pools TH1.1 with the new TH2 suite. There is no YAML export
+# yet; this is the per-figure JSON behind the headline 50% chart (content-hashed name,
+# so re-register it if METR republishes). METR published no pooled 80% series.
+METR_TH2_POST = 'https://metr.org/blog/2026-11-20-q4-2026-capability-update/'
+METR_TH2_JSON = 'https://metr.org/assets/images/q4-2026-capability-update/cad6b5d98261f80c.json'
+METR_TH2_PROTOCOL = 'Time Horizon 2 (pooled, 50% success)'
+METR_VENDORS = (('GPT', 'OpenAI'), ('o1', 'OpenAI'), ('o3', 'OpenAI'), ('o4', 'OpenAI'),
+                ('Claude', 'Anthropic'), ('Gemini', 'Google'), ('Grok', 'xAI'),
+                ('DeepSeek', 'DeepSeek'), ('Kimi', 'Moonshot AI'), ('Qwen', 'Alibaba'))
+
+
+def parse_metr_th2(doc):
+    if doc.get('chart') != 'headline/panel2':
+        raise ValueError('Unexpected METR TH2 figure')
+    table = next((t for t in doc['panels'][0]['tables'] if t['name'] == 'models'), None)
+    rows = [r for r in (table or {}).get('rows', []) if r.get('series') == 'TH1.1 and TH2']
+    if not rows:
+        raise ValueError('Empty METR TH2 figure')
     records = []
+    for row in rows:
+        model = row['model']
+        vendor = next((v for prefix, v in METR_VENDORS if model.startswith(prefix)), 'Unknown')
+        score = float(row['horizon_minutes'])
+        if not math.isfinite(score) or score <= 0:
+            raise ValueError(f'Invalid METR TH2 estimate for {model}')
+        records.append(_record(
+            model, vendor, _family(model, vendor), score, 'minutes', METR_TH2_PROTOCOL,
+            '2 (pooled TH1.1 + TH2)', METR_TH2_POST, row['released'],
+            settings='Pooled TH1.1 + TH2 task suites · 95% CI', published='2026-11-20',
+            attribution='METR, Q4 2026 capability update', data_url=METR_TH2_JSON,
+            confidence_low=row.get('horizon_minutes_low_95'),
+            confidence_high=row.get('horizon_minutes_high_95'),
+            frontier=bool(row.get('frontier')),
+        ))
+    return records
+
+
+def metr():
+    records = parse_metr_th2(get(METR_TH2_JSON).json())
     for version in ('1.0', '1.1'):
         data_url = f"https://metr.org/assets/benchmark_results_{version.replace('.', '_')}.yaml"
         data = yaml.safe_load(get(data_url).text)
