@@ -63,7 +63,7 @@ function Explorer({ source, id, end }) {
   const [range, setRange] = useState(null)
   const [picked, pick] = useState(null)
   const [bestOnly, setBestOnly] = useState(false)
-  const all = source.rows.map(canonicalRow)
+  const all = source.rows.map((r) => ({ ...canonicalRow(r), rawVendor: r.vendor }))
   const options = unique(all.map(protocol))
   const current =
     scope ||
@@ -95,7 +95,7 @@ function Explorer({ source, id, end }) {
       (r) =>
         (!selected.length || selected.includes(r[group])) &&
         (!kind || kind === r.kind) &&
-        [r.model, r.vendor, r.family].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
+        [r.model, r.vendor, r.rawVendor, r.family].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
     )
     .map((r) => ({ ...r, date: r[time] }))
     .sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.score - a.score)
