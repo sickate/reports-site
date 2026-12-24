@@ -6,6 +6,16 @@
 
 export const reports = [
   {
+    slug: '2026-12-recipes',
+    title: '菜谱',
+    description: '按食材与做法检索家常菜、备餐、甜点和饮品，记录成品照片。',
+    date: '2026-12-24',
+    type: 'visualization',
+    category: 'life',
+    tags: ['菜谱', '厨房', '饮品'],
+    component: () => import('./2026-12-recipes/index.jsx'),
+  },
+  {
     slug: '2026-12-ai-tracker',
     title: 'AI 能力追踪',
     description: '对比综合能力、科学研究与机器人九项基准的历史实测成绩，查看前沿纪录和原始来源。',
@@ -330,6 +340,12 @@ export const REPORT_CATEGORIES = [
     label: '可视化研究',
     description: '交互地图、数据仪表盘、3D 模拟',
     icon: '📊',
+  },
+  {
+    key: 'life',
+    label: '生活',
+    description: '日常实用工具',
+    icon: '🍳',
   },
   {
     key: 'reading',
