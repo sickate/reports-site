@@ -9,12 +9,10 @@ if ! /usr/bin/python3 -c 'import PIL.Image' 2>/dev/null; then
 fi
 id recipe-photos >/dev/null 2>&1 || useradd --system --home-dir /var/lib/recipe-photos --shell /usr/sbin/nologin recipe-photos
 install -d -o recipe-photos -g recipe-photos -m 700 /var/lib/recipe-photos
-key=/var/lib/recipe-photos/album.key
-if ! test -s "$key"; then
-  (umask 077; openssl rand -hex 24 > "$key")
-  chown recipe-photos:recipe-photos "$key"
-fi
 install -Dm644 recipe-photos.py /usr/local/lib/recipe-photos/server.py
+awk -F'|' 'NF >= 4 { print $2 }' ../src/reports/2026-12-recipes/recipes.js > /usr/local/lib/recipe-photos/dishes.txt
+chmod 644 /usr/local/lib/recipe-photos/dishes.txt
+grep -qx XYZ /usr/local/lib/recipe-photos/dishes.txt
 cat >/etc/systemd/system/recipe-photos.service <<'UNIT'
 [Unit]
 Description=Recipe photo album
@@ -39,10 +37,10 @@ systemctl daemon-reload
 systemctl enable recipe-photos
 systemctl restart recipe-photos
 for i in {1..10}; do
-  if [[ $(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3174/api/recipe-photos/test) == 401 ]]; then break; fi
+  if [[ $(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3174/api/recipe-photos/XYZ) == 200 ]]; then break; fi
   sleep 1
 done
-test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3174/api/recipe-photos/test)" = 401
+test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3174/api/recipe-photos/XYZ)" = 200
 backup=$(mktemp)
 cp "$site" "$backup"
 if ! grep -q 'location \^~ /api/recipe-photos/' "$site"; then
@@ -53,4 +51,4 @@ if ! nginx -t || ! systemctl reload nginx; then
   cat "$backup" > "$site"
   exit 1
 fi
-echo "Installed. Site backup: $backup. Album key is in $key (read privately)."
+echo "Installed. Site backup: $backup."
