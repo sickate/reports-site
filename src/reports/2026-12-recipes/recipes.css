@@ -5,8 +5,8 @@
 .cookbook h1 {font-size:36px;margin:0}
 .cookbook h2 {font-size:clamp(23px,3vw,32px);line-height:1.4;margin:8px 0}
 .cookbook h3 {margin:24px 0 6px}
-.cookbook button,.cookbook input:is([type=search],[type=password]) {background:#162332;color:inherit;font:inherit;border:1px solid #334455;border-radius:10px;padding:7px 14px;cursor:pointer;text-align:left}
-.cookbook input:is([type=search],[type=password]) {width:100%;cursor:text}
+.cookbook button,.cookbook input[type=search] {background:#162332;color:inherit;font:inherit;border:1px solid #334455;border-radius:10px;padding:7px 14px;cursor:pointer;text-align:left}
+.cookbook input[type=search] {width:100%;cursor:text}
 .cookbook button:hover {border-color:var(--mint)}
 .cookbook button[aria-pressed=true] {background:var(--mint);color:#112c28}
 .rc-tabs {display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 24px;font-size:14px}
@@ -25,4 +25,11 @@
 .rc-grid nav {max-height:155px;font-size:14px}
 .rc-tabs button {padding:4px 9px}
 }
-.cookbook input[type=password]{max-width:250px;cursor:text}
+
+
+.rc-filters {color:#b4c6d7;font-size:14px;margin:0 0 20px}
+.rc-filters div,.rc-chips {display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}
+.rc-filters button,.rc-chips button {font-size:14px;padding:3px 10px;border-radius:20px}
+.rc-filters strong {color:#e5edf6}
+.rc-filters div:first-child button {margin-left:auto}
+.rc-photos img {margin-top:12px}
