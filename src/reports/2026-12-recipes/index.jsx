@@ -22,7 +22,7 @@ async function compress(file) {
 
 function Gallery({name}) {
   const [images,setImages] = useState([])
-  const [key,setKey] = useState(()=>sessionStorage.getItem('recipe-key') || '')
+  const [key,setKey] = useState(()=>{ try { return window.sessionStorage.getItem('recipe-key') || '' } catch { return '' } })
   const [busy,setBusy] = useState(false)
   const [error,setError] = useState('')
   const [loaded,setLoaded] = useState(false)
@@ -32,7 +32,7 @@ function Gallery({name}) {
       method, body, headers:{Authorization:'Bearer '+key}, cache:'no-store', redirect:'error'
     })
     if(res.status===401) {
-      sessionStorage.removeItem('recipe-key')
+      try { sessionStorage.removeItem('recipe-key') } catch { /* session storage disabled */ }
       setKey('')
       throw Error('相册口令有误。')
     }
@@ -49,7 +49,7 @@ function Gallery({name}) {
       const list = await request('GET')
       setImages(list)
       setLoaded(true)
-      sessionStorage.setItem('recipe-key',key)
+      try { sessionStorage.setItem('recipe-key',key) } catch { /* session storage disabled */ }
     } catch(e) { setError(e.message || '请检查网络或图片格式，刷新后重试。') }
     finally { setBusy(false) }
   }
@@ -57,7 +57,7 @@ function Gallery({name}) {
     if(key) sync()
   },[key])
   function lock() {
-    sessionStorage.removeItem('recipe-key')
+    try { sessionStorage.removeItem('recipe-key') } catch { /* session storage disabled */ }
     setKey('')
     setLoaded(false)
     setImages([])
@@ -97,7 +97,7 @@ function Gallery({name}) {
 }
 
 export default function Recipes() {
-  const initial = recipes.find(r=>r.name===new URLSearchParams(location.search).get('dish'))
+  const initial = recipes.find(r=>r.name===new URLSearchParams(typeof window==='undefined'?'':window.location.search).get('dish'))
   const [query,setQuery] = useState('')
   const [category,setCategory] = useState('全部')
   const [choice,setChoice] = useState(initial || recipes[0])
