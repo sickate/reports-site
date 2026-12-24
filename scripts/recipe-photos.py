@@ -1,4 +1,4 @@
-"""Private recipe photo service. Bind only to loopback behind the site's TLS proxy."""
+"""Public recipe photo service. Bind only to loopback behind the site's TLS proxy."""
 import base64
 import io
 import json
@@ -13,11 +13,11 @@ from urllib.parse import unquote
 from PIL import Image, ImageOps
 
 root = Path(os.environ.get("STATE_DIRECTORY", "/var/lib/recipe-photos"))
-token = (root / "album.key").read_text().strip()
-assert len(token) >= 32
+dishes = set(Path(__file__).with_name("dishes.txt").read_text().splitlines())
 db = root / "album.sqlite"
 with closing(sqlite3.connect(db)) as conn:
     conn.execute("CREATE TABLE IF NOT EXISTS photos(id TEXT PRIMARY KEY,dish TEXT NOT NULL,image BLOB NOT NULL)")
+    conn.execute("CREATE TABLE IF NOT EXISTS owners(id TEXT PRIMARY KEY, secret TEXT NOT NULL)")
     conn.commit()
 
 
@@ -32,19 +32,24 @@ class Album(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def serve(self):
-        if not secrets.compare_digest(self.headers.get("Authorization", "").encode(),
-                                      ("Bearer " + token).encode()):
-            return self.reply(401)
         match = re.fullmatch(r"/api/recipe-photos/([^/?]{1,900})(?:/([a-f0-9]{32}))?", self.path)
         if not match:
             return self.reply(404)
         dish, pid = unquote(match[1]), match[2]
+        if dish not in dishes:
+            return self.reply(404)
         with closing(sqlite3.connect(db)) as con, con:
             if self.command == "GET" and not pid:
                 items = con.execute("SELECT id,image FROM photos WHERE dish=? ORDER BY rowid", (dish,))
                 return self.reply(200, [{"id": k, "src": "data:image/jpeg;base64," +
                                          base64.b64encode(v).decode()} for k,v in items])
             if self.command == "DELETE" and pid:
+                owner = con.execute("SELECT secret FROM owners WHERE id=?", (pid,)).fetchone()
+                if not owner or not secrets.compare_digest(owner[0].encode(), self.headers.get("X-Delete-Key","").encode()):
+                    return self.reply(403)
+                if not con.execute("SELECT 1 FROM photos WHERE id=? AND dish=?", (pid,dish)).fetchone():
+                    return self.reply(404)
+                con.execute("DELETE FROM owners WHERE id=?", (pid,))
                 con.execute("DELETE FROM photos WHERE dish=? AND id=?", (dish,pid))
                 con.commit()
                 return self.reply(200)
@@ -66,10 +71,12 @@ class Album(BaseHTTPRequestHandler):
             con.execute("BEGIN IMMEDIATE")
             if con.execute("SELECT count(*) FROM photos WHERE dish=?", (dish,)).fetchone()[0] >= 12:
                 return self.reply(409)
+            photo_id, secret = secrets.token_hex(16), secrets.token_hex(32)
+            con.execute("INSERT INTO owners VALUES(?,?)", (photo_id,secret))
             con.execute("INSERT INTO photos VALUES(?,?,?)",
-                        (secrets.token_hex(16),dish,stream.getvalue()))
+                        (photo_id,dish,stream.getvalue()))
             con.commit()
-            return self.reply(201)
+            return self.reply(201, {"id":photo_id, "deleteKey":secret})
 
     do_GET = do_POST = do_DELETE = serve
 
