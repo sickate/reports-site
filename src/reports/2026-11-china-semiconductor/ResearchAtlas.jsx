@@ -14,6 +14,7 @@ const periods=['2014–18','2019–22','2023–24','2025','2026','2027+'];
 const ecoLanes=['政策 / 国资','华为关联','交叉协作','上海体系','共享制造','共享上游'];
 const relationStyles={
  ownership:{label:'明确体系/从属',color:'#fbbf24',dash:'',width:3},
+ stake:{label:'已披露参股（公告）',color:'#fbbf24',dash:'',width:1.8},
  confirmed:{label:'已证实产品/协作',color:'#38bdf8',dash:'',width:2.5},
  reportedOwnership:{label:'报道股权/资本（待工商核实）',color:'#fbbf24',dash:'8 4',width:2.5},
  reported:{label:'报道技术/验证合作',color:'#c084fc',dash:'8 5',width:2},
@@ -23,7 +24,7 @@ const relationStyles={
 const gapOf=n=>gapLevels[n.gap===null?'U':n.gap];
 // Explicit process-level assessments: a commercial base is not proof of advanced-node qualification.
 const stageLabels={commercial:['已有商用基础','#2dd4bf'],adoption:['导入 / 验证','#eab308'],research:['研发 / 原型','#fb923c'],unknown:['证据不足','#94a3b8']};
-const stageGroups={commercial:[0,1,2,4,5,9,10,12,13,14,16,19,20,23,24,25,30,31,32,34,36,37,38,39,40,42,43,44,45,46,47,49,50,52,53,56],adoption:[3,6,8,11,15,17,18,21,22,48,54,55],research:[7,26,27,28,29,33,35,51],unknown:[41]};
+const stageGroups={commercial:[0,1,2,4,5,9,10,12,13,14,16,19,20,23,24,25,30,31,32,34,36,37,38,39,40,42,43,44,45,46,47,49,50,52,53,56],adoption:[3,6,8,11,15,17,18,21,22,48,54,55],research:[7,26,27,28,29,33,35,51,57],unknown:[41,58]};
 const stageById=Object.fromEntries(Object.entries(stageGroups).flatMap(([stage,ids])=>ids.map(i=>['p'+i,stage])));
 function stageOf(n){return stageLabels[stageById[n.id]??'unknown'];}
 function evidenceOf(n){return /拆解|公司披露|公司公告/.test(n.evidence)?['拆解 / 公司披露','#2dd4bf']:/媒体|报道/.test(n.evidence)?['报道 / 外部资料','#c084fc']:['定性研究 / 待核验','#94a3b8'];}
@@ -46,7 +47,7 @@ function Drawer({selected,onClose,onDirectory,onSelect}){
  <h3>国际对标</h3><p>{n.leaders}</p><h3>差距与验证指标</h3><p>{n.why}</p><h3>技术与证据状态</h3><p>{n.stage}</p><Tag color={evidenceOf(n)[1]}>{n.evidence}</Tag><p className="cs-note">G 等级为研究者按先进产品能力、商业化与验证程度作出的定性判断，不是精确市占率、年份或性能比例；未披露的同口径数据不补估。</p>
  <h3>相关产业环节</h3><div className="cs-atlas-tags">{processNodes.filter(p=>p.id!==n.id&&(p.group===n.group||groupLinks[n.group].includes(p.group))).slice(0,12).map(p=><button type="button" className="cs-atlas-link" key={p.id} onClick={()=>onSelect({kind:'process',node:p})}>{p.label}</button>)}</div>
  <h3>来源与证据</h3><Sources ids={n.sourceIds}/><button className="cs-atlas-primary" type="button" onClick={()=>{dialog.current?.close();onClose();onDirectory(n.group,n.segment);}}>打开对应详细表格 ↗</button>
- </>:<><div className="cs-atlas-tags"><Tag color={ecoColors[n.lane]}>{n.lane}</Tag><Tag color="#94a3b8">{n.period} · {n.role}</Tag></div><h3>分工与已知进展</h3><p>{n.description}</p><h3>关系与证据</h3>{connected.length?connected.map((e,i)=>{const target=ecosystemNodes.find(v=>v.id===(e.from===n.id?e.to:e.from));const style=relationStyles[e.type];return <div className="cs-relation-detail" key={i}><Tag color={style.color}>{style.label}</Tag><button type="button" className="cs-atlas-link" onClick={()=>onSelect({kind:'eco',node:target})}>{e.from===n.id?'→ ':'← '}{target.name}</button><p>{e.note}</p><Sources ids={e.sourceIds}/></div>}):<p>暂无可核实的直接关系边。</p>}<h3>节点来源</h3><Sources ids={n.sourceIds}/><p className="cs-note">归入生态表示研究上的分工/协作，不自动表示控股、排他供应或集团子公司。</p></>}
+ </>:<><div className="cs-atlas-tags"><Tag color={ecoColors[n.lane]}>{n.lane}</Tag><Tag color="#94a3b8">{n.period} · {n.role}</Tag></div><h3>分工与已知进展</h3><p>{n.description}</p>{n.dates&&<><h3>关键日期</h3><p>{n.dates}</p></>}{n.evidence&&<><h3>证据层级</h3><p>{n.evidence}</p></>}{n.ladder&&<><h3>商业化证据阶梯</h3><p>{n.ladder}</p><p className="cs-note">阶梯：原型 → 首台 → 客户验证 → 复购 → 规模量产 / 良率 → 跨机台匹配。媒体所称“小批生产”不等于 HVM。</p></>}<h3>关系与证据</h3>{connected.length?connected.map((e,i)=>{const target=ecosystemNodes.find(v=>v.id===(e.from===n.id?e.to:e.from));const style=relationStyles[e.type];return <div className="cs-relation-detail" key={i}><Tag color={style.color}>{style.label}</Tag><button type="button" className="cs-atlas-link" onClick={()=>onSelect({kind:'eco',node:target})}>{e.from===n.id?'→ ':'← '}{target.name}</button><p>{e.note}</p><Sources ids={e.sourceIds}/></div>}):<p>暂无可核实的直接关系边。</p>}<h3>节点来源</h3><Sources ids={n.sourceIds}/><p className="cs-note">归入生态表示研究上的分工/协作，不自动表示控股、排他供应或集团子公司。</p></>}
  </div>}
  </dialog>
 }

@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import ResearchAtlas from './ResearchAtlas.jsx';
 import { Link } from 'react-router-dom';
-import { segments, facts, sources, spending, maturity, watch, regions } from './data.js';
+import { segments, facts, sources, perspectiveSources, lithoLadderSteps, lithoLadder, highNaCompare, spending, maturity, watch, regions } from './data.js';
 import './styles.css';
 
 const groups = [...new Set(segments.map(row => row[0]))];
@@ -49,7 +49,7 @@ export default function ChinaSemiconductor(){
  function choose(g){setGroup(g);setQuery('');}
  function openDirectory(g,segment){setGroup(g);setQuery(segment);if(directoryRef.current)directoryRef.current.open=true;window.requestAnimationFrame(()=>{directoryRef.current?.querySelector('summary')?.focus({preventScroll:true});document.getElementById('cs-companies')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});}
  return <article className="cs-report">
- <header className="cs-hero"><div className="cs-kicker">RESEARCH / SEMICONDUCTORS / 2026.11.24</div><h1>中国半导体制造产业链全景图</h1><p>从原材料、设备核心零部件与工艺材料，到晶圆制造、HBM、先进封装及测试。以实际工艺能力而非概念股标签建立研究底图。</p><div className="cs-metrics"><div><small>2025 中国大陆设备销售额（SEMI）</small><strong>$49.3B</strong><span>含进口设备，非国产设备收入</span></div><div><small>细分环节</small><strong>{segments.length}</strong><span>覆盖上市与非上市主体 · 图谱进一步细分</span></div><div><small>核心跟踪窗口</small><strong>2027–28</strong><span>目标与预测不计入已实现事实</span></div></div></header>
+ <header className="cs-hero"><div className="cs-kicker">RESEARCH / SEMICONDUCTORS / 2026.11.24 · 光刻生态更新 2026.12.25</div><h1>中国半导体制造产业链全景图</h1><p>从原材料、设备核心零部件与工艺材料，到晶圆制造、HBM、先进封装及测试。以实际工艺能力而非概念股标签建立研究底图。</p><div className="cs-metrics"><div><small>2025 中国大陆设备销售额（SEMI）</small><strong>$49.3B</strong><span>含进口设备，非国产设备收入</span></div><div><small>细分环节</small><strong>{segments.length}</strong><span>覆盖上市与非上市主体 · 图谱进一步细分</span></div><div><small>核心跟踪窗口</small><strong>2027–28</strong><span>目标与预测不计入已实现事实</span></div></div></header>
  <nav aria-label="Report contents" className="cs-nav">
   {sections.map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}
  </nav>
@@ -57,7 +57,9 @@ export default function ChinaSemiconductor(){
  <ResearchAtlas onDirectory={openDirectory}/>
  <h3>四条独立研究主线</h3><div className="cs-cards">{chains.map(([a,...b])=><div key={a}><h4>{a}</h4>{b.map((v,i)=><p key={v}>{i>0?'↓ ':''}{v}</p>)}</div>)}</div>
  </Section>
- <Section id="cs-facts" title="02 / 重要事实、数据与日期"><p>原文发布于 2026-02-20。以下将原文引述、媒体报道、公司公告和预测分开；最新补充事实的具体来源见图谱节点详情。尚未独立逐项核查原文脚注。</p><DataTable headers={['日期','事实 / 主张','证据状态']} rows={[...facts.filter(r=>!r[0].includes('2027–2030')), ['2026-07-28','Reuters：爱晟纳整合团队并开始小批生产浸没 DUV 的报道','媒体报道，验收和量产良率未知'],['2026-08-27','TechInsights：N+3 属 7nm 级演进，尚未达到商业 5nm 整体缩放','第三方拆解'],['2026-09-07 / 09-20','长鑫披露 LPDDR6 商用、G5 平台量产，AA 半间距 11.95nm','公司披露，独立成本与良率对标不足'],['2026-10-28','SK hynix 披露 HBM4 销售扩张，预计 Q4 成为主流','公司业绩与指引'],...facts.filter(r=>r[0].includes('2027–2030'))]}/><p>关键争议：文章中的 Ascend 每片约 60 个理论裸片与个位数良品说法缺乏独立核实；不能将月投片直接乘以理论裸片数视为合格芯片产出。70% 国产化的 2028 年目标也是未验证说法。EUV 光源产生、可曝光晶圆和稳定量产分别是不同里程碑。</p></Section>
+ <Section id="cs-facts" title="02 / 重要事实、数据与日期"><p>原文发布于 2026-02-20。以下将原文引述、媒体报道、公司公告和预测分开；最新补充事实的具体来源见图谱节点详情。尚未独立逐项核查原文脚注。2026-12-25 补充光刻生态：证据状态区分官方事实、公司自述、媒体报道、行业传闻与作者观点或预测。</p><DataTable headers={['日期','事实 / 主张','证据状态']} rows={facts}/><p>关键争议：文章中的 Ascend 每片约 60 个理论裸片与个位数良品说法缺乏独立核实；不能将月投片直接乘以理论裸片数视为合格芯片产出。70% 国产化的 2028 年目标也是未验证说法。EUV 光源产生、可曝光晶圆和稳定量产分别是不同里程碑。</p>
+ <h3>国产光刻商业化证据阶梯</h3><div className="cs-flow">{lithoLadderSteps.map((v,i)=><div key={v}><span>{String(i+1).padStart(2,'0')}</span>{v}</div>)}</div><DataTable headers={['主体 / 机型','路线','已到达阶梯','证据层级','日期','未证实 / 注意']} rows={lithoLadder}/><p className="cs-note">阶梯按公开证据逐级记录：媒体所称“小批生产”不等于规模量产（HVM）；台数目标不等于交付；团队整合不等于股权收购。商业评价还需套刻（含跨机台套刻）、吞吐、可用率、成本 / 良率与实际复购。</p>
+ <h3>High-NA 与国内光刻进展对照</h3><DataTable headers={['维度','全球标杆（日期 / 口径）','国内公开进展','证据层级']} rows={highNaCompare}/></Section>
  <Section id="cs-companies" title="03 / 企业与细分工艺目录"><details ref={directoryRef} className="cs-directory-details"><summary>展开详细企业目录（可由图谱节点定位）</summary><p>按产品类别列出候选参与者及国际对标；股票代码为研究标识，不构成上市状态或投资建议。跨环节企业可重复出现。</p><div className="cs-filters"><label>Search companies / tickers / processes<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="中微 / 688012 / HBM" /></label><div className="cs-chips">{['All',...groups].map(g=><button type="button" key={g} onClick={()=>choose(g)} aria-pressed={group===g}>{groupLabels[g] ?? g}</button>)}</div></div><p className="cs-note">{filtered.length} / {segments.length} segments</p><DataTable headers={['层级','细分工艺','国内参与者','技术/证据状态','国际对标']} rows={filtered}/>{!filtered.length&&<p>No matching segments.</p>}</details></Section>
  <Section id="cs-hbm" title="04 / HBM 与先进封装流程"><div className="cs-flow">{hbm.map((v,i)=><div key={v}><span>{String(i+1).padStart(2,'0')}</span>{v}</div>)}</div><DataTable headers={['工艺','候选参与者','核查重点']} rows={[
  ['DRAM Die','长鑫存储；其他潜在主体待核实','先进 DRAM 实际良品及 HBM 认证'],
@@ -77,6 +79,6 @@ export default function ChinaSemiconductor(){
  ]}/></Section>
  <Section id="cs-regions" title="06 / 区域产业集群"><DataTable headers={['地区','代表企业或机构']} rows={regions}/><p className="cs-note">总部、研发和生产基地不一定在同一地区。</p></Section>
  <Section id="cs-watch" title="07 / 2027–2028 跟踪框架"><ol>{watch.map(v=><li key={v}>{v}</li>)}</ol><h3>数据缺口与风险</h3><p>设备国产化率的金额、数量、装机及节点口径不一致；华为关联晶圆厂产能和股权信息有限；设备整机与内部 BOM 自主化不能混同；HBM 按合格堆叠产量而非前端投片评价。企业最新上市、产品认证、合同与财务数据未全部逐项核验。</p><p>设备主要受新增产能和升级驱动；材料受实际投片和工艺步骤驱动；零部件兼有新增装机与存量耗材需求。四条主线应独立建模。</p></Section>
- <Section id="cs-sources" title="08 / 参考资料"><ul>{sources.map(([title,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{title}</a></li>)}</ul><p>更多背景：<Link to="/reports/2026-04-semiconductor-upstream">Semiconductor Upstream Supply Chain</Link> · <Link to="/reports/2026-05-wafer-foundries">Global Wafer Foundry Map</Link></p><p className="cs-note">研究日期 2026-11-24。资料为此前对话研究成果整理，并非本次重新完成的独立尽调；未验证内容明确保留其证据边界。</p></Section>
+ <Section id="cs-sources" title="08 / 参考资料"><ul>{sources.map(([title,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{title}</a></li>)}</ul><h3>研究视角来源（非公司官方）</h3><p className="cs-note">以下为匿名光刻从业者 @lithos_graphein 及其 LithoWar 站点的公开分析，用作研究视角；页面只做原创归纳并标注为作者观点、估计或预测。</p><ul>{perspectiveSources.map(([title,url,note])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{title}</a> — {note}</li>)}</ul><p>更多背景：<Link to="/reports/2026-04-semiconductor-upstream">Semiconductor Upstream Supply Chain</Link> · <Link to="/reports/2026-05-wafer-foundries">Global Wafer Foundry Map</Link></p><p className="cs-note">研究日期 2026-11-24；光刻生态部分更新至 2026-12-25。资料为此前研究成果整理，并非本次重新完成的独立尽调；未验证内容明确保留其证据边界。</p></Section>
  </article>
 }

@@ -1,4 +1,4 @@
-// Research assessments as of 2026-11-24. Gap is ordinal, not a measured percentage or market share.
+// Research assessments as of 2026-11-24; lithography ecosystem nodes updated as of 2026-12-25. Gap is ordinal, not a measured percentage or market share.
 export const sourceRegistry = {
   "triolo": [
     "2026-02-20 · Paul Triolo / American Affairs",
@@ -210,16 +210,19 @@ export const processNodes = [
     "segment": "光刻 i-line / DUV / EUV",
     "label": "干式 DUV / i-line",
     "gap": 2,
-    "cn": "成熟与部分干式产品已有商用/验证",
+    "cn": "SMEE SSX600 官方规格覆盖 90/110/280nm、8/12 寸；2026-11 进博会展示 SSC800（KrF）/SSB800（i-line）并自述关键部件国产化>90%、累计流片>1000万片、有效运行率>92%（公司自述）；芯上微装 AST6200（350nm）获化合物半导体客户批量复购（公司自述）",
     "world": "ASML KrF、ArF dry 多代量产",
-    "why": "先进干式系统的分辨率、套刻、吞吐及稳定性无同口径数据。",
+    "why": "公司自述的累计流片和运行率不是逐台独立数据，也不代表浸没 DUV 已通过量产验证；仍缺同口径套刻、吞吐、跨机台匹配及复购客户名单。AST6200 面向 2–8 寸化合物半导体，不是 300mm 先进逻辑 DUV。",
     "sourceIds": [
+      "smee-ssx600",
+      "smee-ciie",
+      "amies-ast6200",
       "triolo",
       "asml"
     ],
-    "stage": "商用 / 验证",
-    "evidence": "报道 + 年报",
-    "players": "上海微电子；芯上微装（应用不同）",
+    "stage": "商用 / 验证；复购证据仅见化合物半导体步进机",
+    "evidence": "公司披露 + 报道 + 年报",
+    "players": "上海微电子 SMEE（SSX600 / SSC800 / SSB800）；芯上微装 AMIES（AST6200，化合物半导体，应用不同）",
     "leaders": "ASML / Nikon / Canon"
   },
   {
@@ -228,17 +231,18 @@ export const processNodes = [
     "segment": "光刻 i-line / DUV / EUV",
     "label": "浸没式 DUV",
     "gap": 3,
-    "cn": "宇量昇测试；爱晟纳小批生产报道，验收与出货未核实",
+    "cn": "宇量昇测试；爱晟纳小批生产报道（2026-07）；2026-12 行业渠道称今年约 5 台、2027 内部目标约 20 台，验收与出货未核实",
     "world": "ASML NXT:2150：310 wafers/h（ATP，2024测量）",
-    "why": "同剂量、套刻、uptime、连续跑片良率未知；报道产量目标不等于可量产。",
+    "why": "同剂量、套刻、uptime、连续跑片良率未知；报道产量目标不等于可量产。行业渠道称物镜与图像传感器为瓶颈；早期机台吞吐与套刻仍落后 ASML（SemiAnalysis 转述）。“小批生产”不是 HVM，台数为渠道说法与内部目标。",
     "sourceIds": [
       "duv",
       "ft",
+      "semi-match",
       "asml"
     ],
-    "stage": "小批生产报道 / 验证",
+    "stage": "小批生产报道 / 验证（阶梯：原型→首台/客户验证）",
     "evidence": "媒体 + 年报",
-    "players": "宇量昇；上海爱晟纳；上海微电子；新凯来相关体系",
+    "players": "上海爱晟纳 Aishengna；宇量昇；上海微电子 SMEE；新凯来相关体系；长光辰芯（传闻传感器供应，待确认）",
     "leaders": "ASML / Nikon / Canon"
   },
   {
@@ -247,17 +251,21 @@ export const processNodes = [
     "segment": "光刻 i-line / DUV / EUV",
     "label": "EUV / High-NA",
     "gap": 4,
-    "cn": "原型光源报道；未确认量产合格芯片",
-    "world": "ASML NXE:3800E 230 wafers/h；EXE:5200B 客户现场规格验证",
-    "why": "光源、反射光学、掩模、精密运动及工艺集成均须验证。原型不等于曝光或量产。",
+    "cn": "2025-12 Reuters 原型光源报道；2026-10 朗道燧岩展示低功率 EUV 光源样机（自述≥15W、≥100h，非整机）；未确认量产合格芯片",
+    "world": "ASML NXE:3800E 230 wafers/h；High-NA 单次曝光 18nm pitch 研究结果（imec/Samsung/ASML，2026-12）；TSMC 2030 起 High-NA HVM；Samsung 计划 2028 High-NA DRAM",
+    "why": "光源、反射光学、掩模、精密运动及工艺集成均须验证。原型不等于曝光或量产。18nm pitch 是电测试结构研究结果，不是“9nm 制程”；12 寸大尺寸掩模试验线目标 2031、先进节点导入目标 2033，均为计划。两个国内 EUV 相关项目不可拼接为同一项目。",
     "sourceIds": [
       "euv",
+      "landao",
+      "imec-highna",
+      "tsmc-mask",
+      "samsung-highna",
       "asml",
       "triolo"
     ],
     "stage": "研发 / 原型",
     "evidence": "媒体 + 年报",
-    "players": "华为关联专项；长春光机所等科研团队；整机主体不透明",
+    "players": "华为关联专项；长春光机所等科研团队；朗道燧岩（光源样机，非整机）；整机主体不透明",
     "leaders": "ASML / Nikon / Canon"
   },
   {
@@ -421,10 +429,11 @@ export const processNodes = [
     "segment": "光学缺陷检测 / 膜厚 / OCD / Overlay / CD-SEM / 电子束",
     "label": "光学量测 / 检测",
     "gap": 3,
-    "cn": "部分无图形缺陷与膜厚、OCD 商用",
-    "world": "KLA / Nova 高端图形检测与工艺控制",
-    "why": "先进图形缺陷捕获率、误报、吞吐、overlay 及工艺覆盖率。",
+    "cn": "部分无图形缺陷与膜厚、OCD 商用；本土套刻（overlay）与图形缺陷检测是光刻工艺协同的短板",
+    "world": "KLA / Nova 高端图形检测与工艺控制；KLA 截至 2026-09-30 季度中国收入占 34.5%（按出货地）",
+    "why": "先进图形缺陷捕获率、误报、吞吐、overlay 及工艺覆盖率。KLA 的 34.5% 是全部产品按出货地口径，不是套刻单项收入；国产光刻机放量同样依赖量测反馈，本页不补画未经证实的供货边。",
     "sourceIds": [
+      "kla-10q",
       "baseline"
     ],
     "stage": "商用 / 先进验证",
@@ -738,9 +747,10 @@ export const processNodes = [
     "label": "EUV 掩模 / 写入检测",
     "gap": 4,
     "cn": "专项研发，关键量产设备与供应未证实",
-    "world": "HOYA / IMS / NuFlare / Lasertec",
-    "why": "无缺陷反射坯、相位缺陷检测、多束写入、pellicle 与修复。",
+    "world": "HOYA / IMS / NuFlare / Lasertec；ASML/TSMC 2026-09 发起 12 寸大尺寸 High-NA 掩模计划（试验线目标 2031）",
+    "why": "无缺陷反射坯、相位缺陷检测、多束写入、pellicle 与修复。海外正讨论从 6 寸掩模向 12 寸过渡以减少拼接，这是计划而非已量产标准，但会进一步拉高掩模、写入与检测门槛。",
     "sourceIds": [
+      "tsmc-mask",
       "triolo",
       "baseline"
     ],
@@ -978,16 +988,18 @@ export const processNodes = [
     "segment": "封装光刻 / 切割 / 模塑 / X-ray",
     "label": "封装光刻 / 切割 / 检测",
     "gap": 1,
-    "cn": "多种封装设备商用",
-    "world": "Canon / DISCO / TOWA / Nordson",
-    "why": "先进封装高精度、薄晶圆破损、X-ray 检出率需分设备验证。",
+    "cn": "多种封装设备商用；芯上微装 2026 年投影光刻设备交付目标 100 台（媒体转述公司目标，非已交付）",
+    "world": "Canon / DISCO / TOWA / Nordson；Nikon×Deca 2026-12 签 MOU 探讨面板级 RDL 自适应图形授权（MOU 非订单）",
+    "why": "先进封装高精度、薄晶圆破损、X-ray 检出率需分设备验证。圆晶圆转向矩形面板会改变设备与工艺标准；先进封装步进机市占率为报道口径。",
     "sourceIds": [
+      "amies-100",
+      "nikon-deca",
       "baseline"
     ],
     "stage": "商用/导入",
     "evidence": "原研究映射 / 定性判断",
-    "players": "上海微电子；AMIES；芯源微 688037；大族激光 002008；光力科技 300480；德龙激光 688170；耐科装备 688419；日联科技 688531；中科飞测 688361",
-    "leaders": "Canon / DISCO / TOWA / Nordson"
+    "players": "上海微电子；芯上微装 AMIES；芯源微 688037；大族激光 002008；光力科技 300480；德龙激光 688170；耐科装备 688419；日联科技 688531；中科飞测 688361",
+    "leaders": "Canon / DISCO / TOWA / Nordson / Nikon（面板 RDL 无掩模光刻）"
   },
   {
     "id": "p50",
@@ -1108,6 +1120,46 @@ export const processNodes = [
     "evidence": "原研究映射 / 定性判断",
     "players": "华大九天 301269；概伦电子 688206；广立微 301095；东方晶源；芯华章；合见工软；芯原股份 688521；灿芯股份 688691；海思",
     "leaders": "Synopsys / Cadence / Siemens"
+  },
+  {
+    "id": "p57",
+    "group": "光刻子系统",
+    "segment": "EUV 光源（LPP 等）",
+    "label": "EUV 光源",
+    "gap": 4,
+    "cn": "朗道燧岩低功率 LPP 光源样机（公司自述≥15W、连续≥100h，2026-10 工博会）；2025-12 Reuters 报道另一 EUV 原型产生光源",
+    "world": "ASML 量产 EUV 光源支撑 NXE:3800E 约 230 wafers/h",
+    "why": "源功率测量位置与基准未披露，不能与商用光刻机光源直接比较；现场人员称距量产 3–5 年（媒体报道）。低功率光源可用于曝光测试等研发，不是 scanner。两个项目主体与技术路线不同，不合并。",
+    "sourceIds": [
+      "landao",
+      "euv",
+      "asml"
+    ],
+    "stage": "样机 / 研发；完整 EUV 整机与 HVM 未证实",
+    "evidence": "公司自述参数 + 媒体报道",
+    "players": "朗道燧岩（朗道科技，清华团队背景报道）；华为关联 EUV 专项（Reuters 报道，主体不透明）",
+    "leaders": "ASML（Cymer）"
+  },
+  {
+    "id": "p58",
+    "group": "光刻子系统",
+    "segment": "光刻传感器 / 紫外图像传感器（候选）",
+    "label": "光刻用图像传感器",
+    "gap": null,
+    "cn": "长光辰芯 03277.HK 为高性能 CMOS 图像传感器公司；2024-08-15 发布 GLT5009BSI-DUV（266nm 晶圆缺陷检测）；2026-10-27 发布 GSENSE9016BSI（200–280nm QE 峰值>80%，面向 DUV 检测等）（公司发布）",
+    "world": "光刻机对准、波前与剂量传感由整机厂及专业供应商封闭配套，公开同口径规格有限",
+    "why": "两款产品证明其具备 DUV 检测类传感器能力，但不证明适配 193nm 浸没式曝光设备，更不证明爱晟纳采购。2026-12 SemiAnalysis 转述行业渠道称长光辰芯或为爱晟纳关键供应商之一、图像传感器是国产 DUV 瓶颈之一；该供应关系未经公司确认。奥普光电 2026-06-30 直接持股 21.25%（权益法）是另一条已披露关系，联营公司营收不计入奥普光电营收。",
+    "sourceIds": [
+      "gpixel-about",
+      "gpixel-duv",
+      "gpixel-uv",
+      "aopu-h1",
+      "semi-match"
+    ],
+    "stage": "传感器产品商用；光刻机供货未证实",
+    "evidence": "产品发布与持股公告可查；光刻供应关系仅为行业传闻，待核验",
+    "players": "长光辰芯 Gpixel 03277.HK（供应传闻，待公司确认）；奥普光电 002338（持股 21.25%，权益法）",
+    "leaders": "整机厂内部 / 专业传感器供应商"
   }
 ];
 export const ecosystemNodes = [
@@ -1630,3 +1682,72 @@ ecosystemEdges.push(
  {from:"oem",to:"smic",type:"candidate",note:"独立设备平台与制造工艺的产业协作；此边不是具体订单确认",sourceIds:["triolo","baseline"]},
  {from:"oem",to:"memory",type:"candidate",note:"存储工艺学习与设备市场；具体采购需核实",sourceIds:["triolo","baseline"]}
 );
+
+// 2026-12-25 lithography ecosystem update. Each node carries an evidence tier
+// (官方事实 / 公司自述 / 媒体报道 / 行业传闻 / 作者观点或预测) and, where relevant, its
+// position on the commercialisation ladder 原型 → 首台 → 客户验证 → 复购 → 规模量产/良率 → 跨机台匹配.
+Object.assign(sourceRegistry, {
+  "aish-media": ["2023-09-06 · 财联社/新浪：爱晟纳成立与两家国资股东（原文写作“爱晨纳”）","https://finance.sina.com.cn/jjxw/2023-09-06/doc-imzktyuh9253307.shtml"],
+  "aish-reg": ["工商信息平台：上海爱晟纳电子科技集团有限公司（需登录，未逐项取回）","https://shuidi.cn/company-738d02571bddf491f11577300a180901.html"],
+  "sse-601727": ["上交所：上海电气 601727（上市子公司，非爱晟纳股东本身）","https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=601727"],
+  "semi-match": ["2026-12-23 · SemiAnalysis：国产 DUV 渠道信息与 MATCH 争论","https://newsletter.semianalysis.com/p/congress-is-sleepwalking-into-war"],
+  "gpixel-about": ["长光辰芯官网：公司简介（03277.HK）","https://gpixel.com/about.html"],
+  "gpixel-duv": ["2024-08-15 · 长光辰芯 GLT5009BSI-DUV（266nm 晶圆缺陷检测）","https://www.gpixel.com/details_169.html"],
+  "gpixel-uv": ["2026-10-27 · 长光辰芯 GSENSE9016BSI（200–280nm）","https://www.gpixel.com/details_245.html"],
+  "aopu-h1": ["2026-08-28 · 奥普光电 2026 半年报 p.135（持股长光辰芯 21.25%，权益法）","https://static.cninfo.com.cn/finalpage/2026-08-28/1225519198.PDF#page=135"],
+  "amies-ast6200": ["2026-08-11 · 芯上微装 AST6200 客户验证与批量复购（公司消息转载）","https://www.nanoplatform.cn/new/16773/"],
+  "amies-100": ["2026-12-02 · TrendForce：芯上微装 2026 年 100 台投影光刻交付目标","https://www.trendforce.com/news/2026/12/02/news-amies-eyes-100-lithography-tool-deliveries-in-2026-reportedly-holds-90-of-chinas-advanced-packaging-stepper-market/"],
+  "landao": ["2026-10-14 · 凤凰网科技：朗道燧岩 EUV 光源样机工博会展示","https://tech.ifeng.com/c/8xDWUUXgCFF"],
+  "landao-site": ["朗道科技官网：燧岩光源参数（公司自述）","https://langdaotech.com/suiyan"],
+  "smee-ciie": ["2026-11-09 · 新浪财经：上海微电子进博会干式光刻机展示","https://finance.sina.com.cn/stock/t/2026-11-09/doc-iniycmua3271187.shtml"],
+  "smee-ssx600": ["上海微电子官网：SSX600 系列规格","https://www.smee.com.cn/eis.pub?method=indexinfo&onclicknodeno=1_4_1_1&service=homepageService"],
+  "kla-10q": ["KLA 10-Q（截至 2026-09-30 季度）：按出货地收入","https://ir.kla.com/sec-filings/all-sec-filings/content/0000319201-26-000034/klac-20260930.htm"],
+  "bill": ["S.6088 enrolled 文本（Export Controls Modernization Act of 2026）","https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/xhtml/BILLS-119s6088enr.html"],
+  "bill-sign": ["2026-12-24 · ABC News：特朗普称将签署出口管制法案","https://abcnews.com/Politics/trump-hell-sign-chip-export-control-bill-congress/story?id=139175009"],
+  "asml-match": ["2026-12-22 · ASML 关于 MATCH Act 的声明","https://investor.asml.com/news-releases/news-release-details/asml-statement-match-act"],
+  "micron": ["2026-12-17 · Micron FQ1 2027 Prepared Remarks（p.6）","https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf#page=6"],
+  "tf-ndrc": ["2026-12-23 · TrendForce 转引 FT：发改委了解长鑫/长江 DUV 库存","https://www.trendforce.com/news/2026/12/23/deep-dive-match-act-puts-chinas-duv-access-in-focus-how-well-stocked-are-cxmt-and-ymtc/"],
+  "cts": ["2026-09 · CTS（Center for Technology & Statecraft）DUV 管制报告","https://techstatecraft.org/duv"],
+  "lw-war": ["2026-11-23 · LithoWar：MATCH Act 与光刻装机群（作者观点）","https://lithowar.com/lithography-war/"],
+  "lw-ff": ["2026-12-14 · LithoWar：回应 CTS（作者观点）","https://lithowar.com/lithography-war-friendly-fire/"],
+  "imec-highna": ["2026-12-14 · imec/Samsung/ASML：High-NA 18nm pitch 单次曝光（IEDM 研究）","https://www.imec-int.com/en/press/samsung-imec-and-asml-demonstrate-high-na-euv-single-patterning-curvilinear-metal-layouts"],
+  "tsmc-mask": ["2026-09-08 · TSMC/ASML：High-NA 大尺寸掩模计划","https://pr.tsmc.com/english/news/3338"],
+  "samsung-highna": ["2026-09-08 · Samsung/ASML：扩大合作，2028 High-NA DRAM 目标","https://news.samsung.com/global/samsung-electronics-and-asml-expand-strategic-collaboration-for-next-generation-semiconductor-manufacturing"],
+  "nikon-deca": ["2026-12-07 · Nikon × Deca 面板 RDL 自适应图形 MOU","https://www.nikon.com/company/news/2026/1207_01/"],
+  "lithos-x": ["X @lithos_graphein：匿名光刻从业者研究视角（非公司官方）","https://x.com/lithos_graphein"]
+});
+const patchNode=(id,fields)=>Object.assign(ecosystemNodes.find(n=>n.id===id),fields);
+patchNode("aish",{
+ name:"爱晟纳 Aishengna",
+ description:"全称上海爱晟纳电子科技集团有限公司，2023-08 成立（研究资料据工商平台记为 2023-08-16）；注册资本约 70 亿元（工商口径 70.01 亿元，为认缴而非实缴）。2023 媒体转述工商：股东为上海电气控股集团（非上市公司上海电气 601727 本身）与上海睿赛威尚（报道称由上海国际信托 100% 持股），出资比例未披露。2026-07 Reuters 称其整合上海微电子与宇量昇团队并开始小批生产浸没式 DUV——团队整合不等于股权收购；华为或新凯来均未被证实为其股东。2026-12 行业渠道称今年约 5 台、2027 内部目标约 20 台，尚无出货或订单确认。",
+ dates:"2023-08 成立 · 2026-07-28 小批生产报道 · 2026-12-23 渠道台数",
+ evidence:"工商/媒体（股东） · 媒体报道（团队整合、小批生产） · 行业传闻（台数、供应商）",
+ ladder:"原型 → 首台（报道）；客户验证、复购、规模量产与跨机台匹配均未证实",
+ sourceIds:["aish-media","aish-reg","sse-601727","duv","semi-match"]
+});
+patchNode("yul",{dates:"2025 原型测试报道 · 2026-09 FT 产量计划",evidence:"媒体报道（股权为 Triolo 引述，未核工商原件）",ladder:"原型（测试报道）；与爱晟纳为独立实体"});
+patchNode("smee",{dates:"2026-11-09 进博会干式机型展示",evidence:"官方产品规格（SSX600） · 公司自述（运行数据） · 媒体报道（团队调整）",ladder:"干式：客户使用（公司自述）；浸没 DUV 未证实"});
+patchNode("amies",{name:"芯上微装 AMIES",description:"2025-02 自上海微电子体系分拆（媒体报道）；Triolo 称新凯来与 SMEE 各持50%。业务为封装/化合物半导体光刻、激光退火、前道缺陷检测等，与芯碁微装（直写光刻）不是同一公司。500 台步进机里程碑不是先进前道量产。",dates:"2025-02 分拆 · 2025-08 第 500 台 · 2025-11-25 首台 AST6200 出厂",evidence:"媒体报道（股权） · 公司自述（交付、复购）",ladder:"AST6200：首台 → 客户验证 → 复购（公司自述，化合物半导体）",sourceIds:["triolo","amies","amies-ast6200","amies-100"]});
+patchNode("euv",{evidence:"媒体报道",ladder:"原型（产生光源，未生产可用芯片）；与朗道燧岩光源样机为不同项目"});
+patchNode("duvramp",{evidence:"媒体报道 + 行业传闻；不是 HVM",ladder:"首台 / 客户验证阶段（报道）"});
+ecosystemNodes.push(
+ {id:"gpixel",lane:"共享上游",period:"2026",name:"长光辰芯 Gpixel 03277.HK",role:"CMOS 图像传感器 · 供应传闻",description:"高性能 CMOS 图像传感器公司（官网）。已公开产品：2024-08-15 GLT5009BSI-DUV，主要面向 266nm 晶圆缺陷检测；2026-10-27 GSENSE9016BSI，200–280nm 紫外 QE 峰值>80%，面向 DUV 检测等。这证明其有 DUV 检测类传感器能力，但不证明适配 193nm 浸没式曝光设备，也不证明爱晟纳采购。2026-12 SemiAnalysis 转述行业渠道称其或为爱晟纳关键供应商之一——渠道报道，待公司确认。",dates:"2024-08-15 · 2026-10-27 · 2026-12-23",evidence:"官方产品发布 · 公司公告（股东持股） · 行业传闻（供应关系）",ladder:"光刻部件：未进入阶梯（供应未证实）",sourceIds:["gpixel-about","gpixel-duv","gpixel-uv","semi-match"]},
+ {id:"aopu",lane:"共享上游",period:"2026",name:"奥普光电 002338",role:"光电企业 · 长光辰芯股东",description:"2026 半年报披露：截至 2026-06-30 直接持有长光辰芯 21.25%，按权益法核算（联营企业）。早前约 21.73% 为超额配售前比例，不再沿用。联营公司营收不计入奥普光电营收；该持股与长光辰芯—爱晟纳的供应传闻无关。",dates:"2026-06-30 持股 · 2026-08-28 半年报",evidence:"公司公告（官方事实）",sourceIds:["aopu-h1"]},
+ {id:"landao",lane:"共享上游",period:"2026",name:"朗道燧岩 EUV 光源",role:"低功率 EUV 光源样机",description:"2026-10 上海工博会展示 LPP EUV 光源样机；官网自述 EUV 能量≥15W、连续工作≥100 小时，现场称国产化率约 90%、距量产 3–5 年（媒体报道）。团队据报道源自清华气体放电等离子体研究。功率测量基准未披露，不能与商用光刻机光源直接比较；这是光源子系统，不是整机 scanner，与 2025 Reuters 报道的 EUV 原型为不同项目。",dates:"2026-10-14 工博会报道",evidence:"公司自述（参数） · 媒体报道（时间表）",ladder:"原型（光源子系统）",sourceIds:["landao","landao-site"]},
+ {id:"smeedry",lane:"上海体系",period:"2026",name:"SMEE 干式 SSC800 / SSB800",role:"干式前道光刻",description:"2026-11 进博会展示 SSC800（KrF，110nm 及以上）与 SSB800（i-line，280nm 及以上）机型模型；公司称干式前道关键部件国产化率>90%、累计支持流片>1000 万片、有效运行率>92%。均为公司自述的汇总数据，不是逐台独立数据，也不说明浸没 DUV 已通过量产验证。官网 SSX600 覆盖 90/110/280nm、8/12 寸。",dates:"2026-11-09",evidence:"官方产品规格 · 公司自述（运行数据）",ladder:"客户使用 / 规模使用（公司自述，干式成熟节点）；跨机台匹配无公开数据",sourceIds:["smee-ciie","smee-ssx600"]},
+ {id:"ast6200",lane:"交叉协作",period:"2026",name:"AST6200 复购",role:"350nm 步进机",description:"芯上微装称 AST6200（350nm 投影步进）通过国内化合物半导体头部客户验证并获批量复购，2–8 寸，覆盖 SiC/GaN/GaAs/InP 等；客户未具名。不是 300mm 先进逻辑 DUV。2026 年 100 台为各类投影光刻设备交付目标（媒体转述），不是 100 台 AST6200，也不是已交付。",dates:"2025-11-25 首台出厂 · 2026-08-11 复购 · 2026-12-02 100 台目标",evidence:"公司自述（经行业媒体转载）",ladder:"复购（化合物半导体）",sourceIds:["amies-ast6200","amies-100"]},
+ {id:"valid26",lane:"共享制造",period:"2026",name:"国产 DUV 验证对象（渠道）",role:"候选验证客户",description:"SemiAnalysis 2026-12-23 预计首批约 5 台流向中芯、长鑫、长江存储、上海集成电路研发中心与鹏芯微。这是作者预期与渠道信息，与 2026-07 Reuters 的潜在客户名单不同，不合并、不相加，未确认出货或订单。",dates:"2026-12-23",evidence:"行业传闻 / 作者预期",ladder:"客户验证（预期，未确认）",sourceIds:["semi-match"]},
+ {id:"match",lane:"政策 / 国资",period:"2026",name:"美国 S.6088 / MATCH 条款",role:"外部管制（待签署）",description:"S.6088（Export Controls Modernization Act of 2026）第 3 节即 ASML 等所称 MATCH 条款：90 日内列出关键设备与受限设施，150 日内对浸没 DUV 等设备实施全国性许可（推定拒绝）及受限设施维修许可，并与盟友协调；干式 DUV 不在该关键设备定义内。两院 12-20/21 一致通过（媒体报道），已形成 enrolled 文本；特朗普 12-24 称将签署，截至 2026-12-25 未见签署记录。维修许可不等于立即全面禁止。",dates:"2026-12-20/21 通过 · 12-24 表态签署",evidence:"官方法案文本 · 媒体报道（表决与签署表态）",sourceIds:["bill","bill-sign","asml-match"]}
+);
+ecosystemEdges.push(
+ {from:"gpixel",to:"aish",type:"candidate",note:"渠道报道，待公司确认：SemiAnalysis 2026-12-23 转述行业渠道称长光辰芯或为爱晟纳关键供应商之一；具体部件、型号与订单均未证实",sourceIds:["semi-match"]},
+ {from:"aopu",to:"gpixel",type:"stake",note:"官方披露：2026-06-30 直接持股 21.25%，权益法核算（联营，非控股）；与供应传闻无关",sourceIds:["aopu-h1"]},
+ {from:"smee",to:"smeedry",type:"confirmed",note:"公司展示产品与官网规格；运行数据为公司自述",sourceIds:["smee-ciie","smee-ssx600"]},
+ {from:"amies",to:"ast6200",type:"confirmed",note:"公司发布客户验证与批量复购（公司自述，客户未具名）",sourceIds:["amies-ast6200"]},
+ {from:"smee",to:"amies",type:"reported",note:"2025-02 自上海微电子体系分拆（媒体报道）",sourceIds:["amies-100"]},
+ {from:"aish",to:"valid26",type:"candidate",note:"预期验证对象（作者预期 / 渠道）；与 Reuters 名单不同，不相加",sourceIds:["semi-match"]},
+ {from:"match",to:"aish",type:"context",note:"作者观点：若 ASML 维修受限，国内服务与机台数据学习机会可能增加；CTS 持相反看法。情景，非既成事实",sourceIds:["lw-war","lw-ff","cts"]},
+ {from:"match",to:"memory",type:"context",note:"媒体报道：TrendForce 转引 FT 称发改委了解长鑫/长江 DUV 库存与备件；不等于维修合同已转移",sourceIds:["tf-ndrc"]}
+);
+patchNode("shanghai",{description:"2023-09 媒体转述工商：上海电气控股集团与上海睿赛威尚（报道称上海国际信托全资）为爱晟纳股东，出资比例未披露；上市公司上海电气 601727 是电气控股旗下子公司，不是爱晟纳股东本身。",sourceIds:["aish-media","duv"]});
+Object.assign(ecosystemEdges.find(e=>e.from==="shanghai"&&e.to==="aish"),{note:"2023 媒体转述工商：两家上海国资股东，比例未披露（待工商原件核实）",sourceIds:["aish-media","aish-reg"]});
