@@ -6,6 +6,16 @@
 
 export const reports = [
   {
+    slug: '2026-12-salp',
+    title: 'SALP 第五封投资者信导读｜从技术预测到仓位管理',
+    description: '拆解 AI 瓶颈、存储定价、交易轮动与多空对冲失效，附仓位压力试算。',
+    date: '2026-12-28',
+    type: 'visualization',
+    category: 'reading',
+    tags: ['AI', 'SALP', '存储', '风险管理'],
+    component: () => import('./2026-12-salp/index.jsx'),
+  },
+  {
     slug: '2026-12-recipes',
     title: '菜谱',
     description: '按食材与做法检索家常菜、备餐、甜点和饮品，记录成品照片。',
